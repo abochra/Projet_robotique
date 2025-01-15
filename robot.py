@@ -5,15 +5,35 @@ class Robot :
         self.x = 0
         self.y = 0
         self.env = env 
-        self.orientation = orientation #caractère 'N' 'S' 'E' 'O'
+        self.orientation = orientation #caractères 'N' 'S' 'E' 'O' 
 
+    
     #avancer
     def avancer(self) : 
-        
+        if (orientation == 'E') : 
+            if (self.x >= self.env.larg) : 
+                print("le robot est a l'extremite Est ! ")
+            else : 
+                x += 1
+        if (orientation == 'O') : 
+            if (self.x <= 0) : 
+                print("le robot est a l'extremite Ouest ! ")
+            else : 
+                x -= 1
+        if (orientation == 'N') : 
+            if (self.y >= self.env.longue) : 
+                print("le robot est a l'extremite Nord ! ")
+            else : 
+                y += 1
+        if (orientation == 'S') : 
+            if (self.y <= 0) : 
+                print("le robot est a l'extremite Sud ! ")
+            else : 
+                y -= 1    
+    
     #tourner
-    def tourner_gauche(self) :
+    def tourner(self, or) :
 
-    def tourner_droite(self) :
           
         
 
