@@ -10,9 +10,10 @@ class Robot :
     #avancer
     def avancer(self) : 
         
-    
     #tourner
-    def reculer(self, or) :
+    def tourner_gauche(self) :
+
+    def tourner_droite(self) :
           
         
 
