@@ -33,9 +33,24 @@ class Robot :
     
     #tourner
     def tourner_a_gauche(self) :
-        
+        if (self.orientation == 'S') : 
+            self.orientation = 'E'
+        if (self.orientation == 'E') : 
+            self.orientation = 'N'
+        if (self.orientation == 'N') : 
+            self.orientation = 'O'
+        else : 
+            self.orientation = 'S'
 
     def tourner_a_droite(self) : 
+         if (self.orientation == 'S') : 
+            self.orientation = 'O'
+        if (self.orientation == 'E') : 
+            self.orientation = 'S'
+        if (self.orientation == 'N') : 
+            self.orientation = 'E'
+        else : 
+            self.orientation = 'N
 
 
           
