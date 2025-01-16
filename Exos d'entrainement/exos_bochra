@@ -34,3 +34,40 @@ class Etudiant:
     def afficher(self):
         print("Nom :", self.nom, " note moyenne:", self.calc_moy())
 
+nom = input("Entrer le nom :")
+note1 = int(input("Entrer note1 :"))
+note2 = int(input("Entrer note2 :"))
+etu = Etudiant(nom,note1,note2)
+etu.afficher()
+
+#exo 5
+class Compte:
+    def __init__(self):
+        self.solde=0
+    def __init__(self, balance):
+        self.solde=balance
+    def getBalance(self):
+        return self.solde
+    def deposer(self,montant):
+        self.solde += montant
+    def retirer(self,montant):
+        self.solde -= montant
+    def ajouter_Interet(self, interet):
+        self.solde *= (1 + interet)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
