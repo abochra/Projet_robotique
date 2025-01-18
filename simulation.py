@@ -39,14 +39,14 @@ class Robot:
     def tourne_a_gauche(self):
         """Tourne le robot à gauche (anti-horaire)."""
         # On augmente l'angle de 45° à chaque mouvement
-        self.orientation += 45 # c'est mieux 45 ou 90 ??? 
+        self.orientation += 90 # c'est mieux 45 ou 90 ??? 
         if self.orientation >= 360:
             self.orientation -= 360
 
     def tourne_a_droite(self):
         """Tourne le robot à droite (horaire)."""
         # On diminue l'angle de 45° à chaque mouvement
-        self.orientation -= 45
+        self.orientation -= 90
         if self.orientation < 0:
             self.orientation += 360
     
@@ -56,8 +56,7 @@ class Robot:
         for _ in range(cote): 
           self.aller_en_avant(environnement)
           affiche_environnement(self, environnement)
-        self.tourne_a_gauche()
-        self.tourne_a_gauche() # Deux fois car 2 * 45°
+        self.tourne_a_droite()
 
     def position_actuelle(self):
         """Retourne la position actuelle du robot."""
