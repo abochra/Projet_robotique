@@ -130,10 +130,10 @@ print("La distance p1-p2 est :", p1.distance(p2))
 milieu_point = p1.milieu(p2)
 print(f"Le milieu de [p1p2] est : ({milieu_point.get_x()}, {milieu_point.get_y()})")
 
-# Exercice 5 : classe Compte 
+# Exercice 5 : classe Compte
 
-# Écrire un programme en Python qui simule la gestion d’un simple compte bancaire. Le compte est créé avec un solde initial. 
-#Il est possible de déposer et de retirer des fonds, d’ajouter des intérêts et de connaître le solde actuel. 
+# Écrire un programme en Python qui simule la gestion d’un simple compte bancaire. Le compte est créé avec un solde initial.
+#Il est possible de déposer et de retirer des fonds, d’ajouter des intérêts et de connaître le solde actuel.
 #Cela devrait être implémenté dans une classe nommée Account qui comprend:
     # 1) Un constructeur par défaut qui met le solde initial à zéro.
     # 2) Un constructeur qui accepte une balance initial comme paramètre.
@@ -142,6 +142,38 @@ print(f"Le milieu de [p1p2] est : ({milieu_point.get_x()}, {milieu_point.get_y()
     # 5) Une méthode retirer pour retirer un montant spécifié.
     # 6) Une méthode ajouter_Interet pour ajouter de l’intérêt au compte.
     # La méthode  ajouter_Interet  prend le taux d’intérêt comme paramètre et modifie le solde du compte en solde * (1 + taux d’intérêt).
+
+class Account : 
+  def __init__(self, balance = 0) : #on met un seul constructeur qui initialise la balance à 0 si on le met pas en parametre sinon 
+  #on l'initialise avec ce qui est mis en parametre 
+    self.balance = 0
+
+  def getBalance(self) : 
+    return self.balance
+
+  def deposer(self, montant) : 
+    self.balance = self.getBalance() + montant
+
+  def retirer(self, montant) : 
+    if montant > self.getBalance() : 
+      print("pas assez d'argent")
+    else : 
+      self.balance = self.getBalance() - montant
+
+  def ajouter_Interet(self, taux) : 
+    self.balance = self.getBalance() * (1 + taux)
+
+compte = Account()
+print("solde : ", compte.getBalance())
+compte.deposer(30)
+compte.retirer(10)
+print("solde : ", compte.getBalance())
+compte.ajouter_Interet(0.3)
+print("solde : ", compte.getBalance())
+
+
+
+
 
   
 
