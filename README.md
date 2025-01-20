@@ -3,7 +3,7 @@
 # LU2IN013 Groupe 3 
 
 ## **Infos avancement**
-Lien Trello : https://trello.com/invite/b/67876aefdfd4c088e890d1cf/ATTI90025010c78ef970d147dbbba5230a0eD221617E/bsk-projet-robotique
+Lien Trello : [Lien](https://trello.com/invite/b/67876aefdfd4c088e890d1cf/ATTI90025010c78ef970d147dbbba5230a0eD221617E/bsk-projet-robotique)
 
 ## **Description**
 Objectif : concevoir un robot capable de réaliser des tâches spécifiques tout en mettant en pratique la gestion de projet (méthodes Agile/Scrum) et les compétences en programmation (Python).
@@ -63,6 +63,13 @@ Le robot est composé des éléments suivants :
 - **Ressources** : Slides, cours, et assistance des enseignants.
 - **Communication** : 
 
+---
+
+## **Chaque semaine***
+- Un rapport/mini compte-rendu de la séance, des objectifs, de ce qui a été fait.
+- Une démo. 
+- Vérification du Kanban Board et planification des nouveaux sprints.
+- et on avisera ! (sprint retrospectif)
 ---
 
 ## **Pré-requis**
