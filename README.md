@@ -65,7 +65,7 @@ Le robot est composé des éléments suivants :
 
 ---
 
-## **Chaque semaine***
+## **Chaque semaine**
 - Un rapport/mini compte-rendu de la séance, des objectifs, de ce qui a été fait.
 - Une démo. 
 - Vérification du Kanban Board et planification des nouveaux sprints.
