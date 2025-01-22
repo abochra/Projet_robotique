@@ -1,1 +1,21 @@
+choix entre pygame et pybullet : 
 
+pygame ? 
+
+Avantages :
+    -populaire : developper des jeux en python -> plusieurs tuto / exemples 
+    -plus facile d'utilisation pour les debutants 
+
+
+
+pybullet ? 
+
+Avantages : 
+    -bibliotheque pour la simu de physique réaliste en 3D 
+    -simu physique avancé, très utilisé dans la simulation des robots, 
+    -fonctionnalités pour les objets 3D,caméra, 
+    -interface graphique simple 
+
+Inconvénients : 
+    - + difficile à prendre en main pour les débutants -> connaissances en physique et maths 3D 
+    - 
