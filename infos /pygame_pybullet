@@ -10,6 +10,23 @@ Avantages :
 
 pybullet ? 
 
+Usage principal	Développement de jeux 2D simples	Simulation physique 3D avancée
+Graphismes	2D uniquement	Support des objets 3D
+Performances	Modestes (Python interprété)	Élevées pour des simulations 3D
+Physique	Basique (pas intégré)	Simulation physique avancée
+Facilité	Facile à apprendre	Plus technique
+Audio et événements	Inclus	Doit être géré par d'autres outils
+Conclusion :
+
+Utilisez Pygame si vous voulez développer des jeux 2D ou prototyper rapidement des concepts de jeu.
+Utilisez PyBullet si vous travaillez sur des simulations physiques, des robots ou des environnements nécessitant une physique réaliste.
+
+
+
+
+
+
+
 Avantages : 
     -bibliotheque pour la simu de physique réaliste en 3D 
     -simu physique avancé, très utilisé dans la simulation des robots, 
