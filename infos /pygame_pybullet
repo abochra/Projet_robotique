@@ -21,7 +21,7 @@ Facilité	                    Facile à apprendre	                              
 
 Utilisez Pygame : Développer des jeux 2D rapidement des concepts de jeu.
 Utilisez PyBullet : simulations physiques, des robots ou des environnements nécessitant une physique réaliste.
-
+il prend en charge les caméras virtuelles et les capteurs. Pygame peut également être utilisé, mais il est plus adapté pour des visualisations simples ou la création d'interfaces graphiques, pas pour des simulations physiques complexes.
 CHOISIR PYBULLET !!! 
 Sinon WEBOTS ? 
 bien mais payant 
