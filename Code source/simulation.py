@@ -72,3 +72,14 @@ class Environment:
     def hors_limite(self, x, y):
         """Vérifie si une position est hors limites."""
         return x < 0 or x >= self.largeur or y < 0 or y >= self.longueur
+
+class Obstacle : 
+    def __init__(self, centre, cote, categorie, cote_r = 0):
+        """Initialise les dimensions de l'obstacle
+            Peut etre un cercle 'O' un carre 'C' ou un rectangle
+            'R', si c'est un rectangle cote_r est initialisé sinon 
+            vaut 0. """
+        self.centre = (centre[0], centre[1]) #tuple 
+        self.cote = cote 
+        self.categorie = categorie 
+        self.cote_r = cote_r 
