@@ -1,4 +1,4 @@
-# BSK - Projet robotique
+# BSKR - Projet robotique
 
 # LU2IN013 Groupe 3 
 
