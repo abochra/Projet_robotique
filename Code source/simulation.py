@@ -72,27 +72,3 @@ class Environment:
     def hors_limite(self, x, y):
         """Vérifie si une position est hors limites."""
         return x < 0 or x >= self.largeur or y < 0 or y >= self.longueur
-
-
-def affiche_environnement(robot, environment):
-    """Affiche l'environnement et le robot dans une grille."""
-    for y in range(environment.longueur):
-        for x in range(environment.largeur):
-            if (round(robot.x), round(robot.y)) == (x, y):
-                print("O", end=" ")  # Robot
-            else:
-                print(".", end=" ")  # Espace libre
-        print() # Saut de ligne
-    print()
-    # Affichage des coordonnées et de l'orientation du robot
-    print(f"Position du robot : ({round(robot.x)}, {round(robot.y)})")
-    print(f"Orientation du robot : {round(robot.orientation, 2)}°")  # Arrondi 
-
-	# end = " "  : remplace le saut de ligne par un espace car par défaut print met un saut de ligne après l'affichage
-
-  
-
-
-# Simulation
-	 #Note : if __name__ == "__main__" sert à définir ce qui doit être exécuté uniquement si le fichier est lancé directement.
-
