@@ -1,7 +1,7 @@
 import pygame
 import math
 import time
-from simulation import Robot, Environment
+from simulation import Robot, Environment, Obstacle
 
 # Initialisation de Pygame
 pygame.init()
@@ -22,7 +22,8 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    
+    #Affichage des obstacles 
+    #def afficher_obstacle():
     def tracer_carre(Robot, cote, environnement, speed):
         side_length = 0
         for _ in range(4):  # Le robot trace 4 côtés du carré
