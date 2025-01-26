@@ -13,7 +13,7 @@ pygame.display.set_caption("Simulation de Robot")
 # Création de l'environnement et du robot
 environment = Environment(1000, 1000)  # Dimensions de l'environnement
 robot = Robot(400, 300)  # Position initiale du robot
-obstacles = [Obstacle((500,200), 35, 'C'), Obstacle((300,300), 40, 'R', 20), Obstacle((400,400), 50, 'O')]
+obstacles = [Obstacle((500,600), 35, 'C'), Obstacle((800,300), 40, 'R', 20), Obstacle((400,400), 50, 'O')]
 
 
 # Boucle de jeu
