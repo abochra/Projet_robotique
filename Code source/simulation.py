@@ -77,7 +77,7 @@ class Obstacle :
     def __init__(self, centre, cote, categorie, cote_r = 0):
         """Initialise les dimensions de l'obstacle
             Peut etre un cercle 'O' un carre 'C' ou un rectangle
-            'R', si c'est un rectangle cote_r est initialisé sinon 
+            'R', si c'est un rectangle cote_r (largeur) est initialisé sinon 
             vaut 0. """
         self.centre = (centre[0], centre[1]) #tuple 
         self.cote = cote 
