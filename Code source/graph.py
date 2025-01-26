@@ -13,7 +13,7 @@ pygame.display.set_caption("Simulation de Robot")
 # Création de l'environnement et du robot
 environment = Environment(1000, 1000)  # Dimensions de l'environnement
 robot = Robot(400, 300)  # Position initiale du robot
-
+obstacles = [Obstacle((500,200), 35, 'C'), Obstacle((300,300), 40, 'R', 20), Obstacle((400,400), 50, 'O')]
 
 
 # Boucle de jeu
@@ -23,7 +23,17 @@ while running:
         if event.type == pygame.QUIT:
             running = False
     #Affichage des obstacles 
-    #def afficher_obstacle():
+    def afficher_obstacle(list):
+        for obs in list:
+            if obs.categorie == 'C':  #Si l'obstacle est un carré
+                pygame.draw.rect(screen,(0,255,0), pygame.Rect(obs.centre[0] - obs.cote//2, obs.centre[1] - obs.cote//2, obs.cote, obs.cote))
+                #Pygame.Rect(left,top, width, height) 
+            if obs.categorie == 'O':  #Si l'obstacle est un cercle
+                pygame.draw.circle(screen, (0,255,0), (obs.centre[0], obs.centre[1]), obs.cote)
+
+            if obs.categorie == 'R':  #Si l'obstacle est un rectangle
+                pygame.draw.rect(screen, (0,255,0), pygame.Rect(obs.centre[0] - obs.cote//2, obs.centre[1] - obs.cote_r//2, obs.cote, obs.cote_r))
+
     def tracer_carre(Robot, cote, environnement, speed):
         side_length = 0
         for _ in range(4):  # Le robot trace 4 côtés du carré
@@ -75,7 +85,7 @@ while running:
 
     # Effacer l'écran
     screen.fill((255, 255, 255))  # Remplir l'écran de blanc
-
+    afficher_obstacle(obstacles)
     # dessiner robot
     pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)  # Robot in blue
     
