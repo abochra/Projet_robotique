@@ -4,9 +4,9 @@
 Lien Trello : [Lien](https://trello.com/invite/b/67876aefdfd4c088e890d1cf/ATTI90025010c78ef970d147dbbba5230a0eD221617E/bsk-projet-robotique)
 
 ## Lancement de l'interface graphique
-Pour installer pygame : pip install pygame
-Pour exécuter : python graph.py
-Pour vérifier si tout est installé : python -m pygame --version
+Pour installer pygame : **pip install pygame**
+Pour exécuter : **python graph.py**
+Pour vérifier si tout est installé : **python -m pygame --version**
 
 ## **Description**
 Objectif : concevoir un robot capable de réaliser des tâches spécifiques tout en mettant en pratique la gestion de projet (méthodes Agile/Scrum) et les compétences en programmation (Python).
