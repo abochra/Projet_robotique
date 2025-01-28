@@ -37,3 +37,5 @@ Ecrire un README:
 -> instructions pour que les personnes extérieurs puissent installer, travailler et utiliser le projet
 -> doit être tenu à jour
 -> doit être synthétique pour que tout tiers-personne le comprenne et comprenne notre projet
+
+modif test
