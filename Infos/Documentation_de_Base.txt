@@ -1,0 +1,105 @@
+# Documentation de Base pour Pygame
+
+## Introduction
+Pygame est une bibliothèque Python conçue pour le développement de jeux 2D et d'applications interactives permet de gérer facilement les graphiques, les événements. 
+
+
+## Initialisation de Pygame
+Avant d'utiliser Pygame, il est nécessaire de l'initialiser avec la commande suivante :
+
+
+import pygame
+pygame.init()
+
+
+Une fois que vous avez terminé, il est également recommandé d'utiliser pygame.quit() pour libérer les ressources.
+
+
+## Créer une fenêtre
+Pour créer une fenêtre, utilisez :
+
+
+pygame.display.set_mode((largeur, hauteur))
+
+
+### Arguments :
+- **largeur** : Largeur de la fenêtre (en pixels).
+- **hauteur** : Hauteur de la fenêtre (en pixels).
+
+
+## Gestion des événements
+Les événements permettent d'interagir avec l'utilisateur (clavier, souris, etc.). Pour récupérer les événements :
+
+
+for event in pygame.event.get():
+    if event.type == pygame.QUIT:
+        running = False
+
+
+### Types d'événements communs :
+- **`pygame.QUIT`** : Fermer la fenêtre.
+- **`pygame.KEYDOWN` / `pygame.KEYUP`** : Une touche est pressée / relâchée.
+- **`pygame.MOUSEBUTTONDOWN` / `pygame.MOUSEBUTTONUP`** : Un bouton de la souris est pressé / relâché.
+- **`pygame.MOUSEMOTION`** : La souris est déplacée.
+
+
+## Dessiner des formes
+### Cercle
+
+pygame.draw.circle(surface, couleur, centre, rayon, largeur)
+
+- **surface** : Surface sur laquelle dessiner 
+- **couleur** : Couleur (tuple RGB,exemple (255, 0, 0) pour rouge).
+- **centre** : Coordonnées (x, y) du centre.
+- **rayon** : Rayon du cercle.
+- **largeur** : Épaisseur du trait (0 pour le remplir)
+
+### Rectangle
+
+pygame.draw.rect(surface, couleur, rectangle, largeur)
+
+- **rectangle** : Tuple (x, y, largeur, hauteur) (si x = y c'est un carré)
+
+### Ligne
+
+pygame.draw.line(surface, couleur, start_pos, end_pos, largeur)
+
+- **start_pos** : Coordonnées du point de départ (x, y).
+- **end_pos** : Coordonnées du point d'arrivée (x, y).
+
+
+
+## Chargement et affichage d'images
+Pour charger une image :
+
+
+image = pygame.image.load("chemin/vers/image.png")
+surface.blit(image, position)
+
+
+### Arguments :
+- **pygame.image.load()** : Charge l'image depuis un fichier.
+- **surface.blit()** : Dessine l'image à la position spécifiée (tuple (x, y)).
+
+
+## Boucle principale
+Une boucle principale typique pour une application Pygame :
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+## Résumé des Fonctions Importantes
+
+| Fonction                  | Description                                     |
+|---------------------------|-------------------------------------------------|
+| pygame.init()             | Initialise tous les modules de Pygame.          |
+| pygame.quit()             | Quitte tous les modules de Pygame.              |
+| pygame.display.set_mode() | Crée une fenêtre avec les dimensions spécifiées.|
+| pygame.draw.circle()      | Dessine un cercle.                              |
+| pygame.draw.rect()        | Dessine un rectangle.                           |
+| pygame.draw.line()        | Dessine une ligne.                              |
+
+Source : https://www.pygame.org/docs/
