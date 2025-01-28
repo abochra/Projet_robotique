@@ -1,0 +1,58 @@
+Principaux concepts de PyBullet
+
+    World Simulation : Tout se déroule dans un monde simulé contenant des objets, des robots, et un environnement.
+
+    Dynamique de corps rigides : Les objets peuvent interagir entre eux à l’aide de forces, collisions et mouvements.
+
+    Robots et articulations : Importation et manipulation de robots à partir de modèles.
+
+    Visualisation : PyBullet offre une interface graphique pour visualiser les simulations.
+
+
+
+deja il faut créer un connection:
+
+	p.connect(p.GUI) # Active l'interface graphique où vous pouvez voir la simulation
+
+	On peut stocker cette connection exemple:
+	exemple = p.connect(p.GUI)
+
+	Cela permet de gérer la connexion de manière plus explicite, (ex:creer differente simulation).
+
+Ensuite il faut simuler un monde physique:
+
+	p.setGravity(x, y, z) : Définit la gravité dans le monde simulé. 
+
+	Exemple:p.setGravity(0, 0, -9.8) simule la gravité terrestre qui attire les objets vers le bas (sur l'axe z)	.
+
+
+
+	Exemple pour ajouter un plan :
+		planeId = p.loadURDF("plane.urdf")
+
+	Exemple pour ajouter un robot :
+
+		robotId = p.loadURDF("r2d2.urdf", basePosition=[0, 0, 1])
+		basePosition= [x y z]
+		"r2d2.urdf" exemple bateau  
+
+Une fois l'objet chargé, vous pouvez interagir avec lui en modifiant ses propriétés. Par exemple, vous pouvez changer la dynamique d'un objet ou lui appliquer des forces.
+
+    p.setGravity(x, y, z) : Comme mentionné plus tôt, cela définit la gravité dans l'environnement.
+
+    p.applyExternalForce(objectId, linkIndex, force, position, flags) : Applique une force externe à un objet.
+
+    p.changeDynamics(objectId, linkIndex, mass=1, lateralFriction=0.9) : Modifie les propriétés physiques d’un objet, comme sa masse ou sa friction.
+
+
+	
+
+
+p.stepSimulation(): fait avancer la simulation d’un pas de temps. PyBullet calcule alors les nouvelles positions des objets en fonction des forces, collisions et autres interactions
+
+
+p.setRealTimeSimulation(1) : Active ou désactive la simulation en temps réel. Si désactivé, vous contrôlez manuellement l'avancée de la simulation avec p.stepSimulation()
+
+
+Pour fermer la connection:
+	p.disconnect()
