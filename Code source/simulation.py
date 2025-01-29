@@ -2,13 +2,20 @@ import math
 import time
 class Robot:
     def __init__(self, x, y, orientation = 0): # Quand on met un égal dans les paramètres on initialise directement : on peut donc appeler le constructeur sans préciser l'orientation
-        """Initialise le robot avec une position et une orientation et une vitesse."""
+        """Initialise le robot avec une position et une orientation et une vitesse.
+            avec x : la position x 
+                y : la position y
+                orientation :  Angle en degrés
+                vitesse_roue_
+
+        """
         # coordonnées en 2D stockées en float (utile pour la diagonale)
         self.x = x # la position x
         self.y = y # la position y
         self.orientation = orientation  # orientation : Angle en degrés
-        self.vitesse = 1  # Vitesse de déplacement (cases par pas : ici en 1 mouvement il se déplace d'une case)
-
+        #self.vitesse = 1  # Vitesse de déplacement (cases par pas : ici en 1 mouvement il se déplace d'une case)
+        self.vitesse_roue_gauche = 1 # vitesse de déplacement de la roue gauche 
+        self.vitesse_roue_droite = 1 # vitesse de déplacement de la roue droite 
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
 
 		# convertion en radians : math.radians()
