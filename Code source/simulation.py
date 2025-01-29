@@ -6,16 +6,16 @@ class Robot:
             avec x : la position x 
                 y : la position y
                 orientation :  Angle en degrés
-                vitesse_roue_
-
+                vitesse_roue_droite : vitesse de déplacement de la roue droite 
+                vitesse_roue_gauche : vitesse de déplacement de la roue gauche
         """
         # coordonnées en 2D stockées en float (utile pour la diagonale)
-        self.x = x # la position x
-        self.y = y # la position y
-        self.orientation = orientation  # orientation : Angle en degrés
+        self.x = x
+        self.y = y 
+        self.orientation = orientation  
         #self.vitesse = 1  # Vitesse de déplacement (cases par pas : ici en 1 mouvement il se déplace d'une case)
-        self.vitesse_roue_gauche = 1 # vitesse de déplacement de la roue gauche 
-        self.vitesse_roue_droite = 1 # vitesse de déplacement de la roue droite 
+        self.vitesse_roue_gauche = 1 
+        self.vitesse_roue_droite = 1 
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
 
 		# convertion en radians : math.radians()
