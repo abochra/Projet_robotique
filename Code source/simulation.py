@@ -14,16 +14,21 @@ class Robot:
         self.y = y 
         self.orientation = orientation  
         #self.vitesse = 1  # Vitesse de déplacement (cases par pas : ici en 1 mouvement il se déplace d'une case)
+        
+        # Pour l'instant nos vitesses sont identiques.
         self.vitesse_roue_gauche = 1 
         self.vitesse_roue_droite = 1 
+
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
 
 		# convertion en radians : math.radians()
-    def aller_en_avant(self, environnement, speed):
-        """Déplace le robot en avant dans la direction actuelle
+    def aller_en_avant(self, environnement):
+        """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche 
+            et droite.
+            Pour l'instant les vitesses sont les même.
             Vérifie les limites de l'environnement, il s'arrete si il est à la frontière"""
-        new_x = self.x + speed * math.cos(math.radians(self.orientation))
-        new_y = self.y - speed * math.sin(math.radians(self.orientation))
+        new_x = self.x + self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
+        new_y = self.y - self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
         # Vérif déplacement possible
         if not environnement.hors_limite(new_x, new_y):
             self.x = new_x
