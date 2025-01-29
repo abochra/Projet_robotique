@@ -47,6 +47,7 @@ while running:
                 Robot.aller_en_avant(environment, speed)  # Déplace le robot en avant
                 side_length += speed
                 screen.fill((255, 255, 255))
+                afficher_obstacle(obstacles)
                 pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
                 dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
                 dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
