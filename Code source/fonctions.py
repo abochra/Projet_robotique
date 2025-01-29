@@ -52,3 +52,13 @@ def tracer_carre(screen, robot, cote, environnement, liste):
         dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
         pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
         pygame.display.flip()
+
+#Cherche si le robot est dans un objet
+def est_dans_objet(self, obj, x, y):
+    if obj.categorie == 'O':
+        return
+    if obj.categorie == 'C':
+        return
+
+    if obj.categorie == 'R':
+        return 
