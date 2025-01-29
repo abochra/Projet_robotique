@@ -1,7 +1,7 @@
 import pygame
 import math
 import time
-from simulation import Robot, Environment, Obstacle
+from simulation import Robot, Environment, Obstacle, Horloge
 from fonctions import *
 
 # Initialisation de Pygame

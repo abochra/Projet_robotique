@@ -91,7 +91,7 @@ class Obstacle :
         self.categorie = categorie 
         self.cote_r = cote_r 
         
-def Horloge:
+class Horloge:
     #initialise l'horloge de la simulation
     def __init__(self):
         self.start=pygame.time.get_ticks()
