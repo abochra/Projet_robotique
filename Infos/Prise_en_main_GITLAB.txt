@@ -18,6 +18,9 @@ git clone <URL_copié>
 Pour travailler sur le code du projet, on doit créer une nouvelle branche pour éviter de toucher au code principal :
 git checkout -b nv_branche
 
+Pour ouvrir un fichier .py ou n'importe, on fait :
+code <fichier>.<extension>
+
 On modifie ce que l'on veut après pour sauvegarder les changements on écrit les 2 lignes suivantes :
 git add .
 git commit -m "<On écrit ici ce que l'on a modifié et pourquoi>"
@@ -34,3 +37,5 @@ Ecrire un README:
 -> instructions pour que les personnes extérieurs puissent installer, travailler et utiliser le projet
 -> doit être tenu à jour
 -> doit être synthétique pour que tout tiers-personne le comprenne et comprenne notre projet
+
+modif test
