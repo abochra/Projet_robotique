@@ -2,11 +2,11 @@ import pygame
 import math
 import time
 from simulation import Robot, Environment, Obstacle, Horloge
-from fonctions import *
+from fonctions import *  # Importer toutes les fonctions nécessaires
 
 # Initialisation de Pygame
 pygame.init()
-                     
+
 # Dimensions de la fenêtre
 screen = pygame.display.set_mode((1000, 1000))
 pygame.display.set_caption("Simulation de Robot")
@@ -16,55 +16,72 @@ environment = Environment(1000, 1000)  # Dimensions de l'environnement
 robot = Robot(400, 300)  # Position initiale du robot
 obstacles = [Obstacle((500,600), 35, 'C'), Obstacle((800,300), 40, 'R', 20), Obstacle((400,400), 50, 'O')]
 horloge = Horloge()
+ancien_temps = pygame.time.get_ticks() / 1000  # Enregistrer le temps initial
 
 # Boucle de jeu
 running = True
+ancienne_position = (robot.x, robot.y)
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-            
-    # Gestion des mouvements
-    
-    movement_speed = 1  # vitesse deplacement
-    rotation_speed = 1  # vitesse rotation
 
     # Gestion des mouvements
+    movement_speed = 450  # vitesse deplacement en cm/s
+    rotation_speed = 10  # vitesse rotation
+
     keys = pygame.key.get_pressed()
     if keys[pygame.K_UP]:
+        robot.vitesse_roue_gauche = movement_speed * (1 / 60)  # ajuster pour les fps
+        robot.vitesse_roue_droite = movement_speed * (1 / 60)  # ajuster pour les fps
         robot.aller_en_avant(environment)  # avancer
+
+    # Calculer la vitesse avec la fonction compteur_de_vitesse
+    compteur_vitesse = compteur_de_vitesse(robot, ancienne_position, ancien_temps)
+
     if keys[pygame.K_LEFT]:
-        robot.tourne_a_gauche(rotation_speed) # Rotation gauche (diminuer orientation)
+        robot.tourne_a_gauche(rotation_speed)  # Rotation gauche (diminuer orientation)
     if keys[pygame.K_RIGHT]:
         robot.tourne_a_droite(rotation_speed)  # Rotation droite (augmenter orientation)
     if keys[pygame.K_c]:
-        tracer_carre(screen, robot, 50, environment, obstacles)
-        
+        tracer_carre(screen, robot, 100, environment, obstacles)
+
     # Quitter pygame
     if keys[pygame.K_q]:
-        running =False
+        running = False
 
     # Effacer l'écran
     screen.fill((255, 255, 255))  # Remplir l'écran de blanc
     afficher_obstacle(screen, obstacles)
-    # dessiner robot
-    pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)  # Robot in blue
-    
-    # calculer face avant du robot
+
+    # Dessiner le robot
+    pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)  # Robot en bleue
+
+    # Calculer la face avant du robot
     dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
     dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
 
-    # dessiner devant robot
-    pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)  # Red dot at the front
+    # Dessiner devant robot
+    pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)  # Point rouge devant le robot
 
-    seconds, milliseconds = horloge.temps_passé()  # Get elapsed time in seconds and milliseconds
+    # Afficher la vitesse
+    font = pygame.font.Font(None, 36)  # Créer la police
+    compteur_vitesse_text = font.render(f"Speed: {compteur_vitesse:.2f} cm/s", True, (0, 0, 0))  # Affichage de la vitesse
+    screen.blit(compteur_vitesse_text, (10, 50))  # Dessiner la vitesse en haut à gauche
 
-    font = pygame.font.Font(None, 36)  # Create a font object
-    timer_text = font.render(f"{seconds}.{milliseconds:02d}", True, (0, 0, 0))  # Render the timer text
-    screen.blit(timer_text, (10, 10))  # Draw the timer at the top-left corner
+    seconds, milliseconds = horloge.temps_passé()  # Avoir le temps passé en secondes et en millisecondes
+
+    timer_text = font.render(f"{seconds}.{milliseconds:02d}", True, (0, 0, 0))  # Afficher le temps écoulé
+    screen.blit(timer_text, (10, 10))  # Dessiner temps en haut à gauche
+
+    ancienne_position = (robot.x, robot.y)  # Mettre à jour la position du robot
+    ancien_temps = pygame.time.get_ticks() / 1000  # Mettre à jour ancien_temps
 
     # Mettre à jour l'affichage
     pygame.display.flip()
+
+    # Limiter à 60 images par seconde
+    horloge.tick(60)
 
 # Quitter Pygame
 pygame.quit()

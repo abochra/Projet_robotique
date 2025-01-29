@@ -18,8 +18,8 @@ class Robot:
         #self.vitesse = 1  # Vitesse de déplacement (cases par pas : ici en 1 mouvement il se déplace d'une case)
         
         # Pour l'instant nos vitesses sont identiques.
-        self.vitesse_roue_gauche = 1 
-        self.vitesse_roue_droite = 1 
+        self.vitesse_roue_gauche = 10 * (1/60) #en cm/s
+        self.vitesse_roue_droite = 10 *(1/60) #en cm/s
 
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
 
@@ -89,6 +89,8 @@ class Horloge:
      #renvoie le temps passé depuis le début de la simulation 
         temps_passé = pygame.time.get_ticks()-self.start
         secondes = temps_passé // 1000
-        millisecondse = (temps_passé % 1000) // 10  # Convert to milliseconds
+        millisecondse = (temps_passé % 1000) // 10  # Convertir en milliseconds
         return secondes, millisecondse
 
+    def tick(self, fps):
+        pygame.time.delay(int(1000 / fps))  # Definir le temps entre deux frames

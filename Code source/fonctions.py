@@ -1,7 +1,7 @@
 import pygame
 import math
 import time
-from simulation import Robot, Environment, Obstacle
+from simulation import Robot, Environment, Obstacle, Horloge
 
 
 #Affichage des obstacles 
@@ -62,3 +62,18 @@ def est_dans_objet(self, obj, x, y):
 
     if obj.categorie == 'R':
         return 
+
+
+
+def compteur_de_vitesse(robot, ancienne_position, ancien_temps): 
+    # Calculer la distance parcourue
+    distance_parcourue = math.sqrt((robot.x - ancienne_position[0]) ** 2 + (robot.y - ancienne_position[1]) ** 2)
+
+    # Calculer le temps écoulé
+    temps_actuel = pygame.time.get_ticks() / 1000  # Temps actuel en secondes
+    delta = temps_actuel - ancien_temps  # Temps écoulé entre deux frames
+
+    # Calculer la vitesse
+    if delta > 0:
+        return distance_parcourue / delta
+    return 0  # Retourner 0 si delta n'est pas supérieur à 0
