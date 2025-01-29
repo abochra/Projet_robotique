@@ -2,6 +2,7 @@ import pygame
 import math
 import time
 from simulation import Robot, Environment, Obstacle
+from fonctions import *
 
 # Initialisation de Pygame
 pygame.init()
@@ -22,47 +23,6 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    #Affichage des obstacles 
-    def afficher_obstacle(list):
-        for obs in list:
-            if obs.categorie == 'C':  #Si l'obstacle est un carré
-                pygame.draw.rect(screen,(0,255,0), pygame.Rect(obs.centre[0] - obs.cote//2, obs.centre[1] - obs.cote//2, obs.cote, obs.cote))
-                #Pygame.Rect(left,top, width, height) 
-            if obs.categorie == 'O':  #Si l'obstacle est un cercle
-                pygame.draw.circle(screen, (0,255,0), (obs.centre[0], obs.centre[1]), obs.cote)
-
-            if obs.categorie == 'R':  #Si l'obstacle est un rectangle
-                pygame.draw.rect(screen, (0,255,0), pygame.Rect(obs.centre[0] - obs.cote//2, obs.centre[1] - obs.cote_r//2, obs.cote, obs.cote_r))
-
-    def tracer_carre(Robot, cote, environnement, speed):
-        side_length = 0
-        for _ in range(4):  # Le robot trace 4 côtés du carré
-            dot_x=robot.x
-            dot_y=robot.y
-            if environnement.hors_limite(dot_x, dot_y):
-                return
-            while side_length < cote:
-                if environnement.hors_limite(dot_x, dot_y):
-                    return
-                Robot.aller_en_avant(environment, speed)  # Déplace le robot en avant
-                side_length += speed
-                screen.fill((255, 255, 255))
-                afficher_obstacle(obstacles)
-                pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
-                dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
-                dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
-                pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
-    		
-                pygame.display.flip()  # Ajouter la distance parcourue
-            Robot.tourne_a_droite(90)  # Après chaque côté, tourner de 90°
-            side_length = 0  # Réinitialiser la distance pour le côté suivant
-            
-            screen.fill((255, 255, 255))
-            pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
-            dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
-            dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
-            pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
-            pygame.display.flip()
             
     # Gestion des mouvements
     
@@ -78,7 +38,7 @@ while running:
     if keys[pygame.K_RIGHT]:
         robot.tourne_a_droite(movement_speed)  # Rotation droite (augmenter orientation)
     if keys[pygame.K_c]:
-        tracer_carre(robot, 200, environment, 1)
+        tracer_carre(screen, robot, 200, environment, obstacles, 1)
         
     # Quitter pygame
     if keys[pygame.K_q]:
@@ -86,7 +46,7 @@ while running:
 
     # Effacer l'écran
     screen.fill((255, 255, 255))  # Remplir l'écran de blanc
-    afficher_obstacle(obstacles)
+    afficher_obstacle(screen, obstacles)
     # dessiner robot
     pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)  # Robot in blue
     
