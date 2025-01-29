@@ -3,7 +3,7 @@ import time
 class Robot:
     def __init__(self, x, y, orientation = 0): # Quand on met un égal dans les paramètres on initialise directement : on peut donc appeler le constructeur sans préciser l'orientation
         """Initialise le robot avec une position et une orientation et une vitesse.
-            avec x : la position x 
+            avec :param x:  la position x:
                 y : la position y
                 orientation :  Angle en degrés
                 vitesse_roue_droite : vitesse de déplacement de la roue droite 
@@ -51,13 +51,13 @@ class Robot:
     def tourne_a_gauche(self):
         """Tourne le robot à gauche (anti-horaire)."""
         # On augmente l'angle de 45° à chaque mouvement
-        self.orientation += vitesse_roue_gauche # c'est mieux 45 ou 90 ??? 
+        self.orientation += self.vitesse_roue_gauche # c'est mieux 45 ou 90 ??? 
         
 
     def tourne_a_droite(self):
         """Tourne le robot à droite (horaire)."""
         # On diminue l'angle de 45° à chaque mouvement
-        self.orientation -= vitesse_roue_gauche
+        self.orientation -= self.vitesse_roue_droite 
 	    	  
 
 class Environment:
