@@ -39,8 +39,8 @@ class Robot:
     def aller_en_arriere(self, environnement):
         """Déplace le robot en arrière dans la direction actuelle
         Vérifie les liamites de l'environnement, il s'arrete si il est à la frontière"""
-        new_x = self.x - self.vitesse * math.cos(math.radians(self.orientation))
-        new_y = self.y + self.vitesse * math.sin(math.radians(self.orientation))
+        new_x = self.x - self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
+        new_y = self.y + self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
         # Vérif déplacement possible
         if not environnement.hors_limite(new_x, new_y):
             self.x = new_x
@@ -48,13 +48,13 @@ class Robot:
         else:
             print("Déplacement impossible !")
 
-    def tourne_a_gauche(self, speed):
+    def tourne_a_gauche(self):
         """Tourne le robot à gauche (anti-horaire)."""
         # On augmente l'angle de 45° à chaque mouvement
         self.orientation += speed # c'est mieux 45 ou 90 ??? 
         
 
-    def tourne_a_droite(self, speed):
+    def tourne_a_droite(self):
         """Tourne le robot à droite (horaire)."""
         # On diminue l'angle de 45° à chaque mouvement
         self.orientation -= speed 
