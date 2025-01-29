@@ -1,5 +1,7 @@
 import math
 import time
+import pygame
+
 class Robot:
     def __init__(self, x, y, orientation = 0): # Quand on met un égal dans les paramètres on initialise directement : on peut donc appeler le constructeur sans préciser l'orientation
         """Initialise le robot avec une position et une orientation et une vitesse.
@@ -23,10 +25,9 @@ class Robot:
 
 		# convertion en radians : math.radians()
     def aller_en_avant(self, environnement):
-        """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche 
-            et droite.
-            Pour l'instant les vitesses sont les même.
-            Vérifie les limites de l'environnement, il s'arrete si il est à la frontière"""
+        """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche et droite.
+            Pour l'instant les vitesses sont identiques.
+            Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière"""
         new_x = self.x + self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
         new_y = self.y - self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
         # Vérif déplacement possible
@@ -38,7 +39,7 @@ class Robot:
 
     def aller_en_arriere(self, environnement):
         """Déplace le robot en arrière dans la direction actuelle
-        Vérifie les liamites de l'environnement, il s'arrete si il est à la frontière"""
+        Vérifie les liamites de l'environnement, il s'arrete s'il est à la frontière"""
         new_x = self.x - self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
         new_y = self.y + self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
         # Vérif déplacement possible
@@ -51,7 +52,7 @@ class Robot:
     def tourne_a_gauche(self):
         """Tourne le robot à gauche (anti-horaire)."""
         # On augmente l'angle de 45° à chaque mouvement
-        self.orientation += self.vitesse_roue_gauche # c'est mieux 45 ou 90 ??? 
+        self.orientation += self.vitesse_roue_gauche 
         
 
     def tourne_a_droite(self):
@@ -62,7 +63,7 @@ class Robot:
 
 class Environment:
     def __init__(self, largeur, longueur):
-        """Initialise l'environnement avec des dimensions."""
+        """Initialise l'environnement avec des dimensions largeur et longueur."""
         self.largeur = largeur
         self.longueur = longueur
 
