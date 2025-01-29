@@ -51,7 +51,7 @@ class Robot:
     def tourne_a_gauche(self):
         """Tourne le robot à gauche (anti-horaire)."""
         # On augmente l'angle de 45° à chaque mouvement
-        self.orientation += speed # c'est mieux 45 ou 90 ??? 
+        self.orientation += vitesse_roue_gauche # c'est mieux 45 ou 90 ??? 
         
 
     def tourne_a_droite(self):
