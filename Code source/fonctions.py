@@ -22,12 +22,13 @@ def afficher_obstacle(screen, list):
 #Tracé d'un carré d'une taille qu'on va donner
 def tracer_carre(screen, robot, cote, environnement, liste):
     """Fonction pour que le robot trace un carré sur l'interface graphique.
-    Elle prend en paramètre la surface de l'interface graphique, le robot, la taille du carré (cote), l'environnement, la liste des obstacles et la vitesse du robot.
+    Elle prend en paramètre la surface de l'interface graphique, le robot, la taille du carré (cote), l'environnement, la liste des obstacles.
     """
     side_length = 0
     for _ in range(4):  # Le robot trace 4 côtés du carré
-        dot_x=robot.x
-        dot_y=robot.y
+        side_length = 0  # Reset side_length for each side
+        dot_x = robot.x
+        dot_y = robot.y
         if environnement.hors_limite(dot_x, dot_y):
             return
         while side_length < cote:
@@ -43,8 +44,7 @@ def tracer_carre(screen, robot, cote, environnement, liste):
             pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
         
             pygame.display.flip()  # Ajouter la distance parcourue
-        robot.tourne_a_droite(90)  # Après chaque côté, tourner de 90°
-        side_length = 0  # Réinitialiser la distance pour le côté suivant
+        robot.tourne_a_gauche(90)  # Après chaque côté, tourner de 90°
         
         screen.fill((255, 255, 255))
         pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)

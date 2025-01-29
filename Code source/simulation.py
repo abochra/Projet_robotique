@@ -49,16 +49,15 @@ class Robot:
         else:
             print("Déplacement impossible !")
 
-    def tourne_a_gauche(self):
+    def tourne_a_gauche(self, rotation_speed):
         """Tourne le robot à gauche (anti-horaire)."""
         # On augmente l'angle de 45° à chaque mouvement
-        self.orientation += self.vitesse_roue_gauche 
+        self.orientation += rotation_speed 
         
 
-    def tourne_a_droite(self):
-        """Tourne le robot à droite (horaire)."""
-        # On diminue l'angle de 45° à chaque mouvement
-        self.orientation -= self.vitesse_roue_droite 
+    def tourne_a_droite(self, rotation_speed):
+        """Fait tourner le robot à droite en augmentant son angle d'orientation."""
+        self.orientation -= rotation_speed 
 	    	  
 
 class Environment:
@@ -88,4 +87,8 @@ class Horloge:
         self.start=pygame.time.get_ticks()
     def temps_passé(self):
      #renvoie le temps passé depuis le début de la simulation 
-        return pygame.time.get_ticks()-self.start
+        temps_passé = pygame.time.get_ticks()-self.start
+        secondes = temps_passé // 1000
+        millisecondse = (temps_passé % 1000) // 10  # Convert to milliseconds
+        return secondes, millisecondse
+

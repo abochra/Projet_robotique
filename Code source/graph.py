@@ -15,7 +15,7 @@ pygame.display.set_caption("Simulation de Robot")
 environment = Environment(1000, 1000)  # Dimensions de l'environnement
 robot = Robot(400, 300)  # Position initiale du robot
 obstacles = [Obstacle((500,600), 35, 'C'), Obstacle((800,300), 40, 'R', 20), Obstacle((400,400), 50, 'O')]
-
+horloge = Horloge()
 
 # Boucle de jeu
 running = True
@@ -32,13 +32,13 @@ while running:
     # Gestion des mouvements
     keys = pygame.key.get_pressed()
     if keys[pygame.K_UP]:
-        robot.aller_en_avant(environment, movement_speed)  # avancer
+        robot.aller_en_avant(environment)  # avancer
     if keys[pygame.K_LEFT]:
-        robot.tourne_a_gauche(movement_speed) # Rotation gauche (diminuer orientation)
+        robot.tourne_a_gauche(rotation_speed) # Rotation gauche (diminuer orientation)
     if keys[pygame.K_RIGHT]:
-        robot.tourne_a_droite(movement_speed)  # Rotation droite (augmenter orientation)
+        robot.tourne_a_droite(rotation_speed)  # Rotation droite (augmenter orientation)
     if keys[pygame.K_c]:
-        tracer_carre(screen, robot, 200, environment, obstacles, 1)
+        tracer_carre(screen, robot, 50, environment, obstacles)
         
     # Quitter pygame
     if keys[pygame.K_q]:
@@ -56,6 +56,12 @@ while running:
 
     # dessiner devant robot
     pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)  # Red dot at the front
+
+    seconds, milliseconds = horloge.temps_passé()  # Get elapsed time in seconds and milliseconds
+
+    font = pygame.font.Font(None, 36)  # Create a font object
+    timer_text = font.render(f"{seconds}.{milliseconds:02d}", True, (0, 0, 0))  # Render the timer text
+    screen.blit(timer_text, (10, 10))  # Draw the timer at the top-left corner
 
     # Mettre à jour l'affichage
     pygame.display.flip()
