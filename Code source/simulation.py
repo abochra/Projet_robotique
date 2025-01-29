@@ -57,23 +57,8 @@ class Robot:
     def tourne_a_droite(self):
         """Tourne le robot à droite (horaire)."""
         # On diminue l'angle de 45° à chaque mouvement
-        self.orientation -= speed 
-    
-    def tracer_carre(self, cote, environnement, speed):
-        side_length = 0
-        for _ in range(4):  # Le robot trace 4 côtés du carré
-            while side_length < cote:
-                self.aller_en_avant(environnement, speed)  # Déplace le robot en avant
-                side_length += speed  # Ajouter la distance parcourue
-                
-            
-            self.tourne_a_droite(90)  # Après chaque côté, tourner de 90°
-            side_length = 0  # Réinitialiser la distance pour le côté suivant
-            time.sleep(0.5)
-
+        self.orientation -= vitesse_roue_gauche
 	    	  
-
-
 
 class Environment:
     def __init__(self, largeur, longueur):
