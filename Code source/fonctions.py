@@ -8,7 +8,8 @@ from simulation import Robot, Environment, Obstacle, Horloge
 def afficher_obstacle(screen, list):
     """Affiche sur l'interface graphique de Pygame les obstacles que le robot devra contourner.
     Les obstacles peuvent être des cercles (obs.categorie == 'O'), des carrés (obs.categorie == 'C') ou des rectangles (obs.categorie == 'R').
-    La fonction prend en paramètre la surface de l'interface graphique et la liste des obstacles à afficher.
+    :screen: la surface sur laquelle afficher les obstacles
+    :list: la liste d'obstacles à afficher
     """
     for obs in list:
         if obs.categorie == 'C':  #Si l'obstacle est un carré
@@ -23,6 +24,11 @@ def afficher_obstacle(screen, list):
 def tracer_carre(screen, robot, cote, environnement, liste):
     """Fonction pour que le robot trace un carré sur l'interface graphique.
     Elle prend en paramètre la surface de l'interface graphique, le robot, la taille du carré (cote), l'environnement, la liste des obstacles.
+    :screen: la surface sur laquelle le robot va tracer un carré
+    :robot: l'objet qui va tracer le carré
+    :cote: le côté du carré à tracer
+    :environnement: l'environnement dans lequel est le robot
+    :liste: la liste d'obstacles à afficher
     """
     side_length = 0
     for _ in range(4):  # Le robot trace 4 côtés du carré
