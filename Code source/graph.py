@@ -8,7 +8,7 @@ from fonctions import *  # Importer toutes les fonctions nécessaires
 pygame.init()
 
 # Dimensions de la fenêtre
-screen = pygame.display.set_mode((1000, 1000))
+screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 pygame.display.set_caption("Simulation de Robot")
 
 # Création de l'environnement et du robot
