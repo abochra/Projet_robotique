@@ -59,8 +59,13 @@ def tracer_carre(screen, robot, cote, environnement, liste):
         pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
         pygame.display.flip()
 
-#Cherche si le robot est dans un objet
-def est_dans_objet(self, obj, x, y):
+#Cherche si un point est dans un objet
+def est_dans_objet(obj, x, y):
+    """Cherche à savoir si un point se trouve dans un obstacle.
+    :obj: obstacle 
+    :x: coordonnée x du point
+    :y: coordonnée y du point
+    """
     if obj.categorie == 'O':
         return
     if obj.categorie == 'C':
@@ -72,6 +77,11 @@ def est_dans_objet(self, obj, x, y):
 
 
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps): 
+    """Calculer la vitesse du robot.
+    :robot: l'objet dont on étudie la vitesse
+    :ancienne_position: coordonnées (x,y) de la position antérieure du robot
+    :ancien_temps: temps associé à l'ancienne position du robot 
+    """
     # Calculer la distance parcourue
     distance_parcourue = math.sqrt((robot.x - ancienne_position[0]) ** 2 + (robot.y - ancienne_position[1]) ** 2)
 
