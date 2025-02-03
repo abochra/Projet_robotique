@@ -90,6 +90,7 @@ def obstacle_trouve(self, environnement):
     for obs in environnement.liste_obs:
         if est_dans_objet(obs, self.x, self.y):
             return 1
+    return 0
     
 
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps): 
