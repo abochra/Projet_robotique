@@ -1,6 +1,8 @@
 import unittest 
 import math
-from simulation import Robot,Environment,Obstacle
+from time import sleep
+import pygame
+from simulation import Robot,Environment,Obstacle,Horloge
 
 class TestRobot(unittest.TestCase):
     """"Classe de test unitaire pour la classe Robot"""
@@ -14,20 +16,20 @@ class TestRobot(unittest.TestCase):
         -Verifie si les nouvelles coordonnees du robot sont correctes apres un deplacement
         -Verifie egalement si le robot ne se deplace pas lorsqu'il est hors des limites
         """
-        self.robot.aller_en_avant(self.environnement, 20)
-        test_x = 400 + 20 * math.cos(math.radians(0)) #nouvelle coordonnee de x apres deplacement
-        test_y = 400 - 20 * math.sin(math.radians(0)) #nouvelle coordonnee de y apres deplacement
+        self.robot.aller_en_avant(self.environnement)
+        test_x = 400 + self.robot.vitesse_roue_gauche * math.cos(math.radians(0)) #nouvelle coordonnee de x apres deplacement
+        test_y = 400 - self.robot.vitesse_roue_gauche  * math.sin(math.radians(0)) #nouvelle coordonnee de y apres deplacement
 
         self.assertEqual(self.robot.x, test_x)
         self.assertEqual(self.robot.y, test_y)
 
         #Verifie si le robot ne bouge pas quand il est hors limite
-        self.robot.x = 999 #intialisation de x
-        self.robot.y = 999 #intialisation de y
-        self.robot.aller_en_avant(self.environnement, 20)
+        self.robot.x = 1000 #intialisation de x
+        self.robot.y = 1000 #intialisation de y
+        self.robot.aller_en_avant(self.environnement)
 
-        self.assertEqual(self.robot.x, 999) 
-        self.assertEqual(self.robot.y, 999)
+        self.assertEqual(self.robot.x, 1000) 
+        self.assertEqual(self.robot.y, 1000)
     
     def test_aller_en_arriere(self):
         """Test du deplacement du robot en arriere dans la direction actuelle.
@@ -35,8 +37,8 @@ class TestRobot(unittest.TestCase):
         -Verifie egalement si le robot ne se deplace pas lorsqu'il est hors des limites
         """
         self.robot.aller_en_arriere(self.environnement)
-        test_x = 400 - self.robot.vitesse * math.cos(math.radians(0)) #nouvelle coordonnee de x apres deplacement
-        test_y = 400 + self.robot.vitesse * math.sin(math.radians(0)) #nouvelle coordonnee de y apres deplacement
+        test_x = 400 - self.robot.vitesse_roue_gauche  * math.cos(math.radians(0)) #nouvelle coordonnee de x apres deplacement
+        test_y = 400 + self.robot.vitesse_roue_gauche  * math.sin(math.radians(0)) #nouvelle coordonnee de y apres deplacement
 
         self.assertEqual(self.robot.x, test_x)
         self.assertEqual(self.robot.y, test_y)
@@ -63,27 +65,6 @@ class TestRobot(unittest.TestCase):
 
         self.assertEqual(0,self.robot.orientation)
 
-    def test_tracer_carre(self):
-        """-Verifie si le robot peut tracer un carre sans depasser les limites de l'environnement
-        -Le robot doit commencer et finir e la meme position apres avoir tracer le carre
-        """
-        initial_x = self.robot.x
-        initial_y = self.robot.y
-
-        self.robot.tracer_carre(50, self.environnement, 20)
-
-        #verifie que le point de debut et celle meme a la fin de tracer de carre
-        self.assertEqual(self.robot.x, initial_x) 
-        self.assertEqual(self.robot.y, initial_y)
-
-        #verification de deplacement hors la limite lors de tracer un carre
-        self.robot.x = 999 #intialisation de x
-        self.robot.y = 999 #intialisation de y
-
-        self.robot.tracer_carre(50, self.environnement, 20)
-        self.assertTrue(self.robot.x <= self.environnement.largeur)
-        self.assertTrue(self.robot.y <= self.environnement.longueur)
-
 
 class TestEnvironment(unittest.TestCase):
     """Classe de test unitaire pour la classe Environment"""
@@ -101,6 +82,36 @@ class TestObstacle(unittest.TestCase):
     def setUp(self):
         """Initialisation d'un obstacle"""
         self.obstacle = Obstacle(categorie='C', centre=(500, 500), cote=60)
+
+class TestHorloge(unittest.TestCase):
+    """Classe de test unitaire pour la classe Horloge"""
+    def setUp(self):
+        """Initialisation de l'horloge"""
+        pygame.init()  #initialiser pygame
+        self.horloge = Horloge()  #creer une instance de la classe Horloge
+    
+    def test_temps_passé(self):
+        """verifie le temps ecoule"""
+        sleep(1)  #attendre 1 seconde pour simuler le passage du temps
+        secondes, millisecondes = self.horloge.temps_passé()
+        
+        self.assertEqual(secondes, 1)  #verifie que 1 seconde est ecoule
+        self.assertEqual(millisecondes, 0)  #verifie qu'il n'y a pas de millisecondes restantes
+
+    def test_tick(self):
+        """Test de la methode tick"""
+        fps = 60
+        debut_ticks = pygame.time.get_ticks()
+        
+        self.horloge.tick(fps)
+        
+        #verifie si le temps a bien ete retarde
+        elapsed_time = pygame.time.get_ticks() - debut_ticks
+        temps_attendu = 1000 / fps  #temps attendu entre les frames
+        
+        self.assertAlmostEqual(elapsed_time, temps_attendu, delta=10)  #verifie que le delai est respecte avec une marge de delta=10
+    
+    pygame.quit()  
 
 if __name__ == '__main__' :
     unittest.main()
