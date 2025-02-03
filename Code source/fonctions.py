@@ -82,7 +82,7 @@ def est_dans_objet(obj, x, y):
         demi_longueur = cote/2
         return (obj_x - demi_largeur <= x <= obj_x + demi_largeur and obj_y - demi_longueur <= y <= obj_y + demi_longueur)
 
-
+#Cherche si le robot trouve un obstacle dans son chemin
 def obstacle_trouve(self, environnement):
     """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
     :environnement: l'environnement dans lequel se déplace le robot
