@@ -61,7 +61,7 @@ def tracer_carre(screen, robot, cote, environnement, liste):
 
 #Cherche si un point est dans un objet
 def est_dans_objet(obj, x, y):
-    """Cherche à savoir si un point se trouve dans un obstacle.
+    """Cherche à savoir si un point se trouve dans un obstacle. Retourne 1 si on a trouvé un objet sinon 0.
     :obj: obstacle 
     :x: coordonnée x du point
     :y: coordonnée y du point
@@ -83,6 +83,11 @@ def est_dans_objet(obj, x, y):
         return (obj_x - demi_largeur <= x <= obj_x + demi_largeur and obj_y - demi_longueur <= y <= obj_y + demi_longueur)
 
 
+def obstacle_trouve(self, environnement):
+    """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
+    :environnement: l'environnement dans lequel se déplace le robot
+    """
+    
 
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps): 
     """Calculer la vitesse du robot.
