@@ -73,11 +73,14 @@ def est_dans_objet(obj, x, y):
         dist = math.sqrt((x - obj_x)**2 + (y - obj_y)**2)
         return dist <= cote
     if cat == 'C':
-        
-        return
+        demi = cote/2
+        return (obj_x - demi <= x <= obj_x  + demi and obj_y - demi <= y <= obj_y + demi)
 
     if cat == 'R':
-        return 
+        larg = obj.cote_r
+        demi_largeur = larg/2
+        demi_longueur = cote/2
+        return (obj_x - demi_largeur <= x <= obj_x + demi_largeur and obj_y - demi_longueur <= y <= obj_y + demi_longueur)
 
 
 
