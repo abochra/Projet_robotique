@@ -66,12 +66,17 @@ def est_dans_objet(obj, x, y):
     :x: coordonnée x du point
     :y: coordonnée y du point
     """
-    if obj.categorie == 'O':
-        return
-    if obj.categorie == 'C':
+    cat = obj.categorie
+    obj_x,obj_y = obj.centre
+    cote = obj.cote
+    if cat == 'O':
+        dist = math.sqrt((x - obj_x)**2 + (y - obj_y)**2)
+        return dist <= cote
+    if cat == 'C':
+        
         return
 
-    if obj.categorie == 'R':
+    if cat == 'R':
         return 
 
 
