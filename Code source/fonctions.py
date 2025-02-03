@@ -87,6 +87,9 @@ def obstacle_trouve(self, environnement):
     """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
     :environnement: l'environnement dans lequel se déplace le robot
     """
+    for obs in environnement.liste_obs:
+        if est_dans_objet(obs, self.x, self.y):
+            return 1
     
 
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps): 
