@@ -10,6 +10,7 @@ class Robot:
             :orientation: angle en degrés
             :vitesse_roue_droite: vitesse de déplacement de la roue droite 
             :vitesse_roue_gauche: vitesse de déplacement de la roue gauche
+            :ecart_roue: ecart entre les roues
         """
         # coordonnées en 2D stockées en float (utile pour la diagonale)
         self.x = x
@@ -23,8 +24,7 @@ class Robot:
         self.ecart_roue = 0.5 #en cm
 
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
-
-		# convertion en radians : math.radians()
+        # convertion en radians : math.radians()
     def aller_en_avant(self, environnement):
         """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche et droite.
         Pour l'instant les vitesses sont identiques.
@@ -32,8 +32,15 @@ class Robot:
         :environnement: environnement dans lequel le robot se déplace
         """
         vitesse = ((self.vitesse_roue_gauche + self.vitesse_roue_droite)/2)
-        new_x = self.x +  vitesse * math.cos(math.radians(self.orientation))
-        new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
+
+        # Calcul de la vitesse angulaire
+        vitesse_angle = (self.vitesse_roue_droite - self.vitesse_roue_gauche) / self.ecart_roue
+             
+        # Mise à jour de l'orientation en fonction de vitesse_angle et 1/60 (conversion en degrés)
+        self.orientation += math.degrees(vitesse_angle * (1/60))
+
+        new_x = self.x +  vitesse * math.cos(math.radians(self.orientation)) 
+        new_y = self.y - vitesse * math.sin(math.radians(self.orientation)) 
         # Vérif déplacement possible
         if not environnement.hors_limite(new_x, new_y) and (obstacle_trouve(new_x,new_y,environnement)==0):
             self.x = new_x

@@ -74,10 +74,10 @@ while running:
     timer_text = font.render(f"{seconds}.{milliseconds:02d}", True, (0, 0, 0))  # Afficher le temps écoulé
     screen.blit(timer_text, (10, 10))  # Dessiner temps en haut à gauche
 
-    roue_droite_text = font.render(f"vitesse roue droite:", True, (0, 0, 0))  # Afficher le temps écoulé
+    roue_droite_text = font.render(f"vitesse roue droite:", True, (0, 0, 0))  # Afficher vitesse roue droite
     screen.blit(roue_droite_text, (10, 80))  # Dessiner temps en haut à gauche
 
-    roue_gauche_text = font.render(f"vitesse roue gauche:", True, (0, 0, 0))  # Afficher le temps écoulé
+    roue_gauche_text = font.render(f"vitesse roue gauche:", True, (0, 0, 0))  # Afficher vitesse roue gauche
     screen.blit(roue_gauche_text, (10, 100))  # Dessiner temps en haut à gauche
 
     ancienne_position = (robot.x, robot.y)  # Mettre à jour la position du robot
