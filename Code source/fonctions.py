@@ -3,9 +3,12 @@ import math
 from simulation import obstacle_trouve
 
 def afficher_obstacle(screen, liste):
+    """Affiche sur l'interface graphique de Pygame les obstacles que le robot devra contourner.
+    Les obstacles peuvent être des cercles (obs.categorie == 'O'), des carrés (obs.categorie == 'C') ou des rectangles (obs.categorie == 'R').
+    :screen: la surface sur laquelle afficher les obstacles
+    :list: la liste d'obstacles à afficher
     """
-    Affiche les obstacles de la liste sur la surface fournie.
-    """
+
     for obs in liste:
         if obs.categorie == 'C':
             pygame.draw.rect(screen, (0, 255, 0),
@@ -21,11 +24,15 @@ def afficher_obstacle(screen, liste):
                                          obs.cote, obs.cote_r))
 
 def tracer_carre(screen, robot, cote, environnement, liste):
+    """Fonction pour que le robot trace un carré sur l'interface graphique.
+    Elle prend en paramètre la surface de l'interface graphique, le robot, la taille du carré (cote), l'environnement, la liste des obstacles.
+    :screen: la surface sur laquelle le robot va tracer un carré
+    :robot: l'objet qui va tracer le carré
+    :cote: le côté du carré à tracer
+    :environnement: l'environnement dans lequel est le robot
+    :liste: la liste d'obstacles à afficher
     """
-    Fait tracer au robot un carré de côté 'cote'.
-    Le robot se déplace par petits incréments et actualise l'affichage.
-    Si le robot rencontre un obstacle ou sort des limites, le tracé est interrompu.
-    """
+
     for _ in range(4):
         distance_parcourue = 0
         while distance_parcourue < cote:
@@ -59,10 +66,13 @@ def tracer_carre(screen, robot, cote, environnement, liste):
         pygame.time.delay(100)
 
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps):
+    """Calculer la vitesse du robot.
+    :robot: l'objet dont on étudie la vitesse
+    :ancienne_position: coordonnées (x,y) de la position antérieure du robot
+    :ancien_temps: temps associé à l'ancienne position du robot 
     """
-    Calcule la vitesse du robot (en cm/s) à partir de la distance parcourue
-    entre la position précédente et la position actuelle.
-    """
+    # Calculer la distance parcourue
+
     distance = math.sqrt((robot.x - ancienne_position[0]) ** 2 + (robot.y - ancienne_position[1]) ** 2)
     temps_actuel = pygame.time.get_ticks() / 1000
     delta = temps_actuel - ancien_temps

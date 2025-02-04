@@ -2,10 +2,16 @@ import math
 import pygame
 
 class Robot:
-    def __init__(self, x, y, orientation=0):
+    def __init__(self, x, y, orientation=0): # Quand on met un égal dans les paramètres on initialise directement : on peut donc appeler le constructeur sans préciser l'orientation
+        """Initialise le robot avec une position, une orientation et une vitesse.
+            :x: position x
+            :y: position y
+            :orientation: angle en degrés
+            :vitesse_roue_droite: vitesse de déplacement de la roue droite 
+            :vitesse_roue_gauche: vitesse de déplacement de la roue gauche
+            :ecart_roue: ecart entre les roues
         """
-        Initialise le robot avec une position, une orientation et des vitesses de roues.
-        """
+
         self.x = x
         self.y = y 
         self.orientation = orientation  
@@ -14,10 +20,12 @@ class Robot:
         self.ecart_roue = 0.5  # distance entre les roues (cm)
 
     def aller_en_avant(self, environnement):
+        """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche et droite.
+        Pour l'instant les vitesses sont identiques.
+        Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
+        :environnement: environnement dans lequel le robot se déplace
         """
-        Déplace le robot en avant en tenant compte des vitesses de roues.
-        Le déplacement est annulé si le nouveau point est hors limites ou dans un obstacle.
-        """
+
         # Calcul de la vitesse linéaire et angulaire
         vitesse = (self.vitesse_roue_gauche + self.vitesse_roue_droite) / 2
         vitesse_angle = (self.vitesse_roue_droite - self.vitesse_roue_gauche) / self.ecart_roue
@@ -32,6 +40,11 @@ class Robot:
             print("Déplacement impossible !")
 
     def aller_en_arriere(self, environnement):
+        """Déplace le robot en arrière dans la direction actuelle
+        Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
+        :environnement: environnement dans lequel le robot se déplace
+        """
+
         new_x = self.x - self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
         new_y = self.y + self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
         if not environnement.hors_limite(new_x, new_y):
@@ -41,9 +54,17 @@ class Robot:
             print("Déplacement impossible !")
 
     def tourne_a_gauche(self, rotation_speed):
+        """Tourne le robot à gauche (anti-horaire).
+        :rotation_speed: vitesse de rotation du robot
+        """
+
         self.orientation += rotation_speed 
 
     def tourne_a_droite(self, rotation_speed):
+        """Fait tourner le robot à droite en augmentant son angle d'orientation.
+        :rotation_speed: vitesse de rotation du robot
+        """
+
         self.orientation -= rotation_speed
 
     def detecter_obstacle(self, environnement, max_distance=200, step=5):
@@ -61,22 +82,32 @@ class Robot:
 
 
 class Environment:
+    """Initialise l'environnement avec des dimensions largeur et longueur.
+        :largeur: largeur de l'environnement
+        :longueur: longueur de l'environnement
+        """
+
     def __init__(self, largeur, longueur, liste_obs=[]):
         self.largeur = largeur
         self.longueur = longueur
         self.liste_obs = liste_obs
 
     def hors_limite(self, x, y):
+        """Vérifie si une position est hors limites.
+        :x: coordonnée x d'un point
+        :y: coordonnée y d'un point
         """
-        Retourne True si le point (x,y) est hors des limites de l'environnement.
-        """
+
         return x < 0 or x >= self.largeur or y < 0 or y >= self.longueur
 
 
 def est_dans_objet(obj, x, y):
+    """Cherche à savoir si un point se trouve dans un obstacle. Retourne 1 si on a trouvé un objet sinon 0.
+    :obj: obstacle 
+    :x: coordonnée x du point
+    :y: coordonnée y du point
     """
-    Teste si le point (x,y) est à l'intérieur de l'obstacle.
-    """
+
     cat = obj.categorie
     obj_x, obj_y = obj.centre
     cote = obj.cote
@@ -93,9 +124,10 @@ def est_dans_objet(obj, x, y):
 
 
 def obstacle_trouve(x, y, environnement):
+    """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
+    :environnement: l'environnement dans lequel se déplace le robot
     """
-    Retourne 1 si le point (x,y) se trouve dans un obstacle de l'environnement, sinon 0.
-    """
+
     for obs in environnement.liste_obs:
         if est_dans_objet(obs, x, y):
             return 1
@@ -104,9 +136,14 @@ def obstacle_trouve(x, y, environnement):
 
 class Obstacle:
     def __init__(self, centre, cote, categorie, cote_r=0):
+        """Initialise les dimensions de l'obstacle
+        Peut etre un cercle 'O' un carre 'C' ou un rectangle 'R', si c'est un rectangle cote_r est initialisé sinon vaut 0. 
+        :centre: coordonnées (x,y) du centre de la forme
+        :cote: cote ou rayon de la forme
+        :categorie: forme de l'obstacle (cercle ou carré ou rectangle)
+        :cote_r: largeur du rectangle si categorie = 'R'
         """
-        Initialise un obstacle qui peut être un cercle ('O'), un carré ('C') ou un rectangle ('R').
-        """
+
         self.centre = (centre[0], centre[1])
         self.cote = cote
         self.categorie = categorie
@@ -115,13 +152,23 @@ class Obstacle:
 
 class Horloge:
     def __init__(self):
+        """Initialise l'horloge de la simulation.
+        """
+
         self.start = pygame.time.get_ticks()
 
     def temps_passé(self):
+        """Renvoie le temps passé depuis le début de la simulation.
+        """
+
         temps = pygame.time.get_ticks() - self.start
         secondes = temps // 1000
         millisecondes = (temps % 1000) // 10
         return secondes, millisecondes
 
     def tick(self, fps):
+        """Définit le temps entre 2 frames 
+        :fps: nombre d'images affichées par seconde
+        """
+
         pygame.time.delay(int(1000 / fps))
