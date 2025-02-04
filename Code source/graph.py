@@ -1,7 +1,7 @@
 import pygame
 import math
 from simulation import Robot, Environment, Obstacle, Horloge
-from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse, detecter_obstacle
+from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse
 
 pygame.init()
 
@@ -22,7 +22,7 @@ ancien_temps = pygame.time.get_ticks() / 1000
 ancienne_position = (robot.x, robot.y)
 
 # Variables de contrôle
-movement_speed = 450   # vitesse en cm/s
+movement_speed = 450   # en cm/s
 rotation_speed = 10    # en degrés
 vitesseG = 1           # état de la roue gauche (1 = active, 0 = arrêt)
 vitesseD = 1           # état de la roue droite
@@ -35,10 +35,10 @@ while running:
 
     keys = pygame.key.get_pressed()
 
-    # Mouvement avant
+    # Gestion des mouvements
     if keys[pygame.K_UP]:
-        robot.vitesse_roue_gauche = movement_speed * (1/60) if vitesseG else 0
-        robot.vitesse_roue_droite = movement_speed * (1/60) if vitesseD else 0
+        robot.vitesse_roue_gauche = movement_speed * (1 / 60) if vitesseG else 0
+        robot.vitesse_roue_droite = movement_speed * (1 / 60) if vitesseD else 0
         robot.aller_en_avant(environment)
     if keys[pygame.K_LEFT]:
         robot.tourne_a_gauche(rotation_speed)
@@ -46,21 +46,21 @@ while running:
         robot.tourne_a_droite(rotation_speed)
     if keys[pygame.K_c]:
         tracer_carre(screen, robot, 100, environment, obstacles)
-    # Alterner la vitesse de la roue gauche
+    # Modification de la vitesse de la roue gauche
     if keys[pygame.K_a]:
         if vitesseG == 1:
             robot.vitesse_roue_gauche = 0
             vitesseG = 0
         else:
-            robot.vitesse_roue_gauche = movement_speed * (1/60)
+            robot.vitesse_roue_gauche = movement_speed * (1 / 60)
             vitesseG = 1
-    # Alterner la vitesse de la roue droite
+    # Modification de la vitesse de la roue droite
     if keys[pygame.K_z]:
         if vitesseD == 1:
             robot.vitesse_roue_droite = 0
             vitesseD = 0
         else:
-            robot.vitesse_roue_droite = movement_speed * (1/60)
+            robot.vitesse_roue_droite = movement_speed * (1 / 60)
             vitesseD = 1
     if keys[pygame.K_q]:
         running = False
@@ -68,17 +68,17 @@ while running:
     # Calcul de la vitesse globale du robot
     vitesse_global = compteur_de_vitesse(robot, ancienne_position, ancien_temps)
 
-    # Rafraîchissement de l'écran
+    # Rafraîchissement de l'affichage
     screen.fill((255, 255, 255))
     afficher_obstacle(screen, obstacles)
-
+    
     # Dessin du robot (cercle bleu)
     pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
-    # Face avant du robot (point rouge)
+    # Dessin de la face avant (point rouge)
     dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
     dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
     pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
-
+    
     # Dessin des roues (petits rectangles verts)
     wheel_width, wheel_height = 4, 10
     wheel_offset = 10
@@ -91,9 +91,9 @@ while running:
                      (left_wheel_x - wheel_width//2, left_wheel_y - wheel_height//2, wheel_width, wheel_height))
     pygame.draw.rect(screen, (0, 255, 0),
                      (right_wheel_x - wheel_width//2, right_wheel_y - wheel_height//2, wheel_width, wheel_height))
-
-    # Détection d'obstacles (trait rouge)
-    obs_x, obs_y, distance = detecter_obstacle(robot, environment)
+    
+    # Utiliser le capteur de distance intégré au robot
+    obs_x, obs_y, distance = robot.detecter_obstacle(environment)
     pygame.draw.line(screen, (255, 0, 0), (robot.x, robot.y), (obs_x, obs_y), 2)
 
     # Affichage des informations
