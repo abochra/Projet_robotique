@@ -20,6 +20,7 @@ class Robot:
         # Pour l'instant nos vitesses sont identiques.
         self.vitesse_roue_gauche = 10 * (1/60) #en cm/s
         self.vitesse_roue_droite = 10 *(1/60) #en cm/s
+        self.ecart_roue = 10 #en pixel 
 
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
 
@@ -30,8 +31,9 @@ class Robot:
         Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
         :environnement: environnement dans lequel le robot se déplace
         """
-        new_x = self.x + self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
-        new_y = self.y - self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
+        vitesse = ((self.vitesse_roue_gauche + self.vitesse_roue_droite)/2)
+        new_x = self.x +  vitesse * math.cos(math.radians(self.orientation))
+        new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
         # Vérif déplacement possible
         if not environnement.hors_limite(new_x, new_y) and (obstacle_trouve(new_x,new_y,environnement)==0):
             self.x = new_x
