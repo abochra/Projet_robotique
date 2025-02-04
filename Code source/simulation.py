@@ -33,7 +33,7 @@ class Robot:
         new_x = self.x + self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
         new_y = self.y - self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
         # Vérif déplacement possible
-        if not environnement.hors_limite(new_x, new_y):
+        if not environnement.hors_limite(new_x, new_y) and (obstacle_trouve(new_x,new_y,environnement)==0):
             self.x = new_x
             self.y = new_y
         else:
@@ -109,12 +109,12 @@ def est_dans_objet(obj, x, y):
         return (obj_x - demi_largeur <= x <= obj_x + demi_largeur and obj_y - demi_longueur <= y <= obj_y + demi_longueur)
 
 #Cherche si le robot trouve un obstacle dans son chemin
-def obstacle_trouve(self, environnement):
+def obstacle_trouve(x,y,environnement):
     """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
     :environnement: l'environnement dans lequel se déplace le robot
     """
     for obs in environnement.liste_obs:
-        if est_dans_objet(obs, self.x, self.y):
+        if est_dans_objet(obs, x, y):
             return 1
     return 0
 
