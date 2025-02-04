@@ -46,6 +46,12 @@ while running:
         robot.tourne_a_droite(rotation_speed)
     if keys[pygame.K_c]:
         tracer_carre(screen, robot, 100, environment, obstacles)
+
+    if keys[pygame.K_DOWN]:  # flèche bas pour aller en arrière
+        robot.vitesse_roue_gauche = movement_speed * (1 / 60) if vitesseG else 0
+        robot.vitesse_roue_droite = movement_speed * (1 / 60) if vitesseD else 0
+        robot.aller_en_arriere(environment)  # Appel de la méthode pour aller en arrière
+
     # Modification de la vitesse de la roue gauche
     if keys[pygame.K_a]:
         pygame.time.delay(100) #pour améliorer la précision 
