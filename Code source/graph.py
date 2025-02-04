@@ -48,6 +48,7 @@ while running:
         tracer_carre(screen, robot, 100, environment, obstacles)
     # Modification de la vitesse de la roue gauche
     if keys[pygame.K_a]:
+        pygame.time.delay(100) #pour améliorer la précision 
         if vitesseG == 1:
             robot.vitesse_roue_gauche = 0
             vitesseG = 0
@@ -56,6 +57,7 @@ while running:
             vitesseG = 1
     # Modification de la vitesse de la roue droite
     if keys[pygame.K_z]:
+        pygame.time.delay(100) #pour améliorer la pécision 
         if vitesseD == 1:
             robot.vitesse_roue_droite = 0
             vitesseD = 0
