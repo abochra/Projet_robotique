@@ -73,7 +73,14 @@ class Robot:
         """Fait tourner le robot à droite en augmentant son angle d'orientation.
         :rotation_speed: vitesse de rotation du robot
         """
-        self.orientation -= rotation_speed 
+        self.orientation -= rotation_speed
+
+    def vitesseG(self, x):
+        self.vitesse_roue_gauche+=x
+
+    def vitesseD(self, x):
+        self.vitesse_roue_droite+=x
+        
 	    	  
 
 class Environment:
