@@ -6,7 +6,7 @@ from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse
 pygame.init()
 
 # Initialisation de la fenêtre
-screen = pygame.display.set_mode((1000, 1000))
+screen = pygame.display.set_mode((1000, 1000), pygame.FULLSCREEN)
 pygame.display.set_caption("Simulation de Robot")
 
 # Création de l'environnement, du robot et des obstacles
