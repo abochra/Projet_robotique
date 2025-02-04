@@ -18,9 +18,9 @@ class Robot:
         #self.vitesse = 1  # Vitesse de déplacement (cases par pas : ici en 1 mouvement il se déplace d'une case)
         
         # Pour l'instant nos vitesses sont identiques.
-        self.vitesse_roue_gauche = 10 * (1/60) #en cm/s
-        self.vitesse_roue_droite = 10 *(1/60) #en cm/s
-        self.ecart_roue = 10 #en pixel 
+        self.vitesse_roue_gauche = 300 * (1/60) #en cm/s
+        self.vitesse_roue_droite = 300 *(1/60) #en cm/s
+        self.ecart_roue = 0.5 #en cm
 
 # Affichage (logique de grille) : On arrondit en entier les coordonnées pour correspondre à une grille ou pour simplifier la représentation ( round() pour arrondir )
 
