@@ -21,19 +21,21 @@ ancien_temps = pygame.time.get_ticks() / 1000  # Enregistrer le temps initial
 # Boucle de jeu
 running = True
 ancienne_position = (robot.x, robot.y)
+# Gestion des mouvements
+movement_speed = 300  # vitesse deplacement en cm/s
+rotation_speed = 10  # vitesse rotation
+vitesseD=1 #vitesse de roue droite
+vitesseG=1 #vitesse de roue gauche
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-    # Gestion des mouvements
-    movement_speed = 300  # vitesse deplacement en cm/s
-    rotation_speed = 10  # vitesse rotation
+
 
     keys = pygame.key.get_pressed()
     if keys[pygame.K_UP]:
-        robot.vitesse_roue_gauche = movement_speed * (1 / 60)  # ajuster pour les fps
-        robot.vitesse_roue_droite = movement_speed * (1 / 60)  # ajuster pour les fps
         robot.aller_en_avant(environment)  # avancer
 
     # Calculer la vitesse avec la fonction compteur_de_vitesse
@@ -45,7 +47,22 @@ while running:
         robot.tourne_a_droite(rotation_speed)  # Rotation droite (augmenter orientation)
     if keys[pygame.K_c]:
         tracer_carre(screen, robot, 100, environment, obstacles)
-
+    if keys[pygame.K_a]:
+        #change entre vitesse 1 et 2 il faut appuyer vite
+        if robot.vitesse_roue_gauche == movement_speed * (1 / 60):
+            robot.vitesse_roue_gauche=0 * (1 / 60)
+            vitesseG=0
+        else:
+            robot.vitesse_roue_gauche = movement_speed * (1 / 60)
+            vitesseG=1
+    if keys[pygame.K_z]:
+        #change entre vitesse 1 et 2 il faut appuyer vite
+        if robot.vitesse_roue_droite == movement_speed * (1 / 60):
+            robot.vitesse_roue_droite= 0 * (1 / 60)
+            vitesseD=0
+        else:
+            robot.vitesse_roue_droite= movement_speed* (1 / 60)
+            vitesseD=1
     # Quitter pygame
     if keys[pygame.K_q]:
         running = False
@@ -74,10 +91,10 @@ while running:
     timer_text = font.render(f"{seconds}.{milliseconds:02d}", True, (0, 0, 0))  # Afficher le temps écoulé
     screen.blit(timer_text, (10, 10))  # Dessiner temps en haut à gauche
 
-    roue_droite_text = font.render(f"vitesse roue droite:", True, (0, 0, 0))  # Afficher vitesse roue droite
+    roue_droite_text = font.render(f"vitesse roue droite: "+ str(vitesseD), True, (0, 0, 0))  # Afficher vitesse roue droite
     screen.blit(roue_droite_text, (10, 80))  # Dessiner temps en haut à gauche
 
-    roue_gauche_text = font.render(f"vitesse roue gauche:", True, (0, 0, 0))  # Afficher vitesse roue gauche
+    roue_gauche_text = font.render(f"vitesse roue gauche: "+ str(vitesseG), True, (0, 0, 0))  # Afficher vitesse roue gauche
     screen.blit(roue_gauche_text, (10, 100))  # Dessiner temps en haut à gauche
 
     ancienne_position = (robot.x, robot.y)  # Mettre à jour la position du robot

@@ -76,10 +76,10 @@ class Robot:
         self.orientation -= rotation_speed
 
     def vitesseG(self, x):
-        self.vitesse_roue_gauche+=x
+        self.vitesse_roue_gauche = x* (1/60)
 
     def vitesseD(self, x):
-        self.vitesse_roue_droite+=x
+        self.vitesse_roue_droite = x* (1/60)
         
 	    	  
 
