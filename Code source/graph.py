@@ -12,9 +12,9 @@ screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 pygame.display.set_caption("Simulation de Robot")
 
 # Création de l'environnement et du robot
-environment = Environment(1000, 1000)  # Dimensions de l'environnement
 robot = Robot(400, 300)  # Position initiale du robot
 obstacles = [Obstacle((500,600), 35, 'C'), Obstacle((800,300), 40, 'R', 20), Obstacle((400,400), 50, 'O')]
+environment = Environment(1000, 1000,obstacles)  # Dimensions de l'environnement
 horloge = Horloge()
 ancien_temps = pygame.time.get_ticks() / 1000  # Enregistrer le temps initial
 
