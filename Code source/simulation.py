@@ -68,13 +68,14 @@ class Robot:
 	    	  
 
 class Environment:
-    def __init__(self, largeur, longueur):
+    def __init__(self, largeur, longueur,liste_obs):
         """Initialise l'environnement avec des dimensions largeur et longueur.
         :largeur: largeur de l'environnement
         :longueur: longueur de l'environnement
         """
         self.largeur = largeur
         self.longueur = longueur
+        self.liste_obs = liste_obs
 
     def hors_limite(self, x, y):
         """Vérifie si une position est hors limites.
