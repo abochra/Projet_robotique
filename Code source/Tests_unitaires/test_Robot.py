@@ -3,7 +3,7 @@ import math
 from time import sleep
 from math import isclose
 
-from ..simulation import Robot, Environment
+from ..simulation import Robot, Environment, Obstacle
 
 # python -m "Code source.Tests_unitaires.test_Robot"
 
@@ -80,6 +80,25 @@ class TestRobot(unittest.TestCase):
         self.robot.set_vitesse_roues(400 * (1/60), 350 * (1/60))
         self.assertEqual(self.robot.vitesse_roue_gauche, 400 * (1/60))
         self.assertEqual(self.robot.vitesse_roue_droite, 350 * (1/60))
+
+    def test_detecter_obstacle(self):
+        """Test pour la méthode detecter_obstacle"""
+        # Création d'un obstacle dans l'environnement
+        obstacle = Obstacle(categorie='C', centre=(5, 0), cote=2)  # Obstacle carré, placé à (5, 0)
+        self.environnement.liste_obs = [obstacle]  # Ajouter l'obstacle à l'environnement
+
+        # Définir la position du robot et son orientation
+        self.robot.x = 0  # Position du robot au coin (0, 0)
+        self.robot.y = 0
+        self.robot.orientation = 0  # orientation vers la droite (0 degré)
+
+        # Appel de la méthode detecter_obstacle avec une distance maximale de 10 et un pas de 1
+        point_x, point_y, distance = self.robot.detecter_obstacle(self.environnement, max_distance=10, step=1)
+
+        # L'obstacle devrait être détecté à la position (5, 0) avec une distance de 5
+        self.assertEqual(distance, 5)
+
+        self.assertEqual((point_x, point_y), (5, 0))
 
 if __name__ == '__main__':
     unittest.main()

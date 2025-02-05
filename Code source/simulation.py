@@ -87,6 +87,7 @@ class Robot:
         for d in range(0, max_distance, step):
             check_x = self.x + d * math.cos(math.radians(self.orientation)) # verif en x 
             check_y = self.y - d * math.sin(math.radians(self.orientation)) # verif en y 
+            print(check_x, check_y, max_distance)
             if environnement.hors_limite(check_x, check_y) or obstacle_trouve(check_x, check_y, environnement):
                 return check_x, check_y, d # coordonnées dans lql se trouve l'obstacle et la distance parcourue d 
         return check_x, check_y, max_distance
