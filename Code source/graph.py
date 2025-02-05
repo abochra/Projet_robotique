@@ -4,6 +4,13 @@ from simulation import Robot, Environment, Obstacle, Horloge
 from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse
 import Variables_globales_simu
 
+movement_speed = Variables_globales_simu.movement_speed
+rotation_speed = Variables_globales_simu.rotation_speed
+robot = Variables_globales_simu.robot
+environment = Variables_globales_simu.environment
+obstacles = Variables_globales_simu.obstacles
+horloge = Variables_globales_simu.horloge
+
 pygame.init()
 
 # Initialisation de la fenêtre
