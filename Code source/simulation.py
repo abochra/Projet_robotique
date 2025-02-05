@@ -60,20 +60,6 @@ class Robot:
         else:
             print("Déplacement impossible !")
 
-    def aller_en_arriere(self, environnement):
-        """Déplace le robot en arrière dans la direction actuelle
-        Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
-        :environnement: environnement dans lequel le robot se déplace
-        """
-
-        new_x = self.x - self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
-        new_y = self.y + self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
-        if not environnement.hors_limite(new_x, new_y):
-            self.x = new_x
-            self.y = new_y
-        else:
-            print("Déplacement impossible !")
-
     def tourne_a_gauche(self, rotation_speed):
         """Tourne le robot à gauche (anti-horaire).
         :rotation_speed: vitesse de rotation du robot
