@@ -2,7 +2,14 @@ import unittest
 import math
 from time import sleep
 
+import sys
+import os
+
+# Ajout dossier 'Code source' au chemin d'importation
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Code source')))
 from simulation import Robot, Environment
+
+# python -m "Code source.Tests_unitaires.test_Robot"
 
 class TestRobot(unittest.TestCase):
     def setUp(self):
