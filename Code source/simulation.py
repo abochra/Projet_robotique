@@ -62,20 +62,6 @@ class Robot:
         else:
             print("Déplacement impossible !")
 
-    def tourne_a_gauche(self, rotation_speed):
-        """Tourne le robot à gauche (anti-horaire).
-        :rotation_speed: vitesse de rotation du robot
-        """
-
-        self.orientation += rotation_speed 
-
-    def tourne_a_droite(self, rotation_speed):
-        """Fait tourner le robot à droite en augmentant son angle d'orientation.
-        :rotation_speed: vitesse de rotation du robot
-        """
-
-        self.orientation -= rotation_speed
-
     def detecter_obstacle(self, environnement, max_distance=200, step=5):
         """
         Simule un capteur de distance en avançant par pas de 'step' dans la direction
