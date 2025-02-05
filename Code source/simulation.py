@@ -1,5 +1,4 @@
 import math
-import pygame
 import time 
 
 class Robot:
