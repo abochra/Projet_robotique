@@ -2,6 +2,7 @@ import pygame
 import math
 from simulation import Robot, Environment, Obstacle, Horloge
 from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse
+import Variables_globales_simu
 
 pygame.init()
 
@@ -9,23 +10,7 @@ pygame.init()
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 pygame.display.set_caption("Simulation de Robot")
 
-# Création de l'environnement, du robot et des obstacles
-obstacles = [
-    Obstacle((500, 600), 35, 'C'),
-    Obstacle((800, 300), 40, 'R', 20),
-    Obstacle((400, 400), 50, 'O')
-]
-environment = Environment(1000, 1000, obstacles)
-robot = Robot(400, 300)
-horloge = Horloge()
-ancien_temps = horloge.start_time
-ancienne_position = (robot.x, robot.y)
 
-# Variables de contrôle
-movement_speed = 450   # en cm/s
-rotation_speed = 10    # en degrés
-vitesseG = 1           # état de la roue gauche (1 = active, 0 = arrêt)
-vitesseD = 1           # état de la roue droite
 
 running = True
 while running:
