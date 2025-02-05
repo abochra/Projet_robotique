@@ -12,6 +12,8 @@ obstacles = Variables_globales_simu.obstacles
 horloge = Variables_globales_simu.horloge
 ancien_temps = Variables_globales_simu.ancien_temps
 ancienne_position = Variables_globales_simu.ancienne_position
+vitesseG = Variables_globales_simu.vitesseG
+vitesseD = Variables_globales_simu.vitesseD
 
 pygame.init()
 
