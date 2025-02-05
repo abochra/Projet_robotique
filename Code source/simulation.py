@@ -1,5 +1,6 @@
 import math
 import pygame
+import time 
 
 class Robot:
     def __init__(self, x, y, orientation=0): # Quand on met un égal dans les paramètres on initialise directement : on peut donc appeler le constructeur sans préciser l'orientation
@@ -152,29 +153,30 @@ class Obstacle:
 
 class Horloge:
     def __init__(self):
-        """Initialise l'horloge de la simulation.
-        """
-
-        self.dernier = time.time()*1000
-        self.fps_max = 1000/60 #60 ticks par seconde
-        self.fps = self.tick_max
+        self.dernier_temps = time.time() * 1000  # Initialisation du temps en millisecondes
+        self.temps_ecoule = 0  # Temps écoulé depuis le début de la simulation
+    
+    def tic(self):
+        # Récupération du temps actuel en millisecondes
+        temps_actuel = time.time() * 1000
+        self.temps_ecoule = temps_actuel - self.dernier_temps
+        self.dernier_temps = temps_actuel
+    
+    def get_temps_ecoule(self):
+        # Récupération du temps écoulé en secondes et millisecondes
+        temps_ecoule_ms = self.temps_ecoule
+        temps_ecoule_s = temps_ecoule_ms // 1000  # Conversion en secondes (entier)
         
-    def tick(self):
-        """Renvoie le temps passé depuis le début de la simulation.
-        """
-        maintenant = time.time()*100
-        self.fps += maintenant - self.dernier
-        self.dernier=maintenant
+        temps_ecoule_ms %= 1000  # Reste des millisecondes
+        return temps_ecoule_s, temps_ecoule_ms
+    
+    def actualiser_affichage(self, fps):
+        # Calcul du temps à attendre pour atteindre le FPS souhaité
+        temps_attente = 1000 / fps - self.temps_ecoule
+        if temps_attente > 0:
+            time.sleep(temps_attente / 1000)  # Attendre pour atteindre le FPS souhaité
+        self.tic()  # Mettre à jour le temps écoulé
 
-        
 
-    def tick_fps(self, fps):
-        """Définit le temps entre 2 frames 
-        :fps: nombre d'images affichées par seconde
-        """
-        self.tic()
-        if self.fps > self.fps_max:
-            time.sleep((self.fps - self.fps_max)/1000) #attendre la prochaine frame
-            self.fps=self.fps_max
             
 

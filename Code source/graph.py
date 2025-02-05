@@ -108,8 +108,8 @@ while running:
     font = pygame.font.Font(None, 36)
     speed_text = font.render(f"Speed: {vitesse_global:.2f} cm/s", True, (0, 0, 0))
     screen.blit(speed_text, (10, 50))
-    seconds, milliseconds = horloge.temps_passé()
-    timer_text = font.render(f"{seconds}.{milliseconds:02d}", True, (0, 0, 0))
+    seconds, milliseconds = horloge.get_temps_ecoule()
+    timer_text = font.render(f"{seconds}.{milliseconds:03f}", True, (0, 0, 0))
     screen.blit(timer_text, (10, 10))
     distance_text = font.render(f"Distance: {distance:.2f} cm", True, (0, 0, 0))
     screen.blit(distance_text, (10, 120))
@@ -124,6 +124,6 @@ while running:
     ancienne_position = (robot.x, robot.y)
     ancien_temps = pygame.time.get_ticks() / 1000
 
-    horloge.tick(60)
+    horloge.actualiser_affichage(60)
 
 pygame.quit()
