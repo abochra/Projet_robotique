@@ -155,20 +155,24 @@ class Horloge:
         """Initialise l'horloge de la simulation.
         """
 
-        self.start = pygame.time.get_ticks()
-
-    def temps_passé(self):
+        self.dernier = time.time()*1000
+        self.fps_max = 1000/60 #60 ticks par seconde
+        self.fps = self.tick_max
+        
+    def tick(self):
         """Renvoie le temps passé depuis le début de la simulation.
         """
+        maintenant = time.time()*100
+        self.fps += maintenant - self.dernier
+        self.dernier=maintenant
 
-        temps = pygame.time.get_ticks() - self.start
-        secondes = temps // 1000
-        millisecondes = (temps % 1000) // 10
-        return secondes, millisecondes
+        
 
-    def tick(self, fps):
+    def tick_fps(self, fps):
         """Définit le temps entre 2 frames 
         :fps: nombre d'images affichées par seconde
         """
+        self.tic()
+        if self.fps > self.fps_max
 
         pygame.time.delay(int(1000 / fps))
