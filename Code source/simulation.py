@@ -10,6 +10,7 @@ class Robot:
             :vitesse_roue_droite: vitesse de déplacement de la roue droite 
             :vitesse_roue_gauche: vitesse de déplacement de la roue gauche
             :ecart_roue: ecart entre les roues
+            :rayon_roue: Rayon des roues (cm)
         """
 
         self.x = x
@@ -17,22 +18,42 @@ class Robot:
         self.orientation = orientation  
         self.vitesse_roue_gauche = 300 * (1/60)  # en cm/frame
         self.vitesse_roue_droite = 300 * (1/60)   # en cm/frame
-        self.ecart_roue = 0.5  # distance entre les roues (cm)
+        self.ecart_roue = 5  # distance entre les roues (cm)
+        self.rayon_roue = 1
 
+    #def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
+        #"""Met à jour les vitesses de rotation des roues."""
+        #self.vitesse_roue_gauche = vitesse_gauche
+        #self.vitesse_roue_droite = vitesse_droite
+        
+    def calculer_vitesse(self):
+        """Calcule la vitesse linéaire et angulaire du robot."""
+        v_gauche = self.rayon_roue * self.vitesse_roue_gauche  # v = r * ω (physique...)
+        v_droite = self.rayon_roue * self.vitesse_roue_droite
+
+        # Vitesse linéaire (moyenne des deux)
+            # positive : Le robot se déplace en avant
+            # négative : Le robot se déplace en arrière
+        vitesse_lineaire = (v_gauche + v_droite) / 2
+        
+        # Vitesse angulaire (différence entre les vitesses des roues) direction de rotation du robot
+            # positive :  le robot tourne dans le sens horaire (vers la droite)
+            # negative :  Le robot tourne dans le sens antihoraire (vers la gauche)
+        vitesse_angulaire = (v_droite - v_gauche) / self.ecart_roue
+
+        return vitesse_lineaire, vitesse_angulaire
+    
     def aller_en_avant(self, environnement):
-        """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche et droite.
-        Pour l'instant les vitesses sont identiques.
-        Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
-        :environnement: environnement dans lequel le robot se déplace
-        """
+        """Déplace le robot en fonction des vitesses de ses roues.
+        :environnement: environnement dans lequel le robot se déplace"""
+        vitesse, vitesse_angle = self.calculer_vitesse()
 
-        # Calcul de la vitesse linéaire et angulaire
-        vitesse = (self.vitesse_roue_gauche + self.vitesse_roue_droite) / 2
-        vitesse_angle = (self.vitesse_roue_droite - self.vitesse_roue_gauche) / self.ecart_roue
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle * (1/60))
+
         new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
+
         if not environnement.hors_limite(new_x, new_y) and obstacle_trouve(new_x, new_y, environnement) == 0:
             self.x = new_x
             self.y = new_y
