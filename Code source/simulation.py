@@ -151,32 +151,33 @@ class Obstacle:
         self.cote_r = cote_r
 
 
+
 class Horloge:
     def __init__(self):
-        self.dernier_temps = time.time() * 1000  # Initialisation du temps en millisecondes
-        self.temps_ecoule = 0  # Temps écoulé depuis le début de la simulation
-    
-    def tic(self):
-        # Récupération du temps actuel en millisecondes
-        temps_actuel = time.time() * 1000
-        self.temps_ecoule = temps_actuel - self.dernier_temps
-        self.dernier_temps = temps_actuel
-    
-    def get_temps_ecoule(self):
-        # Récupération du temps écoulé en secondes et millisecondes
-        temps_ecoule_ms = self.temps_ecoule
-        temps_ecoule_s = temps_ecoule_ms // 1000  # Conversion en secondes (entier)
-        
-        temps_ecoule_ms %= 1000  # Reste des millisecondes
-        return temps_ecoule_s, temps_ecoule_ms
-    
-    def actualiser_affichage(self, fps):
-        # Calcul du temps à attendre pour atteindre le FPS souhaité
-        temps_attente = 1000 / fps - self.temps_ecoule
-        if temps_attente > 0:
-            time.sleep(temps_attente / 1000)  # Attendre pour atteindre le FPS souhaité
-        self.tic()  # Mettre à jour le temps écoulé
+        # On enregistre le temps de départ en secondes
+        self.start_time = time.time()
 
+    def get_temps_ecoule(self):
+        """
+        Retourne le temps écoulé depuis le démarrage sous la forme d'un tuple (secondes, millisecondes).
+        Le format sera par exemple 12.345 (12 secondes et 345 millisecondes).
+        """
+        # Calcul du temps écoulé en secondes (nombre flottant)
+        elapsed = time.time() - self.start_time
+        # Extraction de la partie entière (secondes)
+        secondes = int(elapsed)
+        # Extraction des millisecondes (reste multiplié par 1000)
+        millisecondes = int((elapsed - secondes) * 1000)
+        return secondes, millisecondes
+
+    def actualiser_affichage(self, fps):
+        """
+        Attend le temps nécessaire pour atteindre le nombre de frames par seconde souhaité.
+        Cette attente n'influence pas le calcul du temps écoulé puisque celui-ci est basé sur le temps absolu.
+        """
+        # Durée idéale d'une frame en secondes
+        duree_frame = 1.0 / fps
+        time.sleep(duree_frame)
 
             
 

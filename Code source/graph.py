@@ -109,7 +109,7 @@ while running:
     speed_text = font.render(f"Speed: {vitesse_global:.2f} cm/s", True, (0, 0, 0))
     screen.blit(speed_text, (10, 50))
     seconds, milliseconds = horloge.get_temps_ecoule()
-    timer_text = font.render(f"{seconds}.{milliseconds:03f}", True, (0, 0, 0))
+    timer_text = font.render(f"{seconds}.{milliseconds:03d}", True, (0, 0, 0))
     screen.blit(timer_text, (10, 10))
     distance_text = font.render(f"Distance: {distance:.2f} cm", True, (0, 0, 0))
     screen.blit(distance_text, (10, 120))
