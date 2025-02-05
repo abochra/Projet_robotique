@@ -120,7 +120,7 @@ def est_dans_objet(obj, x, y):
     if cat == 'R':
         demi_long = cote / 2
         demi_larg = obj.cote_r / 2
-        return (obj_x - demi_larg <= x <= obj_x + demi_larg) and (obj_y - demi_long <= y <= obj_y + demi_long)
+        return (obj_x - demi_long <= x <= obj_x + demi_long) and (obj_y - demi_larg <= y <= obj_y + demi_larg)
 
 
 def obstacle_trouve(x, y, environnement):
