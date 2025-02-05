@@ -173,6 +173,8 @@ class Horloge:
         :fps: nombre d'images affichées par seconde
         """
         self.tic()
-        if self.fps > self.fps_max
+        if self.fps > self.fps_max:
+            time.sleep((self.fps - self.fps_max)/1000) #attendre la prochaine frame
+            self.fps=self.fps_max
+            
 
-        pygame.time.delay(int(1000 / fps))
