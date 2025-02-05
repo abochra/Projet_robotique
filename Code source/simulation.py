@@ -62,6 +62,19 @@ class Robot:
         else:
             print("Déplacement impossible !")
 
+    def mise_a_jour_position(self, environnement):
+        """Mise à jour continue de la position du robot, 
+         en temps réel : robot se déplace en continu en fonction 
+         de ses vitesses actuelles, comme un moteur
+        + surveille ses interactions avec l'environnement
+        :environnement: dans lequel on se place
+        """
+        while True: # Boucle de contrôle continu
+            self.aller_en_avant(environnement)  # Déplace le robot
+            time.sleep(0.1)  # intervalles reguliers 
+                            #Attente avant la prochaine mise à jour
+
+
     def detecter_obstacle(self, environnement, max_distance=200, step=5):
         """
         Simule un capteur de distance en avançant par pas de 'step' dans la direction
