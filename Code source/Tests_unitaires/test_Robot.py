@@ -1,13 +1,9 @@
 import unittest 
 import math
 from time import sleep
+from math import isclose
 
-import sys
-import os
-
-# Ajout dossier 'Code source' au chemin d'importation
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Code source')))
-from simulation import Robot, Environment
+from ..simulation import Robot, Environment
 
 # python -m "Code source.Tests_unitaires.test_Robot"
 
@@ -41,7 +37,7 @@ class TestRobot(unittest.TestCase):
     def test_aller_en_avant(self):
         """Vérifie le déplacement du robot en avant (en fonction des vitesses)."""
         self.robot.set_vitesse_roues(300 * (1/60), 300 * (1/60))  # Vitesse égale des deux roues
-        self.robot.aller_en_avant(self.env)
+        self.robot.aller_en_avant(self.environnement)
 
         # Le robot doit se déplacer de 5 cm (vitesse linéaire) dans la direction de son orientation
         self.assertTrue(isclose(self.robot.x, 5))
@@ -49,31 +45,33 @@ class TestRobot(unittest.TestCase):
 
     def test_aller_en_avant_hors_lim(self):
         """Test si le robot ne se déplace pas en dehors des limites"""
-        initial_x, initial_y = self.robot.x, self.robot.y
 
         # Essayer de déplacer le robot hors des limites
         self.robot.x = 9  # Position proche du bord
         self.robot.y = 9  # Position proche du bord
+
+        initial_x, initial_y = self.robot.x, self.robot.y
+
         self.robot.set_vitesse_roues(10, 10)  # Vitesse assez rapide pour dépasser les limites
 
-        self.robot.aller_en_avant(self.env)  # Essayer de se déplacer
+        self.robot.aller_en_avant(self.environnement)  # Essayer de se déplacer
         self.assertEqual(self.robot.x, initial_x)  # La position x ne devrait pas avoir changé
         self.assertEqual(self.robot.y, initial_y)  # La position y ne devrait pas avoir changé
 
-    def test_bouge_pas_si_obs(self):
+    def test_aller_en_avant_obs(self):
         """Test si le robot détecte une collision avec un obstacle"""
         # Ajouter un obstacle dans l'environnement
         obstacle = {'categorie': 'C', 'centre': (5, 5), 'cote': 1}  # Exemple d'obstacle carré
-        self.env.liste_obs.append(obstacle)
-
-        initial_x, initial_y = self.robot.x, self.robot.y
+        self.environnement.liste_obs.append(obstacle)
 
         # Déplacer le robot vers l'obstacle
         self.robot.x = 4
         self.robot.y = 4
         self.robot.set_vitesse_roues(10, 10)
 
-        self.robot.aller_en_avant(self.env)  # Tenter de se déplacer
+        initial_x, initial_y = self.robot.x, self.robot.y
+
+        self.robot.aller_en_avant(self.environnement)  # Tenter de se déplacer
         self.assertEqual(self.robot.x, initial_x)  # La position x ne devrait pas changer
         self.assertEqual(self.robot.y, initial_y)  # La position y ne devrait pas changer
 

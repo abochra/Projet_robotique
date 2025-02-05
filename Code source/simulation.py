@@ -55,7 +55,7 @@ class Robot:
 
         new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
-
+    
         if not environnement.hors_limite(new_x, new_y) and obstacle_trouve(new_x, new_y, environnement) == 0:
             self.x = new_x
             self.y = new_y
@@ -121,15 +121,23 @@ def est_dans_objet(obj, x, y):
     cat = obj.categorie
     obj_x, obj_y = obj.centre
     cote = obj.cote
+
+    # Vérification pour un obstacle de type 'O' (cercle)
     if cat == 'O':
         dist = math.sqrt((x - obj_x)**2 + (y - obj_y)**2)
-        return dist <= cote
+        return dist <= cote # Le rayon du cercle est la "cote"
+    
+    # Vérification pour un obstacle de type 'C' (carré)
     if cat == 'C':
         demi = cote / 2
+        # Vérifie si le point est dans le carré (limites définies par les bords du carré)
         return (obj_x - demi <= x <= obj_x + demi) and (obj_y - demi <= y <= obj_y + demi)
+    
+    # Vérification pour un obstacle de type 'R' (rectangle)
     if cat == 'R':
         demi_long = cote / 2
         demi_larg = obj.cote_r / 2
+        # Vérifie si le point est dans les limites du rectangle
         return (obj_x - demi_long <= x <= obj_x + demi_long) and (obj_y - demi_larg <= y <= obj_y + demi_larg)
 
 
