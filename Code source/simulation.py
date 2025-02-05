@@ -19,12 +19,14 @@ class Robot:
         self.vitesse_roue_gauche = 300 * (1/60)  # en cm/frame
         self.vitesse_roue_droite = 300 * (1/60)   # en cm/frame
         self.ecart_roue = 5  # distance entre les roues (cm)
-        self.rayon_roue = 1
+        self.rayon_roue = 1 # rayon des roues : elles ont le meme
 
-    #def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
-        #"""Met à jour les vitesses de rotation des roues."""
-        #self.vitesse_roue_gauche = vitesse_gauche
-        #self.vitesse_roue_droite = vitesse_droite
+    def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
+        """Change / Met à jour les vitesses de rotation des roues.
+        :vitesse_gauche: nouvelle vitesse de la roue gauche
+        :vitesse_droite: nouvelle vitesse de la roue droite """
+        self.vitesse_roue_gauche = vitesse_gauche
+        self.vitesse_roue_droite = vitesse_droite
         
     def calculer_vitesse(self):
         """Calcule la vitesse linéaire et angulaire du robot."""
