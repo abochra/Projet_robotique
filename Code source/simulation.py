@@ -67,22 +67,24 @@ class Robot:
         Simule un capteur de distance en avançant par pas de 'step' dans la direction
         du robot. Dès qu'une position est hors limite ou entre en collision avec un obstacle,
         la méthode retourne le point d'intersection et la distance parcourue.
+        :environnement: environnement dans lequel on se trouve 
+        :max_distance: la distance maximale que le capteur peut detecter en unité
+        :step: pas de déplacement pour chaque vérification de collision
         """
         for d in range(0, max_distance, step):
-            check_x = self.x + d * math.cos(math.radians(self.orientation))
-            check_y = self.y - d * math.sin(math.radians(self.orientation))
+            check_x = self.x + d * math.cos(math.radians(self.orientation)) # verif en x 
+            check_y = self.y - d * math.sin(math.radians(self.orientation)) # verif en y 
             if environnement.hors_limite(check_x, check_y) or obstacle_trouve(check_x, check_y, environnement):
-                return check_x, check_y, d
+                return check_x, check_y, d # coordonnées dans lql se trouve l'obstacle et la distance parcourue d 
         return check_x, check_y, max_distance
 
 
 class Environment:
-    """Initialise l'environnement avec des dimensions largeur et longueur.
+    def __init__(self, largeur, longueur, liste_obs=[]):
+        """Initialise l'environnement avec des dimensions largeur et longueur.
         :largeur: largeur de l'environnement
         :longueur: longueur de l'environnement
         """
-
-    def __init__(self, largeur, longueur, liste_obs=[]):
         self.largeur = largeur
         self.longueur = longueur
         self.liste_obs = liste_obs
