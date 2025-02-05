@@ -18,7 +18,7 @@ obstacles = [
 environment = Environment(1000, 1000, obstacles)
 robot = Robot(400, 300)
 horloge = Horloge()
-ancien_temps = pygame.time.get_ticks() / 1000
+ancien_temps = horloge.start_time
 ancienne_position = (robot.x, robot.y)
 
 # Variables de contrôle

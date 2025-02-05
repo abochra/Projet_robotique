@@ -154,6 +154,7 @@ class Obstacle:
 
 class Horloge:
     def __init__(self):
+        """initialise l'horloge de la simulation"""
         # On enregistre le temps de départ en secondes
         self.start_time = time.time()
 
