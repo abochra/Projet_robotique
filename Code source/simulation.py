@@ -10,6 +10,7 @@ class Robot:
             :vitesse_roue_droite: vitesse de déplacement de la roue droite 
             :vitesse_roue_gauche: vitesse de déplacement de la roue gauche
             :ecart_roue: ecart entre les roues
+            :rayon_roue: Rayon des roues (cm)
         """
 
         self.x = x
@@ -17,77 +18,87 @@ class Robot:
         self.orientation = orientation  
         self.vitesse_roue_gauche = 300 * (1/60)  # en cm/frame
         self.vitesse_roue_droite = 300 * (1/60)   # en cm/frame
-        self.ecart_roue = 0.5  # distance entre les roues (cm)
+        self.ecart_roue = 5  # distance entre les roues (cm)
+        self.rayon_roue = 1 # rayon des roues : elles ont le meme
 
+    def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
+        """Change / Met à jour les vitesses de rotation des roues.
+        :vitesse_gauche: nouvelle vitesse de la roue gauche
+        :vitesse_droite: nouvelle vitesse de la roue droite """
+        self.vitesse_roue_gauche = vitesse_gauche
+        self.vitesse_roue_droite = vitesse_droite
+        
+    def calculer_vitesse(self):
+        """Calcule la vitesse linéaire et angulaire du robot."""
+        v_gauche = self.rayon_roue * self.vitesse_roue_gauche  # v = r * ω (physique...)
+        v_droite = self.rayon_roue * self.vitesse_roue_droite
+
+        # Vitesse linéaire (moyenne des deux)
+            # positive : Le robot se déplace en avant
+            # négative : Le robot se déplace en arrière
+        vitesse_lineaire = (v_gauche + v_droite) / 2
+        
+        # Vitesse angulaire (différence entre les vitesses des roues) direction de rotation du robot
+            # positive :  le robot tourne dans le sens horaire (vers la droite)
+            # negative :  Le robot tourne dans le sens antihoraire (vers la gauche)
+        vitesse_angulaire = (v_droite - v_gauche) / self.ecart_roue
+
+        return vitesse_lineaire, vitesse_angulaire
+    
     def aller_en_avant(self, environnement):
-        """Déplace le robot en avant dans la direction actuelle selon les vitesses des roues gauche et droite.
-        Pour l'instant les vitesses sont identiques.
-        Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
-        :environnement: environnement dans lequel le robot se déplace
-        """
+        """Déplace le robot en fonction des vitesses de ses roues.
+        :environnement: environnement dans lequel le robot se déplace"""
+        vitesse, vitesse_angle = self.calculer_vitesse()
 
-        # Calcul de la vitesse linéaire et angulaire
-        vitesse = (self.vitesse_roue_gauche + self.vitesse_roue_droite) / 2
-        vitesse_angle = (self.vitesse_roue_droite - self.vitesse_roue_gauche) / self.ecart_roue
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle * (1/60))
+
         new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
+    
         if not environnement.hors_limite(new_x, new_y) and obstacle_trouve(new_x, new_y, environnement) == 0:
             self.x = new_x
             self.y = new_y
         else:
             print("Déplacement impossible !")
 
-    def aller_en_arriere(self, environnement):
-        """Déplace le robot en arrière dans la direction actuelle
-        Vérifie les limites de l'environnement, il s'arrete s'il est à la frontière
-        :environnement: environnement dans lequel le robot se déplace
+    def mise_a_jour_position(self, environnement):
+        """Mise à jour continue de la position du robot, 
+         en temps réel : robot se déplace en continu en fonction 
+         de ses vitesses actuelles, comme un moteur
+        + surveille ses interactions avec l'environnement
+        :environnement: dans lequel on se place
         """
+        while True: # Boucle de contrôle continu
+            self.aller_en_avant(environnement)  # Déplace le robot
+            time.sleep(0.1)  # intervalles reguliers 
+                            #Attente avant la prochaine mise à jour
 
-        new_x = self.x - self.vitesse_roue_gauche * math.cos(math.radians(self.orientation))
-        new_y = self.y + self.vitesse_roue_gauche * math.sin(math.radians(self.orientation))
-        if not environnement.hors_limite(new_x, new_y):
-            self.x = new_x
-            self.y = new_y
-        else:
-            print("Déplacement impossible !")
-
-    def tourne_a_gauche(self, rotation_speed):
-        """Tourne le robot à gauche (anti-horaire).
-        :rotation_speed: vitesse de rotation du robot
-        """
-
-        self.orientation += rotation_speed 
-
-    def tourne_a_droite(self, rotation_speed):
-        """Fait tourner le robot à droite en augmentant son angle d'orientation.
-        :rotation_speed: vitesse de rotation du robot
-        """
-
-        self.orientation -= rotation_speed
 
     def detecter_obstacle(self, environnement, max_distance=200, step=5):
         """
         Simule un capteur de distance en avançant par pas de 'step' dans la direction
         du robot. Dès qu'une position est hors limite ou entre en collision avec un obstacle,
         la méthode retourne le point d'intersection et la distance parcourue.
+        :environnement: environnement dans lequel on se trouve 
+        :max_distance: la distance maximale que le capteur peut detecter en unité
+        :step: pas de déplacement pour chaque vérification de collision
         """
         for d in range(0, max_distance, step):
-            check_x = self.x + d * math.cos(math.radians(self.orientation))
-            check_y = self.y - d * math.sin(math.radians(self.orientation))
+            check_x = self.x + d * math.cos(math.radians(self.orientation)) # verif en x 
+            check_y = self.y - d * math.sin(math.radians(self.orientation)) # verif en y 
+            print(check_x, check_y, max_distance)
             if environnement.hors_limite(check_x, check_y) or obstacle_trouve(check_x, check_y, environnement):
-                return check_x, check_y, d
+                return check_x, check_y, d # coordonnées dans lql se trouve l'obstacle et la distance parcourue d 
         return check_x, check_y, max_distance
 
 
 class Environment:
-    """Initialise l'environnement avec des dimensions largeur et longueur.
+    def __init__(self, largeur, longueur, liste_obs=[]):
+        """Initialise l'environnement avec des dimensions largeur et longueur.
         :largeur: largeur de l'environnement
         :longueur: longueur de l'environnement
         """
-
-    def __init__(self, largeur, longueur, liste_obs=[]):
         self.largeur = largeur
         self.longueur = longueur
         self.liste_obs = liste_obs
@@ -111,15 +122,23 @@ def est_dans_objet(obj, x, y):
     cat = obj.categorie
     obj_x, obj_y = obj.centre
     cote = obj.cote
+
+    # Vérification pour un obstacle de type 'O' (cercle)
     if cat == 'O':
         dist = math.sqrt((x - obj_x)**2 + (y - obj_y)**2)
-        return dist <= cote
+        return dist <= cote # Le rayon du cercle est la "cote"
+    
+    # Vérification pour un obstacle de type 'C' (carré)
     if cat == 'C':
         demi = cote / 2
+        # Vérifie si le point est dans le carré (limites définies par les bords du carré)
         return (obj_x - demi <= x <= obj_x + demi) and (obj_y - demi <= y <= obj_y + demi)
+    
+    # Vérification pour un obstacle de type 'R' (rectangle)
     if cat == 'R':
         demi_long = cote / 2
         demi_larg = obj.cote_r / 2
+        # Vérifie si le point est dans les limites du rectangle
         return (obj_x - demi_long <= x <= obj_x + demi_long) and (obj_y - demi_larg <= y <= obj_y + demi_larg)
 
 
