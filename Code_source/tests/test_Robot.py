@@ -7,7 +7,7 @@ import os
 
 # Ajout dossier 'Code source' au chemin d'importation
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Code source')))
-from simulation import Robot, Environment
+from ..simulation import Robot, Environment
 
 
 class TestRobot(unittest.TestCase):

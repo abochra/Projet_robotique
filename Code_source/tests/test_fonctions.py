@@ -1,7 +1,6 @@
 import unittest
 import pygame
-from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse
-from simulation import Robot, Environment, Obstacle
+from ..simulation import Robot, Environment, Obstacle, afficher_obstacle, tracer_carre, compteur_de_vitesse
 
 class TestFonctions(unittest.TestCase):
     def setUp(self):
