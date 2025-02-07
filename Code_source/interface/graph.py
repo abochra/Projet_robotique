@@ -1,19 +1,18 @@
 import pygame
 import math
-from simulation import Robot, Environment, Obstacle, Horloge
-from fonctions import afficher_obstacle, tracer_carre, compteur_de_vitesse
-import Variables_globales_simu
+from ..simulation import *
 
-movement_speed = Variables_globales_simu.movement_speed
-rotation_speed = Variables_globales_simu.rotation_speed
-robot = Variables_globales_simu.robot
-environment = Variables_globales_simu.environment
-obstacles = Variables_globales_simu.obstacles
-horloge = Variables_globales_simu.horloge
-ancien_temps = Variables_globales_simu.ancien_temps
-ancienne_position = Variables_globales_simu.ancienne_position
-vitesseG = Variables_globales_simu.vitesseG
-vitesseD = Variables_globales_simu.vitesseD
+
+movement_speed = variables_globales.movement_speed
+rotation_speed = variables_globales.rotation_speed
+robot = variables_globales.robot
+environment = variables_globales.environment
+obstacles = variables_globales.obstacles
+horloge = variables_globales.horloge
+ancien_temps = variables_globales.ancien_temps
+ancienne_position = variables_globales.ancienne_position
+vitesseG = variables_globales.vitesseG
+vitesseD = variables_globales.vitesseD
 
 pygame.init()
 
