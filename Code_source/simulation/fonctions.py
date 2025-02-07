@@ -1,6 +1,6 @@
 import pygame
 import math
-from simulation import obstacle_trouve
+from classes import *
 
 def afficher_obstacle(screen, liste):
     """Affiche sur l'interface graphique de Pygame les obstacles que le robot devra contourner.
