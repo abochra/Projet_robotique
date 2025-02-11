@@ -1,6 +1,6 @@
 import pygame
 import math
-from ..simulation import *
+from simulation import *
 
 
 movement_speed = variables_globales.movement_speed

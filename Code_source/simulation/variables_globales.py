@@ -1,6 +1,6 @@
 import pygame
 import math
-from classes import Robot, Environment, Obstacle, Horloge
+from .classes import Robot, Environment, Obstacle, Horloge
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [

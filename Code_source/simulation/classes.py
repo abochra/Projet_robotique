@@ -18,7 +18,7 @@ class Robot:
         self.orientation = orientation  
         self.vitesse_roue_gauche = 300 * (1/60)  # en cm/frame
         self.vitesse_roue_droite = 300 * (1/60)   # en cm/frame
-        self.ecart_roue = 5  # distance entre les roues (cm)
+        self.ecart_roue = 0.5  # distance entre les roues (cm)
         self.rayon_roue = 1 # rayon des roues : elles ont le meme
 
     def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
