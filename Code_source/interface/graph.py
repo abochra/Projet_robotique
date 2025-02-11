@@ -20,7 +20,8 @@ pygame.init()
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 pygame.display.set_caption("Simulation de Robot")
 
-
+robot.vitesse_roue_gauche = movement_speed * (1 / 60)
+robot.vitesse_roue_droite = movement_speed * (1 / 60)
 
 running = True
 while running:
@@ -30,11 +31,11 @@ while running:
 
     keys = pygame.key.get_pressed()
 
+    # Avance en fonction de la vitesse
+    robot.aller_en_avant(environment)
+
+
     # Gestion des mouvements
-    if keys[pygame.K_UP]:
-        robot.vitesse_roue_gauche = movement_speed * (1 / 60) if vitesseG else 0
-        robot.vitesse_roue_droite = movement_speed * (1 / 60) if vitesseD else 0
-        robot.aller_en_avant(environment)
     if keys[pygame.K_LEFT]:
         robot.tourne_a_gauche(rotation_speed)
     if keys[pygame.K_RIGHT]:
