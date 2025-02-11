@@ -39,7 +39,7 @@ def tracer_carre(screen, robot, cote, environnement, liste):
             pas = robot.vitesse_roue_gauche  # On utilise la vitesse de la roue comme pas de déplacement
             next_x = robot.x + pas * math.cos(math.radians(robot.orientation))
             next_y = robot.y - pas * math.sin(math.radians(robot.orientation))
-            if environnement.hors_limite(next_x, next_y) or obstacle_trouve(next_x, next_y, environnement):
+            if environnement.hors_limite(next_x, next_y) or environnement.obstacle_trouve(next_x, next_y):
                 return
             old_x, old_y = robot.x, robot.y
             robot.x = next_x

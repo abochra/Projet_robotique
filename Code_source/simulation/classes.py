@@ -56,7 +56,7 @@ class Robot:
         new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
     
-        if not environnement.hors_limite(new_x, new_y) and obstacle_trouve(new_x, new_y, environnement) == 0:
+        if not environnement.hors_limite(new_x, new_y) and environnement.obstacle_trouve(new_x, new_y) == 0:
             self.x = new_x
             self.y = new_y
         else:
@@ -88,7 +88,7 @@ class Robot:
             check_x = self.x + d * math.cos(math.radians(self.orientation)) # verif en x 
             check_y = self.y - d * math.sin(math.radians(self.orientation)) # verif en y 
             print(check_x, check_y, max_distance)
-            if environnement.hors_limite(check_x, check_y) or obstacle_trouve(check_x, check_y, environnement):
+            if environnement.hors_limite(check_x, check_y) or environnement.obstacle_trouve(check_x, check_y):
                 return check_x, check_y, d # coordonnées dans lql se trouve l'obstacle et la distance parcourue d 
         return check_x, check_y, max_distance
 
@@ -112,45 +112,45 @@ class Environment:
         return x < 0 or x >= self.largeur or y < 0 or y >= self.longueur
 
 
-def est_dans_objet(obj, x, y):
-    """Cherche à savoir si un point se trouve dans un obstacle. Retourne 1 si on a trouvé un objet sinon 0.
-    :obj: obstacle 
-    :x: coordonnée x du point
-    :y: coordonnée y du point
-    """
+    def est_dans_objet(self,obj, x, y):
+        """Cherche à savoir si un point se trouve dans un obstacle. Retourne 1 si on a trouvé un objet sinon 0.
+        :obj: obstacle 
+        :x: coordonnée x du point
+        :y: coordonnée y du point
+        """
 
-    cat = obj.categorie
-    obj_x, obj_y = obj.centre
-    cote = obj.cote
+        cat = obj.categorie
+        obj_x, obj_y = obj.centre
+        cote = obj.cote
 
-    # Vérification pour un obstacle de type 'O' (cercle)
-    if cat == 'O':
-        dist = math.sqrt((x - obj_x)**2 + (y - obj_y)**2)
-        return dist <= cote # Le rayon du cercle est la "cote"
-    
-    # Vérification pour un obstacle de type 'C' (carré)
-    if cat == 'C':
-        demi = cote / 2
-        # Vérifie si le point est dans le carré (limites définies par les bords du carré)
-        return (obj_x - demi <= x <= obj_x + demi) and (obj_y - demi <= y <= obj_y + demi)
-    
-    # Vérification pour un obstacle de type 'R' (rectangle)
-    if cat == 'R':
-        demi_long = cote / 2
-        demi_larg = obj.cote_r / 2
-        # Vérifie si le point est dans les limites du rectangle
-        return (obj_x - demi_long <= x <= obj_x + demi_long) and (obj_y - demi_larg <= y <= obj_y + demi_larg)
+        # Vérification pour un obstacle de type 'O' (cercle)
+        if cat == 'O':
+            dist = math.sqrt((x - obj_x)**2 + (y - obj_y)**2)
+            return dist <= cote # Le rayon du cercle est la "cote"
+        
+        # Vérification pour un obstacle de type 'C' (carré)
+        if cat == 'C':
+            demi = cote / 2
+            # Vérifie si le point est dans le carré (limites définies par les bords du carré)
+            return (obj_x - demi <= x <= obj_x + demi) and (obj_y - demi <= y <= obj_y + demi)
+        
+        # Vérification pour un obstacle de type 'R' (rectangle)
+        if cat == 'R':
+            demi_long = cote / 2
+            demi_larg = obj.cote_r / 2
+            # Vérifie si le point est dans les limites du rectangle
+            return (obj_x - demi_long <= x <= obj_x + demi_long) and (obj_y - demi_larg <= y <= obj_y + demi_larg)
 
 
-def obstacle_trouve(x, y, environnement):
-    """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
-    :environnement: l'environnement dans lequel se déplace le robot
-    """
+    def obstacle_trouve(self,x, y):
+        """Retourne 1 si le robot trouve un obstacle dans son chemin sinon retourne 0.
+        :environnement: l'environnement dans lequel se déplace le robot
+        """
 
-    for obs in environnement.liste_obs:
-        if est_dans_objet(obs, x, y):
-            return 1
-    return 0
+        for obs in self.liste_obs:
+            if self.est_dans_objet(obs, x, y):
+                return 1
+        return 0
 
 
 class Obstacle:
