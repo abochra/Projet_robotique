@@ -15,7 +15,7 @@ ancien_temps = horloge.start_time
 ancienne_position = (robot.x, robot.y)
 
 # Variables de contrôle
-movement_speed = 450   # en cm/s
+movement_speed = 200   # en cm/s
 rotation_speed = 10    # en degrés
 vitesseG = 1           # état de la roue gauche (1 = active, 0 = arrêt)
 vitesseD = 1           # état de la roue droite

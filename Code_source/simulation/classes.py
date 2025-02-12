@@ -44,7 +44,17 @@ class Robot:
         vitesse_angulaire = (v_droite - v_gauche) / self.ecart_roue
 
         return vitesse_lineaire, vitesse_angulaire
-    
+    def calcule_new_coor(self):
+        """Calcule les prochaines coordonnée du robot """
+        vitesse, vitesse_angle = self.calculer_vitesse()
+
+        # Mise à jour de l'orientation
+        self.orientation += math.degrees(vitesse_angle * (1/60))
+
+        new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
+        new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
+        return new_x, new_y
+
     def aller_en_avant(self, environnement):
         """Déplace le robot en fonction des vitesses de ses roues.
         :environnement: environnement dans lequel le robot se déplace"""
@@ -53,14 +63,10 @@ class Robot:
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle * (1/60))
 
-        new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
-        new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
-    
+        new_x, new_y = self.calcule_new_coor()
         if not environnement.hors_limite(new_x, new_y) and environnement.obstacle_trouve(new_x, new_y) == 0:
             self.x = new_x
             self.y = new_y
-        else:
-            print("Déplacement impossible !")
 
     def mise_a_jour_position(self, environnement):
         """Mise à jour continue de la position du robot, 
