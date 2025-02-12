@@ -55,18 +55,13 @@ class Robot:
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
         return new_x, new_y
 
-    def aller_en_avant(self, environnement):
+    def aller_en_avant(self):
         """Déplace le robot en fonction des vitesses de ses roues.
         :environnement: environnement dans lequel le robot se déplace"""
-        vitesse, vitesse_angle = self.calculer_vitesse()
-
-        # Mise à jour de l'orientation
-        self.orientation += math.degrees(vitesse_angle * (1/60))
 
         new_x, new_y = self.calcule_new_coor()
-        if not environnement.hors_limite(new_x, new_y) and environnement.obstacle_trouve(new_x, new_y) == 0:
-            self.x = new_x
-            self.y = new_y
+        self.x = new_x
+        self.y = new_y
 
     def mise_a_jour_position(self, environnement):
         """Mise à jour continue de la position du robot, 

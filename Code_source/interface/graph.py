@@ -28,9 +28,12 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-            
+    
+
+    new_x, new_y = robot.calcule_new_coor()
     # Avance en fonction de la vitesse
-    robot.aller_en_avant(environment)
+    if not environment.hors_limite(new_x, new_y) and environment.obstacle_trouve(new_x, new_y) == 0:
+         robot.aller_en_avant()
 
     keys = pygame.key.get_pressed()
     # Gestion des mouvements
