@@ -105,6 +105,9 @@ while running:
     screen.blit(roue_gauche_text, (10, 150))
     roue_droite_text = font.render(f"vitesse roue droite: {vitesseD}", True, (0, 0, 0))
     screen.blit(roue_droite_text, (10, 180))
+    if environment.detecter_approche_obstacle(robot):
+        warning_text = font.render("Attention : Proche d'un obstacle !", True, (255, 0, 0))
+        screen.blit(warning_text, (10, 210))
 
     pygame.display.flip()
 
