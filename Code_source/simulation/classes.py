@@ -11,6 +11,7 @@ class Robot:
             :vitesse_roue_gauche: vitesse de déplacement de la roue gauche
             :ecart_roue: ecart entre les roues
             :rayon_roue: Rayon des roues (cm)
+            :capteur: Capteur de distance
         """
 
         self.x = x
@@ -20,6 +21,7 @@ class Robot:
         self.vitesse_roue_droite = 300 * (1/60)   # en cm/frame
         self.ecart_roue = 0.5  # distance entre les roues (cm)
         self.rayon_roue = 1 # rayon des roues : elles ont le meme
+        self.capteur = CapteurDistance(self)  # Association avec un capteur de distance
 
     def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
         """Change / Met à jour les vitesses de rotation des roues.
@@ -75,19 +77,26 @@ class Robot:
             time.sleep(0.1)  # intervalles reguliers 
                             #Attente avant la prochaine mise à jour
 
+class CapteurDistance:
+    def __init__(self, robot):
+        """
+        Initialise un capteur de distance associe a un robot.
+        :robot: instance du robot auquel le capteur est attache
+        """
+        self.robot = robot
 
     def detecter_obstacle(self, environnement, max_distance=200, step=5):
         """
-        Simule un capteur de distance en avançant par pas de 'step' dans la direction
-        du robot. Dès qu'une position est hors limite ou entre en collision avec un obstacle,
-        la méthode retourne le point d'intersection et la distance parcourue.
+        Simule un capteur de distance en avancant par pas de 'step' dans la direction
+        du robot. Des qu'une position est hors limite ou entre en collision avec un obstacle,
+        la methode retourne le point d'intersection et la distance parcourue.
         :environnement: environnement dans lequel on se trouve 
-        :max_distance: la distance maximale que le capteur peut detecter en unité
-        :step: pas de déplacement pour chaque vérification de collision
+        :max_distance: la distance maximale que le capteur peut detecter en unite
+        :step: pas de deplacement pour chaque verification de collision
         """
         for d in range(0, max_distance, step):
-            check_x = self.x + d * math.cos(math.radians(self.orientation)) # verif en x 
-            check_y = self.y - d * math.sin(math.radians(self.orientation)) # verif en y 
+            check_x = self.robot.x + d * math.cos(math.radians(self.robot.orientation)) # verif en x 
+            check_y = self.robot.y - d * math.sin(math.radians(self.robot.orientation)) # verif en y 
             print(check_x, check_y, max_distance)
             if environnement.hors_limite(check_x, check_y) or environnement.obstacle_trouve(check_x, check_y):
                 return check_x, check_y, d # coordonnées dans lql se trouve l'obstacle et la distance parcourue d 
@@ -159,7 +168,7 @@ class Environment:
     :distance_seuil: distance a partir de laquelle on considere que le robot est proche d'un obstacle
     :screen: surface Pygame pour afficher un message (optionnel)
     """
-        obs_x, obs_y, distance = robot.detecter_obstacle(self, max_distance=distance_seuil, step=1)
+        obs_x, obs_y, distance = robot.capteur.detecter_obstacle(self, max_distance=distance_seuil, step=1)
 
         print(f"Distance jusqu'à l'obstacle : {distance} cm")  
     

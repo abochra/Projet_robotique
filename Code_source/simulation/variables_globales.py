@@ -1,6 +1,6 @@
 import pygame
 import math
-from .classes import Robot, Environment, Obstacle, Horloge
+from .classes import Robot, Environment, Obstacle, Horloge, CapteurDistance
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [
@@ -10,6 +10,7 @@ obstacles = [
 ]
 environment = Environment(1000, 1000, obstacles)
 robot = Robot(400, 300)
+robot.capteur = CapteurDistance(robot)
 horloge = Horloge()
 ancien_temps = horloge.start_time
 ancienne_position = (robot.x, robot.y)
