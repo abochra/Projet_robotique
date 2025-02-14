@@ -2,47 +2,7 @@ import pygame
 import math
 from .classes import *
 
-def tracer_carre(screen, robot, cote, environnement, liste):
-    """Fonction pour que le robot trace un carré sur l'interface graphique.
-    Elle prend en paramètre la surface de l'interface graphique, le robot, la taille du carré (cote), l'environnement, la liste des obstacles.
-    :screen: la surface sur laquelle le robot va tracer un carré
-    :robot: l'objet qui va tracer le carré
-    :cote: le côté du carré à tracer
-    :environnement: l'environnement dans lequel est le robot
-    :liste: la liste d'obstacles à afficher
-    """
 
-    for _ in range(4):
-        distance_parcourue = 0
-        while distance_parcourue < cote:
-            pas = robot.vitesse_roue_gauche  # On utilise la vitesse de la roue comme pas de déplacement
-            next_x = robot.x + pas * math.cos(math.radians(robot.orientation))
-            next_y = robot.y - pas * math.sin(math.radians(robot.orientation))
-            if environnement.hors_limite(next_x, next_y) or environnement.obstacle_trouve(next_x, next_y):
-                return
-            old_x, old_y = robot.x, robot.y
-            robot.x = next_x
-            robot.y = next_y
-            dx = robot.x - old_x
-            dy = robot.y - old_y
-            distance_parcourue += math.sqrt(dx ** 2 + dy ** 2)
-            screen.fill((255, 255, 255))
-            afficher_obstacle(screen, liste)
-            pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
-            dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
-            dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
-            pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
-            pygame.display.flip()
-            pygame.time.delay(10)
-        robot.tourne_a_gauche(90)
-        screen.fill((255, 255, 255))
-        afficher_obstacle(screen, liste)
-        pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
-        dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
-        dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
-        pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
-        pygame.display.flip()
-        pygame.time.delay(100)
 
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps):
     """Calculer la vitesse du robot.
