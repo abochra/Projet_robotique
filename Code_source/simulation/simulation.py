@@ -9,7 +9,7 @@ class Simulation:
 
     def update_robot(self):
         if not self.environnement.detecter_approche_obstacle(self.robot):
-            self.robot.aller_en_avant() #ca va changer apres finalisation de classe Controller
+            self.robot.aller_en_avant() #ca peut changer apres finalisation de classe Controller
     
     def update_environnement(self):
         # Verification si le robot est hors des limites
