@@ -1,7 +1,7 @@
 import pygame
 import math
 from ..simulation import variables_globales
-from fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface
+from .fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface, tracer_carre_sur_interface
 
 movement_speed = variables_globales.movement_speed
 rotation_speed = variables_globales.rotation_speed
@@ -38,7 +38,7 @@ while running:
     keys = pygame.key.get_pressed()
     # Gestion des mouvements
     if keys[pygame.K_c]:
-        tracer_carre(screen, robot, 100, environment, obstacles)
+        tracer_carre_sur_interface(screen, robot, 100, environment, obstacles)
 
     # Modification de la vitesse de la roue gauche
     if keys[pygame.K_a]:
