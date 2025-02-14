@@ -6,3 +6,8 @@ class Simulation:
         self.environnement = environnement
         self.robot = robot
         self.horloge = horloge
+
+    def update_robot(self):
+        if not self.environnement.detecter_approche_obstacle(self.robot):
+            self.robot.aller_en_avant()
+    
