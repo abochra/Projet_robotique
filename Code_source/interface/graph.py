@@ -1,7 +1,7 @@
 import pygame
 import math
 from ..simulation import variables_globales
-from fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface
+from fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface
 
 movement_speed = variables_globales.movement_speed
 rotation_speed = variables_globales.rotation_speed
@@ -66,7 +66,7 @@ while running:
 
     # Rafraîchissement de l'affichage
     screen.fill((255, 255, 255))
-    afficher_obstacle(screen, obstacles)
+    affichage_obstacle_sur_interface(screen, obstacles)
     
     #Affichage du robot
     affichage_robot_sur_interface(screen,robot)
