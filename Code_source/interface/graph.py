@@ -89,7 +89,7 @@ while running:
                      (right_wheel_x - wheel_width//2, right_wheel_y - wheel_height//2, wheel_width, wheel_height))
     
     # Utiliser le capteur de distance intégré au robot
-    obs_x, obs_y, distance = robot.detecter_obstacle(environment)
+    obs_x, obs_y, distance = robot.capteur.detecter_obstacle(environment)
     pygame.draw.line(screen, (255, 0, 0), (robot.x, robot.y), (obs_x, obs_y), 2)
 
     # Affichage des informations
