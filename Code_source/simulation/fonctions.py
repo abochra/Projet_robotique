@@ -2,8 +2,6 @@ import pygame
 import math
 from .classes import *
 
-
-
 def compteur_de_vitesse(robot, ancienne_position, ancien_temps):
     """Calculer la vitesse du robot.
     :robot: l'objet dont on étudie la vitesse
