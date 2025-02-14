@@ -24,10 +24,9 @@ def affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_g
     pygame.display.flip()
 
 
-def affichage_roues_robot_sur_interface(screen, robot):
+def affichage_roues_robot_sur_interface(screen, robot, wheel):
     # Dessin des roues (petits rectangles verts)
-    wheel_width, wheel_height = 4, 10
-    wheel_offset = 10
+    wheel_width, wheel_height, wheel_offset = wheel
     angle_rad = math.radians(robot.orientation)
     left_wheel_x = robot.x - wheel_offset * math.sin(angle_rad)
     left_wheel_y = robot.y - wheel_offset * math.cos(angle_rad)
@@ -38,4 +37,10 @@ def affichage_roues_robot_sur_interface(screen, robot):
     pygame.draw.rect(screen, (0, 255, 0),
                      (right_wheel_x - wheel_width//2, right_wheel_y - wheel_height//2, wheel_width, wheel_height))
 
-#def affichage_robot_sur_interface()
+def affichage_robot_sur_interface(screen, robot):
+    # Dessin du robot (cercle bleu)
+    pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
+    # Dessin de la face avant (point rouge)
+    dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
+    dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
+    pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)

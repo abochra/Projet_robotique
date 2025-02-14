@@ -1,7 +1,7 @@
 import pygame
 import math
-from simulation import *
-from fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface
+from ..simulation import variables_globales
+from fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface
 
 movement_speed = variables_globales.movement_speed
 rotation_speed = variables_globales.rotation_speed
@@ -68,15 +68,11 @@ while running:
     screen.fill((255, 255, 255))
     afficher_obstacle(screen, obstacles)
     
-    # Dessin du robot (cercle bleu)
-    pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
-    # Dessin de la face avant (point rouge)
-    dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
-    dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
-    pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
+    #Affichage du robot
+    affichage_robot_sur_interface(screen,robot)
     
     # Dessin des roues (petits rectangles verts)
-    affichage_roues_robot_sur_interface(screen, robot)
+    affichage_roues_robot_sur_interface(screen, robot, (4,10,10))
     
     # Utiliser le capteur de distance intégré au robot
     obs_x, obs_y, distance = robot.capteur.detecter_obstacle(environment)
