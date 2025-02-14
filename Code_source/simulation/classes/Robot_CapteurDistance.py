@@ -86,7 +86,7 @@ class Robot:
         # Calculer la distance parcourue
 
         distance = math.sqrt((robot.x - ancienne_position[0]) ** 2 + (robot.y - ancienne_position[1]) ** 2)
-        temps_actuel = pygame.time.get_ticks() / 1000
+        temps_actuel = time.get_ticks() / 1000 
         delta = temps_actuel - ancien_temps
         if delta > 0:
             return distance / delta
