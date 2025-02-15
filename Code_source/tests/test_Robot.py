@@ -1,12 +1,7 @@
 import unittest 
-import math
-from time import sleep
+from math import isclose
+import time
 
-import sys
-import os
-
-# Ajout dossier 'Code source' au chemin d'importation
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Code source')))
 from ..simulation import Robot, Environment
 
 
@@ -81,6 +76,14 @@ class TestRobot(unittest.TestCase):
         self.robot.set_vitesse_roues(400 * (1/60), 350 * (1/60))
         self.assertEqual(self.robot.vitesse_roue_gauche, 400 * (1/60))
         self.assertEqual(self.robot.vitesse_roue_droite, 350 * (1/60))
+    
+    def test_compteur_de_vitesse(self):
+        """Teste la fonction compteur_de_vitesse"""
+        ancienne_position = (self.robot.x, self.robot.y)
+        ancien_temps = time.get_ticks() / 1000  # Temps en secondes
+        time.delay(100)  # Attendre un peu pour simuler du mouvement
+        vitesse = self.robot.compteur_de_vitesse(self.robot, ancienne_position, ancien_temps)
+        self.assertGreater(vitesse, 0, "La vitesse devrait être positive")
 
 if __name__ == '__main__':
     unittest.main()

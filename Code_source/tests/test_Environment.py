@@ -3,7 +3,7 @@ import math
 from time import sleep
 from math import isclose
 
-from ..simulation import Robot, Environment, Obstacle
+from ..simulation import Robot, Environment
 
 
 class TestEnvironment(unittest.TestCase):

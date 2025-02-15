@@ -1,5 +1,4 @@
 from .classes import Environment, Robot, CapteurDistance, Horloge, Obstacle
-from .fonctions import *
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [
