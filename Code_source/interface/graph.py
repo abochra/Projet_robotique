@@ -1,7 +1,7 @@
 import pygame
 import math
 from ..simulation import variables_globales
-from .fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface, tracer_carre_sur_interface
+from .fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface, tracer_carre_sur_interface, update
 
 movement_speed = variables_globales.movement_speed
 rotation_speed = variables_globales.rotation_speed
@@ -64,22 +64,8 @@ while running:
     # Calcul de la vitesse globale du robot
     vitesse_global = compteur_de_vitesse(robot, ancienne_position, ancien_temps)
 
-    # Rafraîchissement de l'affichage
-    screen.fill((255, 255, 255))
-    affichage_obstacle_sur_interface(screen, obstacles)
-    
-    #Affichage du robot
-    affichage_robot_sur_interface(screen,robot)
-    
-    # Dessin des roues (petits rectangles verts)
-    affichage_roues_robot_sur_interface(screen, robot, (4,10,10))
-    
-    # Utiliser le capteur de distance intégré au robot
-    obs_x, obs_y, distance = robot.capteur.detecter_obstacle(environment)
-    pygame.draw.line(screen, (255, 0, 0), (robot.x, robot.y), (obs_x, obs_y), 2)
-
-    # Affichage des informations
-    affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, distance, (vitesseG, vitesseD))
+    screen.fill((255, 255, 255))  # Remplir l'écran avec du blanc
+    update(screen, environment, robot, horloge)  # Appeler la fonction update
 
     # Mise à jour pour le calcul de vitesse
     ancienne_position = (robot.x, robot.y)
