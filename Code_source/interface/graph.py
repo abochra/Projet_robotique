@@ -1,5 +1,4 @@
 import pygame
-import math
 from .fonctions_affichage import tracer_carre_sur_interface, update
 from ..simulation import movement_speed, vitesseD, vitesseG, robot, environment, obstacles, horloge
 
