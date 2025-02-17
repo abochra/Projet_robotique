@@ -1,7 +1,7 @@
 import pygame
 import math
-from .fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface, tracer_carre_sur_interface, update
-from ..simulation import movement_speed, vitesseD, vitesseG, robot, rotation_speed, environment, obstacles, horloge
+from .fonctions_affichage import tracer_carre_sur_interface, update
+from ..simulation import movement_speed, vitesseD, vitesseG, robot, environment, obstacles, horloge
 
 pygame.init()
 
