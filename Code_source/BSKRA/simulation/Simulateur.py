@@ -1,6 +1,6 @@
-from classes import Robot, Environment, Obstacle, Horloge
+from ..simulation import Robot, Environment, Obstacle, Horloge
 
-class Simulation:
+class Simulateur:
     def __init__(self, robot, environnement, horloge, fps=60):
         self.fps = fps
         self.environnement = environnement
