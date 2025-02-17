@@ -1,7 +1,7 @@
 import math
 import time
-from simulation import *
-from interface import *
+from .simulation import Robot, Environment
+from .interface import graph
 
 
 def main():
