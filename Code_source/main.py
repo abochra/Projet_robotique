@@ -1,7 +1,7 @@
 import math
 import time
-from .simulation import Robot, Environment
-from .interface import graph
+from .BSKRA import Robot, Environment, update
+
 
 
 def main():
