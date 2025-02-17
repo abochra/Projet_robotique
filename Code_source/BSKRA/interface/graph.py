@@ -1,5 +1,4 @@
 import pygame
-import math
 from .fonctions_affichage import tracer_carre_sur_interface, update
 from ..simulation import movement_speed, vitesseD, vitesseG, robot, environment, obstacles, horloge
 
@@ -50,16 +49,9 @@ while running:
     if keys[pygame.K_q]:
         running = False
 
-    # Calcul de la vitesse globale du robot
-    vitesse_global = robot.compteur_de_vitesse(robot, ancienne_position, ancien_temps)
-
-    screen.fill((255, 255, 255))  # Remplir l'écran avec du blanc
+    
+    
     update(screen, environment, robot, horloge)  # Appeler la fonction update
 
-    # Mise à jour pour le calcul de vitesse
-    ancienne_position = (robot.x, robot.y)
-    ancien_temps = pygame.time.get_ticks() / 1000
-
-    horloge.actualiser_affichage(60)
 
 pygame.quit()

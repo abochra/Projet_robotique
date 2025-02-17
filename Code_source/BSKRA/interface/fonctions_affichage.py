@@ -131,10 +131,13 @@ def tracer_carre_sur_interface(screen, robot, cote, environnement, liste):
 def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
     # Calculer la nouvelle position du robot
+    screen.fill((255, 255, 255)) 
+    ancien_temps = pygame.time.get_ticks() / 1000
+    ancienne_position = (robot.x, robot.y)
     new_x, new_y = robot.calcule_new_coor()
     
     # Afficher les informations
-    vitesse_global = robot.vitesse_roue_gauche + robot.vitesse_roue_droite
+    vitesse_global = robot.compteur_de_vitesse(robot, ancienne_position, ancien_temps)
     distance = robot.calculer_distance_parcourue()
     vitesses = (robot.vitesse_roue_gauche, robot.vitesse_roue_droite)
     affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, distance, vitesses)
@@ -142,5 +145,7 @@ def update(screen, environment, robot, horloge):
     # Afficher le robot et les obstacles
     affichage_robot_sur_interface(screen, robot)
     affichage_obstacle_sur_interface(screen, environment.obstacles)
+    horloge.actualiser_affichage(60)
+    
     
     pygame.display.flip()
