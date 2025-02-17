@@ -1,18 +1,7 @@
 import pygame
 import math
-from ..simulation import variables_globales
 from .fonctions_affichage import affichage_infos_sur_interface, affichage_roues_robot_sur_interface, affichage_robot_sur_interface, affichage_obstacle_sur_interface, tracer_carre_sur_interface, update
-
-movement_speed = variables_globales.movement_speed
-rotation_speed = variables_globales.rotation_speed
-robot = variables_globales.robot
-environment = variables_globales.environment
-obstacles = variables_globales.obstacles
-horloge = variables_globales.horloge
-ancien_temps = variables_globales.ancien_temps
-ancienne_position = variables_globales.ancienne_position
-vitesseG = variables_globales.vitesseG
-vitesseD = variables_globales.vitesseD
+from ..simulation import movement_speed, vitesseD, vitesseG, robot, rotation_speed, environment, obstacles, horloge
 
 pygame.init()
 
@@ -62,7 +51,7 @@ while running:
         running = False
 
     # Calcul de la vitesse globale du robot
-    vitesse_global = compteur_de_vitesse(robot, ancienne_position, ancien_temps)
+    vitesse_global = robot.compteur_de_vitesse(robot, ancienne_position, ancien_temps)
 
     screen.fill((255, 255, 255))  # Remplir l'écran avec du blanc
     update(screen, environment, robot, horloge)  # Appeler la fonction update
