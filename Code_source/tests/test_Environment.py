@@ -1,8 +1,5 @@
 import unittest 
 import math
-from time import sleep
-from math import isclose
-
 from ..simulation import Robot, Environment
 
 
