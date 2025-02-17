@@ -57,13 +57,7 @@ class Robot:
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
         return new_x, new_y
 
-    def aller_en_avant(self):
-        """Déplace le robot en fonction des vitesses de ses roues.
-        :environnement: environnement dans lequel le robot se déplace"""
 
-        new_x, new_y = self.calcule_new_coor()
-        self.x = new_x
-        self.y = new_y
 
     def mise_a_jour_position(self, environnement):
         """Mise à jour continue de la position du robot, 
@@ -91,6 +85,17 @@ class Robot:
         if delta > 0:
             return distance / delta
         return 0
+    
+#tous les movements du robot
+class Movement:
+    def __init__(self, robot):
+        self.robot=robot
+         
+    # avancer a la fitesse définie
+    def avancer_moy(self, robot):
+        new_x, new_y = self.robot.calcule_new_coor()
+        self.robot.x = new_x
+        self.robot.y = new_y
 
 class CapteurDistance:
     def __init__(self, robot):
