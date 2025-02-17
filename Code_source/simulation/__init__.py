@@ -1,4 +1,4 @@
-from .classes import Environment, Robot, CapteurDistance, Horloge, Obstacle
+from .classes import Environment, Robot, CapteurDistance, Horloge, Obstacle, StratAvance
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [
