@@ -1,16 +1,19 @@
-from ..simulation import Robot, Environment, Obstacle, Horloge
+from ..controller.Controller import Controller
+
 
 class Simulateur:
     def __init__(self, robot, environnement, horloge, fps=60):
-        self.fps = fps
-        self.environnement = environnement
-        self.robot = robot
-        self.horloge = horloge
+        """
+        Initialise la simulation avec un controleur.
+        :controller: Instance du Controller qui gere le robot et l'environnement.
+        """
+        self.controller = Controller(robot, environnement, horloge, fps)
 
     def update_robot(self):
-        if not self.environnement.detecter_approche_obstacle(self.robot):
-            self.robot.aller_en_avant() #ca peut changer apres finalisation de classe Controller
-    
+        """
+        Met a jour la position du robot dans l'environnement
+        """
+        self.controller.robot.mise_a_jour_position(self.controller.environnement)
     def update_environnement(self):
         # Verification si le robot est hors des limites
         if self.environnement.hors_limite(self.robot.x, self.robot.y):
