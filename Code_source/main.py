@@ -3,6 +3,7 @@ import time
 from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle, Horloge
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Simulateur import Simulateur
+from BSKRA.controller.Controller import Controller
 
 
 
@@ -16,14 +17,16 @@ def main():
     environnement = Environment(1000, 1000, obstacles)
     robot = Robot(400, 300)
     horloge = Horloge()
-
-    simulateur = Simulateur(robot, environnement, horloge, fps=60)
+    
 
     # Variables de contrôle
     movement_speed = 200   # en cm/s
     rotation_speed = 10    # en degrés
     vitesseG = 1           # état de la roue gauche (1 = active, 0 = arrêt)
     vitesseD = 1           # état de la roue droite
+
+    controller = Controller(robot, environnement, horloge, vitesseG, vitesseD, movement_speed, rotation_speed)
+    simulateur = Simulateur(controller)
 
     return 0
 
