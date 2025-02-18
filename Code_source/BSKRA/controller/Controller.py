@@ -9,7 +9,7 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 # communication efficace et fluide entre les donnees et l'interface 
 
 class Controller:
-    def __init__(self, x, y, vitesse_gauche, vitesse_droite, largeur, longueur, obstacles=[]):
+    def __init__(self, x, y, vitesse_gauche, vitesse_droite, largeur, longueur, obstacles = []):
         """ Initialise le controller en initialisant le robot l'environment et l'horloge
         :x: position x
         :y: position y
@@ -55,4 +55,16 @@ class Controller:
         """
         self.avancer(-vitesse, vitesse, duree)
 
+    def detecter_obstacle(self):
+        """utilise le capteur du robot pour détecter des obstacles dans 
+        l'environnement et retourne les coordonnées de l'obstacle détecté
+        """
+        return self.robot.capteur.detecter_obstacle(self.environnement)
 
+    def verifier_proximite_obstacle(self, distance_seuil = 60):
+        """vérifie si le robot est proche d'un obstacle. 
+        Utilise une méthode de l'environnement pour détecter la proximité des obstacles 
+        et retourne True si un obstacle est détecté à une distance inférieure 
+        au seuil spécifié
+        """
+        return self.environnement.detecter_approche_obstacle(self.robot, distance_seuil)
