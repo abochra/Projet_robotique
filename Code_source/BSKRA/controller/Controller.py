@@ -75,7 +75,8 @@ class Controller:
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
     def __init__(self, distance, vitesse,robot):
-        """Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
+        """Constructeur de la strategie pour avance
+        Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
         :vitesse: des roues
         :robot: objet associé
@@ -107,8 +108,8 @@ class StrategieAvance():
 
 class StrategieTourne():
     def __init__(self, angle, dps, robot):
-        """Initialise l'angle pr tourner, la vitesse angulaire,
-        et l'objet Robot associé.
+        """Constructeur de la strategie pour tourner
+        Initialise l'angle pr tourner, la vitesse angulaire,et l'objet Robot associé.
         :angle: angle en degre souhaite
         :dps: vitesse angulaire en degre par seconde (dps)
         :robot: objet associe
@@ -119,7 +120,8 @@ class StrategieTourne():
         self.robot.angle_parcouru = 0 
 
     def mise_a_jour(self):
-        """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
+        """Mise a jour de la strat
+        Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         Ajoute l'angle parcouru chq ite
         """
         self.robot.set_vitesse_roues(self.dps, -self.dps)
@@ -135,6 +137,40 @@ class StrategieTourne():
             return True
         return False
 
+class StrategieArretOb():
+    def __init__(self, dist, vitesse, robot):
+        """Constructeur de la strategie pour s'arreter a un obstacle/mur
+        Initialise la distance, la vitesse et le robot
+        :dist: distance a parcourir au max
+        :vitesse: vitesse des roues 
+        :robot: objet associe
+        """
+        self.dist = dist
+        self.vitesse = vitesse
+        self.robot = robot
+        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+        self.d_arret = 3 * self.robot.rayon_roue  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
+            # on met une distance de securite de 3 (+ou-?) fois le rayon de la roue
+
+    def mise_a_jour(self):
+        """Mise a jour de la strategie pour que le robot avance 
+        """
+        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+
+    def arret(self):
+        """Vérifie si la distance parcourue par le robot a atteint ou dépassé la distance 
+        voulue ou bien
+        si le capteur de distance du robot a détecté un obstacle à une distance inférieure à 3
+        fois le rayon de la roue. 
+        Si l'une de ces conditions : arrête le robot et retourne True
+        """
+        distance_a_ob = self.robot.capteur.detecter_obstacle(self.robot.environnement)
+        if (self.robot.distance_parcourue >= self.dist) or (distance_a_ob < 3 * self.robot.rayon_roue):
+            self.robot.distance_parcourue = 0
+            self.robot.angle_parcouru = 0
+            self.robot.set_vitesse_roues(0, 0)
+            return True
+        return False
 
 # Strategies pour le controller de sequences de commandes 
 
