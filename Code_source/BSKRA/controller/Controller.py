@@ -25,6 +25,7 @@ class Controller:
         self.robot.set_vitesse_roues(vitesse_gauche, vitesse_droite)
         self.environnement = Environment(largeur, longueur, obstacles)
         self.horloge = Horloge()
+        self.strategie = None
 
         # methodes actions de base
     def avancer(self, vitesse_gauche, vitesse_droite, duree):
@@ -71,5 +72,30 @@ class Controller:
         au seuil spécifié
         """
         return self.environnement.detecter_approche_obstacle(self.robot, distance_seuil)
+    
+    def step(self):
+        """
+        Met a jour la strategie en cours du robot et gere les actions
+    """
+        if self.strategie:
+            # Mise a jour de la strategie en cours
+            self.strategie.mise_a_jour()
+
+            # Verification si la strategie doit s'arreter
+            if self.strategie.arret():
+                self.strategie = None
+
+        # Nouvelle logique pour des actions basees sur la detection d'obstacles ou un suivi de parcours
+        if self.verifier_proximite_obstacle():
+            # Si un obstacle est detecte, on definit la strategie pour l eviter
+            self.strategie = Controller.StrategieEviteObstacle(self.robot)
+        elif self.robot.distance_parcourue == 0:
+            # Si le robot n a pas encore parcouru de distance, on initialise un parcours
+            self.startegie = Controller.StrategieSuiviParcours([100, 200, 150], self.robot)
+        else:
+            # Si aucune autre strategie n'est definie, on fait avancer le robot
+            self.startegie = Controller.StrategieAvance(self.robot)
+
+
 
 
