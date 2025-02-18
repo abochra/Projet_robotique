@@ -174,4 +174,12 @@ class StrategieArretOb():
 
 # Strategies pour le controller de sequences de commandes 
 
-
+class StrategieSeq():
+    def __init__(self, liste, robot):
+        """Constructeur de la strategie séquentielles des actions
+        :liste: liste des strats
+        :robot: obj associe
+        """
+        self.liste = liste
+        self.indlist = 0
+        self.robot = robot
