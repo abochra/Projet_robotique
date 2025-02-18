@@ -86,7 +86,8 @@ class StrategieAvance():
         self.robot.distance_parcourue = 0  # initialise la distance parcourue 
 
     def mise_a_jour(self):
-        """Met à jour la vitesse du robot pour qu'il avance
+        """ Mise a jour de la strategie
+        Met à jour la vitesse du robot pour qu'il avance
         Ajoute également la distance parcourue à chaque itération 
         (on suppose une durée de 0,1 seconde a chq maj ok?).
         """
@@ -103,6 +104,38 @@ class StrategieAvance():
             self.robot.distance_parcourue = 0 # pret pour la prochaine operation
             return True
         return False
+
+class StrategieTourne():
+    def __init__(self, angle, dps, robot):
+        """Initialise l'angle pr tourner, la vitesse angulaire,
+        et l'objet Robot associé.
+        :angle: angle en degre souhaite
+        :dps: vitesse angulaire en degre par seconde (dps)
+        :robot: objet associe
+        """
+        self.angle = angle
+        self.dps = dps
+        self.robot = robot
+        self.robot.angle_parcouru = 0 
+
+    def mise_a_jour(self):
+        """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
+        Ajoute l'angle parcouru chq ite
+        """
+        self.robot.set_vitesse_roues(self.dps, -self.dps)
+        self.robot.angle_parcouru += self.dps * 0.1
+
+    def arret(self):
+        """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu 
+        Si c'est le cas, arrête le robot et retourne True
+        """
+        if abs(self.robot.angle_parcouru) >= abs(self.angle): # abs : valeur absolue on arrondit
+            self.robot.set_vitesse_roues(0, 0)
+            self.robot.angle_parcouru = 0
+            return True
+        return False
+
+
 # Strategies pour le controller de sequences de commandes 
 
 
