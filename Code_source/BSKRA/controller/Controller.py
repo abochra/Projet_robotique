@@ -36,4 +36,23 @@ class Controller:
         while time.time() - start_time < duree:
             self.robot.mise_a_jour_position(self.environnement)
             time.sleep(0.1)
+    
+    def tourner_droite(self, vitesse, duree):
+        """ fait tourner le robot à droite en mettant la roue gauche
+        à une vitesse positive et la roue droite à une vitesse négative
+        pour une durée spécifiée
+        :vitesse: vitesse du robot 
+        :duree: durée pendant lql le robot se deplace
+        """
+        self.avancer(vitesse, -vitesse, duree)
+
+    def tourner_gauche(self, vitesse, duree):
+        """ fait tourner le robot à gauche en mettant la roue gauche à 
+        une vitesse négative et la roue droite à une vitesse positive pour 
+        une durée spécifiée
+        :vitesse: vitesse du robot 
+        :duree: durée pendant lql le robot se deplace
+        """
+        self.avancer(-vitesse, vitesse, duree)
+
 
