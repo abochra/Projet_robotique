@@ -60,7 +60,10 @@ class Robot:
         new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
         return new_x, new_y
 
-
+    def aller_en_avant(self):
+        new_x, new_y = self.calcule_new_coor()
+        self.x = new_x
+        self.y = new_y
 
     def mise_a_jour_position(self, environnement):
         """Mise à jour continue de la position du robot, 
