@@ -97,17 +97,6 @@ class Robot:
         """
         self.distance_parcourue += distance
 
-#tous les movements du robot
-class Movement:
-    def __init__(self, robot):
-        self.robot=robot
-         
-    # avancer a la fitesse définie
-    def avancer_moy(self, robot):
-        new_x, new_y = self.robot.calcule_new_coor()
-        self.robot.x = new_x
-        self.robot.y = new_y
-
 class CapteurDistance:
     def __init__(self, robot):
         """
