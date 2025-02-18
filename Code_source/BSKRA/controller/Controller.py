@@ -1,14 +1,39 @@
 from time import sleep
 from math import *
+
+from simulation.Environment_Obstacle_Horloge import *
+from simulation.Robot_CapteurDistance import *
+
 from threading import Thread # gere les actions du robot de maniere concurrente
 # le controller recoit les actions: cerveau derriere les interactions utilisateur, permet
 # communication efficace et fluide entre les donnees et l'interface 
 
 class Controller:
-    def __init__(self, robot, environnement):
-        self.robot = robot
-        self.environnement = environnement
+    def __init__(self, x, y, vitesse_gauche, vitesse_droite, largeur, longueur, obstacles=[]):
+        """ Initialise le controller en initialisant le robot l'environment et l'horloge
+        :x: position x
+        :y: position y
+        :orientation: angle en degrés
+        :vitesse_droite: vitesse de déplacement de la roue droite 
+        :vitesse_gauche: vitesse de déplacement de la roue gauche
+        :largeur: largeur de l'environnement
+        :longueur: longueur de l'environnement
+        :obstacles: liste des obstacles dans l'environnement
+        """
+        self.robot = Robot(x, y)
+        self.robot.set_vitesse_roues(vitesse_gauche, vitesse_droite)
+        self.environnement = Environment(largeur, longueur, obstacles)
         self.horloge = Horloge()
-    
 
+    def avancer(self, vitesse_gauche, vitesse_droite, duree):
+        """  Deplace le robot en avant pendant une durée spécifique
+        :vitesse_gauche: vitesse de la roue gauche 
+        :vitesse_droite: vitesse de la roue droite
+        :duree: durée pendant lql le robot se deplace 
+        """
+        self.robot.set_vitesse_roues(vitesse_gauche, vitesse_droite)
+        start_time = time.time()
+        while time.time() - start_time < duree:
+            self.robot.mise_a_jour_position(self.environnement)
+            time.sleep(0.1)
 
