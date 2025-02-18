@@ -1,4 +1,4 @@
-from ..simulation import StratAvance
+from ..BSKRA import Controller
 import unittest
 
 class TestStratAvance(unittest.TestCase):

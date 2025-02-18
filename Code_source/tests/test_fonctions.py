@@ -1,7 +1,7 @@
 import unittest
 import pygame
-from ..simulation import Robot, Environment, Obstacle
-from ..interface import affichage_obstacle_sur_interface, tracer_carre_sur_interface
+from ..BSKRA import Robot, Environment, Obstacle, affichage_obstacle_sur_interface, tracer_carre_sur_interface
+
 class TestFonctions(unittest.TestCase):
     def setUp(self):
         """Méthode exécutée avant chaque test pour initialiser les objets"""

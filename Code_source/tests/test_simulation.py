@@ -2,7 +2,7 @@ import unittest
 import math
 from time import sleep
 import pygame
-from ..simulation import Robot,Environment,Obstacle,Horloge
+from ..BSKRA import Robot,Environment,Obstacle,Horloge
 
 class TestRobot(unittest.TestCase):
     """"Classe de test unitaire pour la classe Robot"""
