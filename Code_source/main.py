@@ -26,11 +26,14 @@ def main():
     vitesseG = 1           # état de la roue gauche (1 = active, 0 = arrêt)
     vitesseD = 1           # état de la roue droite
 
+
     controller = Controller(robot, environnement, horloge, vitesseG, vitesseD, movement_speed, rotation_speed)
     simulateur = Simulateur(controller)
+
+    '''
     graph = Graph(simulateur)
     graph.start()
-
+    '''
     return 0
 
 if __name__ == "__main__":
