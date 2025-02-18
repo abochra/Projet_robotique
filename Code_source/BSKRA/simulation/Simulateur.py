@@ -19,10 +19,12 @@ class Simulateur:
         # Verification si le robot est hors des limites
         if self.controller.environnement.hors_limite(self.controller.robot.x, self.controller.robot.y):
             print("Le robot est hors des limites de l'environnement")
-            #action a ajouter apres finalisation de classe Controller
+            
+            self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
         
         # Verification de collision avec les obstacles
         for obs in self.controller.environnement.liste_obs:
             if self.controller.environnement.est_dans_objet(obs, self.controller.robot.x, self.controller.robot.y):
                 print("Collision !")
-                #action a ajouter apres finalisation de classe Controller
+                
+                self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot

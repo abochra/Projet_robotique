@@ -37,7 +37,10 @@ class StrategieAvance():
         Si c'est le cas, arrête le robot et retourne True
         """
         if self.robot.distance_parcourue >= self.distance:
-            self.robot.set_vitesse_roues(0, 0) # arret 
-            self.robot.distance_parcourue = 0 # pret pour la prochaine operation
+            self.robot.set_vitesse_roues(0, 0)  # Stop
+            self.robot.distance_parcourue = 0  # Reset for next operation
+            return True
+        if self.robot.distance_parcourue < 0:
+            print("Erreur: La distance parcourue ne peut pas être négative.")
             return True
         return False

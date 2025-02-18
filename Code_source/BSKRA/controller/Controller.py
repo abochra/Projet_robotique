@@ -34,11 +34,14 @@ class Controller:
         :vitesse_droite: vitesse de la roue droite
         :duree: durée pendant lql le robot se deplace 
         """
-        self.robot.set_vitesse_roues(vitesse_gauche, vitesse_droite)
-        start_time = time.time()
-        while time.time() - start_time < duree:
-            self.robot.mise_a_jour_position(self.environnement)
-            time.sleep(0.1)
+        if not self.environnement.hors_limite(self.robot.x, self.robot.y):
+            self.robot.set_vitesse_roues(vitesse_gauche, vitesse_droite)
+            start_time = time.time()
+            while time.time() - start_time < duree:
+                self.robot.mise_a_jour_position(self.environnement)
+                time.sleep(0.1)
+        else:
+            print("Le robot ne peut pas avancer hors des limites de l'environnement.")
     
     def tourner_droite(self, vitesse, duree):
         """ fait tourner le robot à droite en mettant la roue gauche

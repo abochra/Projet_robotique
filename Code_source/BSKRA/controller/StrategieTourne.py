@@ -33,8 +33,11 @@ class StrategieTourne():
         """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu 
         Si c'est le cas, arrête le robot et retourne True
         """
-        if abs(self.robot.angle_parcouru) >= abs(self.angle): # abs : valeur absolue on arrondit
+        if abs(self.robot.angle_parcouru) >= abs(self.angle):
             self.robot.set_vitesse_roues(0, 0)
             self.robot.angle_parcouru = 0
+            return True
+        if self.robot.angle_parcouru < 0:
+            print("Erreur: L'angle parcouru ne peut pas être négatif.")
             return True
         return False
