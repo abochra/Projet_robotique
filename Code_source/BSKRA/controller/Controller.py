@@ -9,6 +9,7 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 # communication efficace et fluide entre les donnees et l'interface 
 
 class Controller:
+        # constructeur du controller
     def __init__(self, x, y, vitesse_gauche, vitesse_droite, largeur, longueur, obstacles = []):
         """ Initialise le controller en initialisant le robot l'environment et l'horloge
         :x: position x
@@ -25,6 +26,7 @@ class Controller:
         self.environnement = Environment(largeur, longueur, obstacles)
         self.horloge = Horloge()
 
+        # methodes actions de base
     def avancer(self, vitesse_gauche, vitesse_droite, duree):
         """  Deplace le robot en avant pendant une durée spécifique
         :vitesse_gauche: vitesse de la roue gauche 
@@ -55,6 +57,7 @@ class Controller:
         """
         self.avancer(-vitesse, vitesse, duree)
 
+        # methodes de detection / surveillance
     def detecter_obstacle(self):
         """utilise le capteur du robot pour détecter des obstacles dans 
         l'environnement et retourne les coordonnées de l'obstacle détecté
@@ -68,3 +71,21 @@ class Controller:
         au seuil spécifié
         """
         return self.environnement.detecter_approche_obstacle(self.robot, distance_seuil)
+
+# Strategies pour le controller de gestion des taches + complexes 
+class StrategieAvance():
+    def __init__(self, distance, vitesse,robot):
+        """Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
+        :distance: distance à parcourir
+        :vitesse: des roues
+        :robot: objet associé
+        """
+        self.distance = distance
+        self.vitesse = vitesse
+        self.robot = robot
+        self.robot.distance_parcourue = 0  # initialise la distance parcourue 
+
+
+# Strategies pour le controller de sequences de commandes 
+
+
