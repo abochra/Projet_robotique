@@ -45,7 +45,7 @@ while running:
     new_x, new_y = controller.robot.calcule_new_coor()
     print(f"New coordinates: ({new_x}, {new_y})")
     
-    # Check if the robot can move forward based on the strategy
+    # verifier si le robot peut aller en avant
     if not controller.environnement.hors_limite(new_x, new_y) and controller.environnement.obstacle_trouve(new_x, new_y) == 0:
          controller.robot.aller_en_avant()
          print("Robot moved forward.")
