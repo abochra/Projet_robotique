@@ -23,6 +23,7 @@ class Robot:
         self.rayon_roue = 1 # rayon des roues : elles ont le meme
         self.capteur = CapteurDistance(self)  # Association avec un capteur de distance
         self.distance_parcourue = 0
+        self.angle_parcouru = 0
 
     def set_vitesse_roues(self, vitesse_gauche, vitesse_droite):
         """Change / Met à jour les vitesses de rotation des roues.
@@ -47,7 +48,7 @@ class Robot:
         vitesse_angulaire = (v_droite - v_gauche) / self.ecart_roue
 
         return vitesse_lineaire, vitesse_angulaire
-        
+
     def calcule_new_coor(self):
         """Calcule les prochaines coordonnée du robot """
         vitesse, vitesse_angle = self.calculer_vitesse()
