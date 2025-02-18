@@ -4,6 +4,7 @@ from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle,
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Simulateur import Simulateur
 from BSKRA.controller.Controller import Controller
+from BSKRA.interface.graph import Graph
 
 
 
@@ -27,6 +28,8 @@ def main():
 
     controller = Controller(robot, environnement, horloge, vitesseG, vitesseD, movement_speed, rotation_speed)
     simulateur = Simulateur(controller)
+    graph = Graph(simulateur)
+    graph.start()
 
     return 0
 
