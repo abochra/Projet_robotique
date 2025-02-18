@@ -96,6 +96,9 @@ class Controller:
             # Si aucune autre strategie n'est definie, on fait avancer le robot
             self.startegie = Controller.StrategieAvance(self.robot)
 
-
-
-
+    def tracer_carre(self, distance):
+        """Utilise la strategie TracerCarre pour faire avancer le robot en forme de carré.
+        :distance: distance à parcourir pour chaque côté du carré
+        """
+        from .StrategieTracerCarre import TracerCarre
+        self.strategie = TracerCarre(self.robot, distance)
