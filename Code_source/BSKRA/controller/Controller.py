@@ -91,10 +91,10 @@ class Controller:
             self.strategie = Controller.StrategieEviteObstacle(self.robot)
         elif self.robot.distance_parcourue == 0:
             # Si le robot n a pas encore parcouru de distance, on initialise un parcours
-            self.startegie = Controller.StrategieSuiviParcours([100, 200, 150], self.robot)
+            self.strategie = Controller.StrategieSuiviParcours([100, 200, 150], self.robot)
         else:
             # Si aucune autre strategie n'est definie, on fait avancer le robot
-            self.startegie = Controller.StrategieAvance(self.robot)
+            self.strategie = Controller.StrategieAvance(self.robot)
 
     def tracer_carre(self, distance):
         """Utilise la strategie TracerCarre pour faire avancer le robot en forme de carré.

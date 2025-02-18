@@ -1,5 +1,6 @@
 from .StrategieAvance import StrategieAvance
 from .StrategieTourne import StrategieTourne
+from .StrategieSeq import StrategieSeq
 
 class TracerCarre():
     def __init__(self, robot, distance):
