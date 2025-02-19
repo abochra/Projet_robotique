@@ -31,6 +31,7 @@ class Simulateur:
                 self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
     
     def update_simulation(self):
-        self.update_environnement()
+        
         self.update_robot()
+        self.update_environnement()
         

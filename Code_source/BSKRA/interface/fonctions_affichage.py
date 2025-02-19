@@ -2,7 +2,7 @@ import pygame
 import math
 from ..simulation import Environment, Horloge, Robot, Obstacle, CapteurDistance
 
-def affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, distance, vitesses):
+def affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses):
     """Affichage des informations nécessaires sur l'interface graphique
     :screen: la surface sur laquelle afficher
     :environment: l'environnement sur lequel évolue le robot
@@ -19,12 +19,8 @@ def affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_g
     seconds, milliseconds = horloge.get_temps_ecoule()
     timer_text = font.render(f"{seconds}.{milliseconds:03d}", True, (0, 0, 0))
     screen.blit(timer_text, (10, 10))
-    distance_text = font.render(f"Distance: {distance:.2f} cm", True, (0, 0, 0))
-    screen.blit(distance_text, (10, 120))
-    roue_gauche_text = font.render(f"Vitesse roue gauche: {vitesseG}", True, (0, 0, 0))
-    screen.blit(roue_gauche_text, (10, 150))
-    roue_droite_text = font.render(f"Vitesse roue droite: {vitesseD}", True, (0, 0, 0))
-    screen.blit(roue_droite_text, (10, 180))
+    #distance_text = font.render(f"Distance: {distance:.2f} cm", True, (0, 0, 0))
+    #screen.blit(distance_text, (10, 120))
     if environment.detecter_approche_obstacle(robot):
         warning_text = font.render("Attention : Proche d'un obstacle !", True, (255, 0, 0))
         screen.blit(warning_text, (10, 210))
@@ -128,24 +124,26 @@ def tracer_carre_sur_interface(screen, robot, cote, environnement, liste):
         pygame.time.delay(100)
 
 
-def update_affichage(screen, environment, robot, horloge):
+def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
-    # Calculer la nouvelle position du robot
+    # Nettoyer l'écran
     screen.fill((255, 255, 255)) 
+
+    # Sauvegarder l'ancienne position et le temps
     ancien_temps = pygame.time.get_ticks() / 1000
     ancienne_position = (robot.x, robot.y)
-    new_x, new_y = robot.calcule_new_coor()
-    
-    # Afficher les informations
-    vitesse_global = robot.compteur_de_vitesse(robot, ancienne_position, ancien_temps)
-    distance = robot.calculer_distance_parcourue()
+
+    # Mettre à jour la position du robot
+    robot.x, robot.y = robot.calcule_new_coor()
+
+    # Calculer la vitesse globale du robot
+    vitesse_global = robot.compteur_de_vitesse(ancienne_position, ancien_temps)
     vitesses = (robot.vitesse_roue_gauche, robot.vitesse_roue_droite)
-    affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, distance, vitesses)
     
-    # Afficher le robot et les obstacles
+    # Afficher les informations et les éléments de la simulation
+    affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses)
     affichage_robot_sur_interface(screen, robot)
-    affichage_obstacle_sur_interface(screen, environment.obstacles)
+    affichage_obstacle_sur_interface(screen,environment.liste_obs)
+    
     horloge.actualiser_affichage(60)
-    
-    
     pygame.display.flip()

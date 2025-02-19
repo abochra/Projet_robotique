@@ -10,6 +10,7 @@ class Graph:
     def __init__(self, simulateur):
         self.simulateur = simulateur
         self.controller = self.simulateur.controller
+        self.run=True
     def start(self):
         pygame.init()
 
@@ -17,9 +18,9 @@ class Graph:
         screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
         pygame.display.set_caption("Simulation de Robot")
 
-        running = True
+        horloge = self.controller.horloge
         movement_speed = 300
-        while running:
+        while self.run:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
@@ -33,28 +34,26 @@ class Graph:
             # Modification de la vitesse de la roue gauche
             if keys[pygame.K_a]:
                 pygame.time.delay(100) #pour améliorer la précision 
-                if controller.robot.vitesse_roue_gauche == 0:
-                    controller.robot.vitesse_roue_gauche = movement_speed * (1 / 60)
-                    print("Left wheel speed set.")
+                if self.controller.robot.vitesse_roue_gauche == 0:
+                    self.controller.robot.vitesse_roue_gauche = movement_speed * (1 / 60)
+
                 else:
-                    controller.robot.vitesse_roue_gauche = 0
-                    print("Left wheel speed stopped.")
+                    self.controller.robot.vitesse_roue_gauche = 0
+
 
             # Modification de la vitesse de la roue droite
             if keys[pygame.K_z]:
                 pygame.time.delay(100) #pour améliorer la pécision 
-                if controller.robot.vitesse_roue_droite == 0:
-                    controller.robot.vitesse_roue_droite = movement_speed * (1 / 60)
-                    print("Right wheel speed set.")
+                if self.controller.robot.vitesse_roue_droite == 0:
+                    self.controller.robot.vitesse_roue_droite = movement_speed * (1 / 60)
                 else:
-                    controller.robot.vitesse_roue_droite = 0
-                    print("Right wheel speed stopped.")
+                    self.controller.robot.vitesse_roue_droite = 0
 
             if keys[pygame.K_q]:
-                running = False
+                self.run=False
 
             update(screen, self.controller.environnement, self.controller.robot, self.controller.horloge)  # Appeler la fonction update
-
+            horloge.actualiser_affichage(60)
 
         pygame.quit()
         print("Pygame quit.")
