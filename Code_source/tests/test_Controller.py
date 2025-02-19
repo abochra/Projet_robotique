@@ -1,4 +1,4 @@
-from ..BSKRA import Controller, Robot, Environment, CapteurDistance, Horloge
+from BSKRA import Controller, Robot,CapteurDistance, Environment, Horloge
 import unittest
 import time
 
@@ -8,8 +8,9 @@ class TestController(unittest.TestCase):
     def setUp(self):
         """Initialisation du contrôleur, robot et environnement"""
         self.robot = Robot(300, 450)  
-        self.environnement = Environment(1000, 1000) 
-        self.controller = Controller(300, 450, 1, 1, 1000, 1000)  
+        self.environnement = Environment(1000, 1000)
+        self.horloge= Horloge() 
+        self.controller = Controller(self.robot, self.environnement, self.horloge)  
 
     def test_avancer(self):
         """Teste la méthode avancer pour déplacer le robot pendant une durée spécifique"""
