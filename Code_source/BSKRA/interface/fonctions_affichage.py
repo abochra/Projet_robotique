@@ -14,8 +14,8 @@ def affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_g
     """
     vitesseG, vitesseD = vitesses
     font = pygame.font.Font(None, 36)
-    speed_text = font.render(f"Speed: {vitesse_global:.2f} cm/s", True, (0, 0, 0))
-    screen.blit(speed_text, (10, 50))
+   # speed_text = font.render(f"Speed: {vitesse_global:.2f} cm/s", True, (0, 0, 0)) Pas fonctionnelle a retravaillé
+   # screen.blit(speed_text, (10, 50))
     seconds, milliseconds = horloge.get_temps_ecoule()
     timer_text = font.render(f"{seconds}.{milliseconds:03d}", True, (0, 0, 0))
     screen.blit(timer_text, (10, 10))
@@ -126,24 +126,31 @@ def tracer_carre_sur_interface(screen, robot, cote, environnement, liste):
 
 def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
-    # Nettoyer l'écran
-    screen.fill((255, 255, 255)) 
-
-    # Sauvegarder l'ancienne position et le temps
-    ancien_temps = pygame.time.get_ticks() / 1000
+    
+    # Sauvegarder l'ancienne position du robot
     ancienne_position = (robot.x, robot.y)
+    # Récupérer le temps écoulé en secondes via l'horloge (on prend la première valeur du tuple)
+    ancien_temps, _ = horloge.get_temps_ecoule()
 
     # Mettre à jour la position du robot
-    robot.x, robot.y = robot.calcule_new_coor()
+    new_position = robot.calcule_new_coor()
+    robot.x, robot.y = new_position
 
     # Calculer la vitesse globale du robot
     vitesse_global = robot.compteur_de_vitesse(ancienne_position, ancien_temps)
     vitesses = (robot.vitesse_roue_gauche, robot.vitesse_roue_droite)
-    
-    # Afficher les informations et les éléments de la simulation
-    affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses)
+
+
+    screen.fill((255, 255, 255))
     affichage_robot_sur_interface(screen, robot)
-    affichage_obstacle_sur_interface(screen,environment.liste_obs)
+    affichage_obstacle_sur_interface(screen, environment.liste_obs)
+
+    # Afficher les informations (toujours redessinées pour actualiser le timer, etc.)
+    affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses)
     
+    # Utiliser  horloge pour limiter le rafraîchissement à 60 FPS
     horloge.actualiser_affichage(60)
-    pygame.display.flip()
+    
+    # Mettre à jour uniquement les zones modifiées
+    pygame.display.update()
+
