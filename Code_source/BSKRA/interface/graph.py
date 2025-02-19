@@ -16,22 +16,6 @@ class Graph:
         screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
         pygame.display.set_caption("Simulation de Robot")
 
-        print("Pygame initialized and window created.")
-
-        # Create environment, robot, and obstacles
-        obstacles = [
-            Obstacle((500, 600), 35, 'C'),
-            Obstacle((800, 300), 40, 'R', 20),
-            Obstacle((400, 400), 50, 'O')
-        ]
-        environnement = Environment(1000, 1000, obstacles)
-        robot = Robot(400, 300)
-        horloge = Horloge()
-
-        # Update robot speeds
-        robot.vitesse_roue_gauche = controller.robot.vitesse_roue_gauche
-        robot.vitesse_roue_droite = controller.robot.vitesse_roue_droite
-
         running = True
         while running:
             for event in pygame.event.get():
