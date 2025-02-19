@@ -13,7 +13,7 @@ class Simulateur:
         """
         Met a jour la position du robot dans l'environnement
         """
-        self.controller.robot.allez_en_avant()
+        self.controller.robot.aller_en_avant()
     
     def update_environnement(self):
         # Verification si le robot est hors des limites

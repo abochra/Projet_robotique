@@ -10,7 +10,7 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 
 class Controller:
         # constructeur du controller
-    def __init__(robot,environnement,horloge):
+    def __init__(self,robot,environnement,horloge):
         """ Initialise le controller en initialisant le robot l'environment et l'horloge
         :x: position x
         :y: position y

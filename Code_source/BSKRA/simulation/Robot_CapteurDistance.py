@@ -77,7 +77,7 @@ class Robot:
             time.sleep(0.1)  # intervalles reguliers 
                             #Attente avant la prochaine mise à jour
     
-    def compteur_de_vitesse(robot, ancienne_position, ancien_temps):
+    def compteur_de_vitesse(self, ancienne_position, ancien_temps):
         """Calculer la vitesse du robot.
         :robot: l'objet dont on étudie la vitesse
         :ancienne_position: coordonnées (x,y) de la position antérieure du robot
@@ -85,8 +85,8 @@ class Robot:
         """
         # Calculer la distance parcourue
 
-        distance = math.sqrt((robot.x - ancienne_position[0]) ** 2 + (robot.y - ancienne_position[1]) ** 2)
-        temps_actuel = time.get_ticks() / 1000 
+        distance = math.sqrt((self.x - ancienne_position[0]) ** 2 + (self.y - ancienne_position[1]) ** 2)
+        temps_actuel = time.time() / 1000 
         delta = temps_actuel - ancien_temps
         if delta > 0:
             return distance / delta
