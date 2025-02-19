@@ -128,17 +128,17 @@ def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
     
     # Sauvegarder l'ancienne position du robot
-    ancienne_position = (robot.x, robot.y)
+   #ancienne_position = (robot.x, robot.y)
     # Récupérer le temps écoulé en secondes via l'horloge (on prend la première valeur du tuple)
-    ancien_temps, _ = horloge.get_temps_ecoule()
+   # ancien_temps, _ = horloge.get_temps_ecoule()
 
     # Mettre à jour la position du robot
-    new_position = robot.calcule_new_coor()
-    robot.x, robot.y = new_position
+    #new_position = robot.calcule_new_coor()
+    #robot.x, robot.y = new_position
 
     # Calculer la vitesse globale du robot
-    vitesse_global = robot.compteur_de_vitesse(ancienne_position, ancien_temps)
-    vitesses = (robot.vitesse_roue_gauche, robot.vitesse_roue_droite)
+   # vitesse_global = robot.compteur_de_vitesse(ancienne_position, ancien_temps)
+    #vitesses = (robot.vitesse_roue_gauche, robot.vitesse_roue_droite)
 
 
     screen.fill((255, 255, 255))
@@ -146,7 +146,7 @@ def update(screen, environment, robot, horloge):
     affichage_obstacle_sur_interface(screen, environment.liste_obs)
 
     # Afficher les informations (toujours redessinées pour actualiser le timer, etc.)
-    affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses)
+    #affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses)
     
     # Utiliser  horloge pour limiter le rafraîchissement à 60 FPS
     horloge.actualiser_affichage(60)
