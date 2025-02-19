@@ -1,9 +1,10 @@
 import pygame
-from .fonctions_affichage import tracer_carre_sur_interface, update
-from ...BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle, Horloge
-from ...BSKRA.simulation.Robot_CapteurDistance import Robot
-from ...BSKRA.simulation.Simulateur import Simulateur
-from ...BSKRA.controller.Controller import Controller
+from ..simulation.Environment_Obstacle_Horloge import Environment, Obstacle, Horloge
+from ..simulation.Robot_CapteurDistance import Robot
+from ..simulation.Simulateur import Simulateur
+from ..controller.Controller import Controller
+from .fonctions_affichage import update
+
 
 class Graph:
     def __init__(self, simulateur):
@@ -17,28 +18,16 @@ class Graph:
         pygame.display.set_caption("Simulation de Robot")
 
         running = True
+        movement_speed = 300
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
-            
-            print("Processing events...")
-
-            # Update the current strategy
-            self.controller.step()  # Call the step method to update the strategy
-
-            new_x, new_y = self.controller.robot.calcule_new_coor()
-            print(f"New coordinates: ({new_x}, {new_y})")
-            
-            # verifier si le robot peut aller en avant
-            if not self.controller.environnement.hors_limite(new_x, new_y) and self.controller.environnement.obstacle_trouve(new_x, new_y) == 0:
-                self.controller.robot.aller_en_avant()
-                print("Robot moved forward.")
 
             keys = pygame.key.get_pressed()
             # Gestion des mouvements
             if keys[pygame.K_c]:
-                self.controller.tracer_carre(100)
+                #self.controller.tracer_carre(100)
                 print("Tracing square on interface.")
 
             # Modification de la vitesse de la roue gauche
@@ -64,7 +53,7 @@ class Graph:
             if keys[pygame.K_q]:
                 running = False
 
-            update(screen, controller.environnement, controller.robot, horloge)  # Appeler la fonction update
+            update(screen, self.controller.environnement, self.controller.robot, self.controller.horloge)  # Appeler la fonction update
 
 
         pygame.quit()

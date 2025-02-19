@@ -10,31 +10,25 @@ from BSKRA.interface.graph import Graph
 
 def main():
     # Création de l'environnement, du robot et des obstacles
-    obstacles = [
-        Obstacle((500, 600), 35, 'C'),
-        Obstacle((800, 300), 40, 'R', 20),
-        Obstacle((400, 400), 50, 'O')
-    ]
-    environnement = Environment(1000, 1000, obstacles)
-    robot = Robot(400, 300)
-    horloge = Horloge()
-    
+    while True:
+        obstacles = [
+            Obstacle((500, 600), 35, 'C'),
+            Obstacle((800, 300), 40, 'R', 20),
+            Obstacle((400, 400), 50, 'O')
+        ]
+        environnement = Environment(1000, 1000, obstacles)
+        robot = Robot(400, 300)
+        horloge = Horloge()
+        print("salut")
 
-    # Variables de contrôle
-    movement_speed = 200   # en cm/s
-    rotation_speed = 10    # en degrés
-    vitesseG = 1           # état de la roue gauche (1 = active, 0 = arrêt)
-    vitesseD = 1           # état de la roue droite
+        controller = Controller(robot, environnement, horloge)
+        simulateur = Simulateur(controller)
 
+        simulateur.update_simulation()
 
-    controller = Controller(robot, environnement, horloge)
-    simulateur = Simulateur(controller)
-
-
-    graph = Graph(simulateur)
-    graph.start()
+        Graphe = Graph(simulateur)
+        Graphe.start()
 
     return 0
 
-if __name__ == "__main__":
-    main()
+main()
