@@ -78,3 +78,19 @@ class Adapter:
         self.robot.vitesse_gauche = dpsG #pas sure
         self.robot.vitesse_droite = dpsD #
         self.maj()
+
+    def reinit_dist(self): 
+        """ réinitialiser la distance parcourue par le adapter robot
+        """
+        self.distance_parcourue = 0
+
+    def reinit_angle(self): 
+        """ réinitialiser l'angle parcouru par le adapter robot
+        """
+        self.angle_parcouru = 0
+
+    def reinit(self):
+        """ réinitialise 
+        """
+        self.reinit_angle()
+        self.reinit_dist()
