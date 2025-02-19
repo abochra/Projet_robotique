@@ -5,6 +5,8 @@
 # alors l'adapter convertir le json en xml) : trasf/intercepte appels -> compatibles/securisés
 # !! ce n'est pas un mockup (=sert comme maquette visuelle)
 
+# calcul du rayon du robot ou c donne ?? 
+# si calcul : (dist_roue * (vD + vG)) / (2 * (vD - vG))
 import time 
 
 class Adapter: 
@@ -32,11 +34,25 @@ class Adapter:
     def maj_distance(self):
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
-        tps0 = time.time() # maintenant
+        tps0 = time.time() # maintenant (moment ou fonct appelee)
         if self.tps_maj == 0: # si c la 1ere maj
             self.tps_maj = tps0 # va contenir le temps du dernier appel de maj
+            # pas de maj car faut un tmp de ref pour le calcul
         else:
             v_angD, v_angG = self.robot.vitesse_droite, self.robot.vitesse_gauche
-            dist = self.rayon_roue * (tps0 - self.tps_maj) * (v_angD + v_angG) / 2 # distc parcourue en fct du tps ecoule de la vitesse moy et du rayon de la roue
+            tps_ecoule = tps0 - self.tps_maj
+            dist = self.rayon_roue * tps_ecoule * (v_angD + v_angG) / 2 # distc parcourue en fct du tps ecoule de la vitesse moy et du rayon de la roue
             self.distance_parcourue += dist
 
+    def maj_angle(self):
+        """ mise à jour de l'angle parcouru par le robot (adapter)
+        """
+        tps0 = time.time() # tps actuel
+        if self.tps_maj == 0:
+            self.tps_maj = tps0 
+        else:
+            v_angD, v_angG = self.robot.vitesse_droite, self.robot.vitesse_gauche
+            tps_ecoule = tps0 - self.tps_maj
+            # on a pas de var rayon du robot donc approxime :
+            rayon = self.ecart_roue / 2 # a voir !!
+            self.angle_parcouru += (tps_ecoule * (v_angD - v_angG) * rayon / self.dist_roue) * 180 / np.pi # angle de rotation en degre
