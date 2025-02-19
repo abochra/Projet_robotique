@@ -21,11 +21,11 @@ class Simulateur:
         if self.controller.environnement.hors_limite(self.controller.robot.x, self.controller.robot.y):
             print("Le robot est hors des limites de l'environnement")
             
-            #self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
+            self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
             return 1
         if self.controller.environnement.obstacle_trouve(self.controller.robot.x,self.controller.robot.y):
             print(f"obstacle est trouve")
-            #self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
+            self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
             return 1
                 
         return 0
