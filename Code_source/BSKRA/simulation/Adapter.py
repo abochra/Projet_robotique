@@ -69,3 +69,12 @@ class Adapter:
         else:
             self.set_vitesse(-v, v)  # Tourne à gauche
         self.maj()
+
+    def set_vitesse(self, dps1, dps2):
+        """ fait avancer le robot proxy à la vitesse donnée
+        :dpsG: degré par seconde souhaite
+        :dpsD: 
+        """
+        self.robot.vitesse_gauche = dpsG #pas sure
+        self.robot.vitesse_droite = dpsD #
+        self.maj()
