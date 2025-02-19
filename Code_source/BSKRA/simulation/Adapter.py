@@ -56,3 +56,16 @@ class Adapter:
             # on a pas de var rayon du robot donc approxime :
             rayon = self.ecart_roue / 2 # a voir !!
             self.angle_parcouru += (tps_ecoule * (v_angD - v_angG) * rayon / self.dist_roue) * 180 / np.pi # angle de rotation en degre
+
+    def tourner(self, dps):
+        """ Fait tourner le robot à une vitesse angulaire donne au proxy
+        :dps: Degrés par seconde (vitesse de rotation)
+        """
+        omega = dps * np.pi / 180  # Convertit dps en rad/s
+        rayon = self.ecart_roue / 2 # !!!
+        v = rayon * omega  # vitesse linéaire des roues (pas sure)
+        if dps > 0:
+            self.set_vitesse(v, -v)  # Tourne à droite (sens horaire)
+        else:
+            self.set_vitesse(-v, v)  # Tourne à gauche
+        self.maj()
