@@ -17,21 +17,19 @@ class Simulateur:
     
     def update_environnement(self):
         # Verification si le robot est hors des limites
-        new_x,new_y=self.controller.robot.calcule_new_coor()
-        if self.controller.environnement.hors_limite(new_x, new_y):
+        if self.controller.environnement.hors_limite(self.controller.robot.x, self.controller.robot.y):
             print("Le robot est hors des limites de l'environnement")
             
-            self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
-        
-        # Verification de collision avec les obstacles
-        for obs in self.controller.environnement.liste_obs:
-            if self.controller.environnement.est_dans_objet(obs, new_x, new_y):
-                print("Collision !")
+            #self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
+            return 1
+        if self.controller.environnement.obstacle_trouve(self.controller.robot.x,self.controller.robot.y):
+            #self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
+            return 1
                 
-                self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
-    
+        return 0
     def update_simulation(self):
+        test=self.update_environnement()
+        if test==0:
+            self.update_robot()
         
-        self.update_robot()
-        self.update_environnement()
         

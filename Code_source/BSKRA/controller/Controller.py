@@ -22,7 +22,7 @@ class Controller:
         :obstacles: liste des obstacles dans l'environnement
         """
         self.robot = robot
-        self.robot.set_vitesse_roues(10, 10)
+        self.robot.set_vitesse_roues(300 * (1 / 60), 300 * (1 / 60))
         self.environnement = environnement
         self.horloge = horloge
         self.strategie = None
