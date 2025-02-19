@@ -14,6 +14,7 @@ class Simulateur:
         Met a jour la position du robot dans l'environnement
         """
         self.controller.robot.aller_en_avant()
+        print(f"le robot avance  ({self.controller.robot.x}, {self.controller.robot.y}) ")
     
     def update_environnement(self):
         # Verification si le robot est hors des limites
@@ -23,6 +24,7 @@ class Simulateur:
             #self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
             return 1
         if self.controller.environnement.obstacle_trouve(self.controller.robot.x,self.controller.robot.y):
+            print(f"obstacle est trouve")
             #self.controller.robot.set_vitesse_roues(0, 0)  # arreter le robot
             return 1
                 
