@@ -24,6 +24,11 @@ class Graph:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
+            
+
+            
+
+
 
             keys = pygame.key.get_pressed()
             # Gestion des mouvements
@@ -57,3 +62,4 @@ class Graph:
 
         pygame.quit()
         print("Pygame quit.")
+
