@@ -128,7 +128,7 @@ def tracer_carre_sur_interface(screen, robot, cote, environnement, liste):
         pygame.time.delay(100)
 
 
-def update(screen, environment, robot, horloge):
+def update_affichage(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
     # Calculer la nouvelle position du robot
     screen.fill((255, 255, 255)) 
