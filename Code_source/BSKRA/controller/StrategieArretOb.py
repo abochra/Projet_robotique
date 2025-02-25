@@ -1,7 +1,4 @@
-import time
-import math
-
-from ..simulation import Environment, Obstacle, Horloge
+from ..simulation import Environment, Obstacle
 from ..simulation import Robot, CapteurDistance
 
 from threading import Thread # gere les actions du robot de maniere concurrente

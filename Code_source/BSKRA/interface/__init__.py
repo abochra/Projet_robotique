@@ -1,2 +1,1 @@
-import pygame
 from .fonctions_affichage import affichage_infos_sur_interface, affichage_obstacle_sur_interface, affichage_robot_sur_interface, affichage_roues_robot_sur_interface, tracer_carre_sur_interface, update

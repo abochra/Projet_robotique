@@ -1,4 +1,4 @@
-from ..controller.Controller import Controller
+from ..controller import Controller
 
 
 class Simulateur:

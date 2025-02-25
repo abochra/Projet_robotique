@@ -1,3 +1,5 @@
+from ..simulation import Robot
+
 class StrategieSuiviParcours():
     def __init__(self, parcours, vitesse,robot):
         """

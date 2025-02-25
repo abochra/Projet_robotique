@@ -1,7 +1,7 @@
 import unittest
 import time
 
-from ..BSKRA import Horloge   # type: ignore
+from BSKRA import Horloge   # type: ignore
 
 # Constantes pour les unités de temps
 MILLISECONDE = 1e-3  # 1 ms = 0.001 s

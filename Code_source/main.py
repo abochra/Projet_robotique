@@ -1,11 +1,12 @@
 import pygame
 import math
 import time
-from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle, Horloge
-from BSKRA.simulation.Robot_CapteurDistance import Robot
-from BSKRA.simulation.Simulateur import Simulateur
-from BSKRA.controller.Controller import Controller
-from BSKRA.interface.fonctions_affichage import update
+from BSKRA.simulation import Environment, Obstacle, Horloge
+from BSKRA.simulation import Robot
+from BSKRA.simulation import Simulateur
+from BSKRA.controller import Controller
+from BSKRA.interface import update
+from BSKRA.interface import graph
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [

@@ -1,10 +1,21 @@
 import pygame
-from ..simulation.Environment_Obstacle_Horloge import Environment, Obstacle, Horloge
-from ..simulation.Robot_CapteurDistance import Robot
-from ..simulation.Simulateur import Simulateur
-from ..controller.Controller import Controller
+from ..simulation import Environment, Obstacle, Horloge   
+from ..simulation import Robot
+from ..simulation import Simulateur
+from ..controller import Controller
 from .fonctions_affichage import update
+#on fait des imports relatifs donc on ne peut pas exécuter graph.py dans le module interface mais de toute façon ce n'est pas l'utilisation qu'on en fait car on import graph dans main.py
+#et lorsqu'on va exécuter le main on aura un import de graph qui va exécuter ce fichier 
 
+#si on veut exécuter graph.py directement, on doit écrire :
+# import pygame
+# from BSKRA.simulation import Environment_Obstacle_Horloge as Env
+# from BSKRA.simulation import Robot
+# from BSKRA.simulation import Simulateur
+# from BSKRA.controller import Controller
+# from BSKRA.interface.fonctions_affichage import update
+
+#et on executera avec : python -m BSKRA.interface.graph
 
 class Graph:
     def __init__(self, simulateur):

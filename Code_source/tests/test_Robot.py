@@ -2,7 +2,7 @@ import unittest
 from math import isclose
 import time
 
-from ..BSKRA import Robot, Environment
+from BSKRA import Robot, Environment
 
 
 class TestRobot(unittest.TestCase):
