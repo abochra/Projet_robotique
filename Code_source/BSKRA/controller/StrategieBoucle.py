@@ -1,15 +1,14 @@
 from .StrategieSeq import StrategieSeq
 
 class StrategieBoucle():
-    def __init__(self, robot, strategies, repetitions):
+    def __init__(self, strategies, repetitions):
         """Constructeur de la stratégie boucle
         Elle permet d'exécuter plusieurs fois une strategie ou une sequence de stratégies
         :strategies: la séquence de stratégies à exécuter en boucle
-        :robot: le robot associé 
         :repetitions: le nombre de fois qu'on veut exécuter les stratégies
         """
+        #Pas besoin d'un robot car on va déjà mettre en argument le robot quand on appellera le constructeur de la StrategieSeq
         self.strategies = strategies
-        self.robot = robot
         self.repetitions = repetitions
         self.compteur = 0   #compte le nombre de fois qu'on exécute les stratégies
         self.ind = 0        #indice de la stratégie qu'on est entrain d'exécuter
@@ -29,3 +28,7 @@ class StrategieBoucle():
         """Vérifie si on a fini d'exécuter le nombre de répétitions demandé
         """
         return self.compteur >= self.repetitions
+    
+
+
+#Pour tracer un carré, on peut maintenant faire : StrategieBoucle(StrategieSeq([StrategieAvance(distance, 1, robot), StrategieTourne(90, 30, robot)], robot), 4)
