@@ -7,19 +7,26 @@ class StrategieCondition():
         """
         self.robot = robot
         self.strategie = strategie
-        self.condition = condition
+        self.condition = condition     #question à poser : est ce qu'on peut avoir une liste de conditions à remplir? 
 
     def mise_a_jour(self):
         """Met à jour la stratégie si la condition est remplie
         """
         if self.condition:  #si la condition est remplie
             self.strategie.mise_a_jour()  #on met à jour la stratégie à exécuter
+        
+        #si liste de conditions à remplir:
+        #verif = True
+        # for cond in condition:  #on parcourt toutes les conditions pour voir si elles sont TOUTES verifiees
+        #    if not cond :       #si il y en a une qui n'est pas verifiee alors, la verification a echoue
+        #       verif = False
+        #if verif:               #si toutes les conditions sont verifiees, on met a jour la strategie
+        #   self.strategie.mise_a_jour()
     
     def arret(self):
         """Vérifie si la stratégie doit s'arrêter
         """
         return not self.condition or self.strategie.arret()   #on s'arrête si notre condition est fausse ou si la stratégie est finie
-    
 
 
 #Pour implémenter StrategieArretObs : 
