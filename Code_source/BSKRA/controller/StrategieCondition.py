@@ -27,8 +27,11 @@ class StrategieCondition():
     def arret(self):
         """Vérifie si la stratégie doit s'arrêter
         """
-        return not self.condition or self.strategie.arret()   #on s'arrête si notre condition est fausse ou si la stratégie est finie
-
+        if not self.condition():  # Si la condition est fausse, on arrête tout
+            self.actif = False
+            self.strategie.arret()
+            return True
+        return False
 
     def start(self):
         """Démarre la stratégie si la condition est remplie"""
