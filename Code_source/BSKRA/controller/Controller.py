@@ -42,9 +42,9 @@ class Controller(Thread):
             return
         
         if self.comd_cour < len(self.strategie):
-            print(f"Commande {self.comd_cour}: Actif = {self.strategie[self.comd_cour].actif}")
+            print(f"commande {self.comd_cour}: actif = {self.strategie[self.comd_cour].actif}")
             if not self.strategie[self.comd_cour].actif:
-                print(f"Démarrage de la stratégie {self.comd_cour}")
+                print(f"demarrage de la strategie {self.comd_cour}")
                 self.strategie[self.comd_cour].start()
 
 
