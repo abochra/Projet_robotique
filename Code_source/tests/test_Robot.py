@@ -11,7 +11,6 @@ class TestRobot(unittest.TestCase):
         """
         self.robot = Robot(50,50) # Position initiale du robot,
         self.environnement = Environment(100,100) # Environnement de 1000x1000 sans obstacles
-        self.robot.capteur = CapteurDistance(self.robot)  # Ajout du capteur
     
     def test_initial_position(self):
         """Vérifie la position initiale du robot
@@ -23,6 +22,15 @@ class TestRobot(unittest.TestCase):
         self.assertEqual(self.robot.vitesse_roue_droite, 300 * (1/60))  # 5 cm/s
         self.assertEqual(self.robot.ecart_roue, 0.5)
         self.assertEqual(self.robot.rayon_roue, 1)
+        self.assertIsNotNone(self.robot.capteur)  # Vérifie que le capteur est bien créé
+
+
+    def test_set_vitesse_roues(self):
+        """Vérifie la mise à jour des vitesses des roues."""
+        self.robot.set_vitesse_roues(400 * (1/60), 350 * (1/60))
+        self.assertEqual(self.robot.vitesse_roue_gauche, 400 * (1/60))
+        self.assertEqual(self.robot.vitesse_roue_droite, 350 * (1/60))
+
 
     def test_calculer_vitesse(self):
         """Vérifie le calcul de la vitesse linéaire et angulaire du robot."""
