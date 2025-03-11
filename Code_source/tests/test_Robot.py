@@ -2,7 +2,7 @@ import unittest
 from math import isclose
 import time
 
-from BSKRA import Robot, Environment
+from BSKRA import Robot, Environment, Obstacle
 
 
 class TestRobot(unittest.TestCase):
@@ -57,6 +57,17 @@ class TestRobot(unittest.TestCase):
         self.robot.aller_en_avant()
         self.assertNotEqual(self.robot.orientation, angle_avant)
 
+    def test_capteur_distance(self):
+        """Teste la détection d'obstacle par le capteur."""
+        obstacle = Obstacle((60, 50), 5, 'C')
+        self.environnement.liste_obs.append(obstacle)
+        _, _, distance = self.robot.capteur.detecter_obstacle(self.environnement)
+        self.assertLess(distance, 20)
+    
+    def test_mise_a_jour_distance(self):
+        """Teste la mise à jour de la distance parcourue."""
+        self.robot.mise_a_jour_distance(10)
+        self.assertEqual(self.robot.distance_parcourue, 10)
 
 
 
