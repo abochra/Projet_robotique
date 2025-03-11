@@ -57,15 +57,15 @@ class Adapter:
             tps_ecoule = tps0 - self.tps_maj
             # on a pas de var rayon du robot donc approxime :
             rayon = self.ecart_roue / 2 # a voir !!
-            self.angle_parcouru += (tps_ecoule * (v_angD - v_angG) * rayon / self.dist_roue) * 180 / math.pi # angle de rotation en degre
+            self.angle_parcouru += (tps_ecoule * (v_angD - v_angG) * rayon / self.ecart_roue) * 180 / math.pi # angle de rotation en degre
 
     def tourner(self):
         """ Fait tourner le robot à une vitesse angulaire donne au proxy
         """
-        if self.angle >= 0:
-            self.robot.set_vitesse_roues(self.vitesse_roue_gauche,-self.vitesse_roue_droite)
+        if self.angle_parcouru >= 0:
+            self.robot.set_vitesse_roues(self.robot.vitesse_roue_gauche,-self.robot.vitesse_roue_droite)
         else:
-            self.robot.set_vitesse_roues(-self.vitesse_roue_gauche,self.vitesse_roue_droite)  
+            self.robot.set_vitesse_roues(-self.robot.vitesse_roue_gauche,self.robot.vitesse_roue_droite)  
 
     def stop(self):
         """ Arrête le robot proxy"""
