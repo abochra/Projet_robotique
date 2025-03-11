@@ -114,7 +114,7 @@ class CapteurDistance:
         :max_distance: la distance maximale que le capteur peut detecter en unite
         :step: pas de deplacement pour chaque verification de collision
         """
-        for d in range(0, max_distance, step):
+        for d in range(0, max_distance+1, step):
             check_x = self.robot.x + d * math.cos(math.radians(self.robot.orientation)) # verif en x 
             check_y = self.robot.y - d * math.sin(math.radians(self.robot.orientation)) # verif en y 
             print(check_x, check_y, max_distance)
