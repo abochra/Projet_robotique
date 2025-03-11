@@ -14,6 +14,7 @@ class StrategieArretOb():
         :vitesse: vitesse des roues 
         :robot: objet associe
         """
+        self.actif = False ##
         self.dist = dist
         self.vitesse = vitesse
         self.robot = robot
@@ -38,6 +39,11 @@ class StrategieArretOb():
             self.robot.distance_parcourue = 0
             self.robot.angle_parcouru = 0
             self.robot.set_vitesse_roues(0, 0)
+            self.actif = False
             return True
         return False
 
+    def start(self) : 
+        """ Lance la commande """
+        self.robot.distance_parcourue = 0
+        self.actif = True

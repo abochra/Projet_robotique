@@ -42,10 +42,10 @@ class Controller(Thread):
             return
         
         if self.comd_cour < len(self.strategie) and not self.strategie[self.comd_cour].actif:
-            self.strategie[self.comd_cour].debut()
+            self.strategie[self.comd_cour].start()
 
         if self.comd_cour < len(self.strategie):  # Vérifie pour éviter les erreurs d'index
-            self.strategie[self.comd_cour].update()
+            self.strategie[self.comd_cour].mise_a_jour()
             if not self.strategie[self.comd_cour].actif:
                 self.comd_cour += 1 
     
