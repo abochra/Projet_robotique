@@ -15,6 +15,7 @@ class StrategieSeq():
         self.liste = liste
         self.ind = 0 # indice courant de la liste des seq
         self.robot = robot
+        self.actif = False
 
     def mise_a_jour(self):
         """Met à jour la stratégie actuelle dans la liste
@@ -24,8 +25,28 @@ class StrategieSeq():
         if self.liste[self.ind].arret(): # si fini
             self.ind += 1 # passe a la suivante
 
+         #        if not self.actif or self.ind >= len(self.liste):
+            #            return  # Arrêter si non actif ou si toutes les stratégies sont terminées
+                    
+            #        self.liste[self.ind].mise_a_jour()
+                    
+            #       if self.liste[self.ind].arret():  # Si la stratégie actuelle est terminée
+            #          self.ind += 1  # Passe à la suivante
+
     def arret(self):
         """Vérifie si toutes les stratégies de la liste ont été exécutées
         Si c'est le cas : retourne True
         """
-        return self.ind >= len(self.liste)
+        if self.ind >= len(self.liste):
+            self.actif = False  # Désactiver une fois la séquence terminée
+            return True
+        return False
+
+
+    def start(self):
+        """Démarre la séquence de stratégies"""
+        self.ind = 0  # Réinitialise l'index
+        self.actif = True  # Active la stratégie
+        if self.liste:
+            self.liste[self.ind].start()  # Démarre la première stratégie
+
