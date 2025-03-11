@@ -6,17 +6,19 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse,robot):
+    def __init__(self, distance, vitesse,robot,environnement):
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
         :vitesse: des roues
         :robot: objet associé
         """
+        self.actif = False
         self.distance = distance
+        self.d_arret = 30
         self.vitesse = vitesse
         self.robot = robot
-        self.robot.distance_parcourue = 0  # initialise la distance parcourue 
+        self.environnement = environnement
 
     def mise_a_jour(self):
         """ Mise a jour de la strategie
