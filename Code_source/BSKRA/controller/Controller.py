@@ -13,25 +13,42 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 
 # pas de robot c l'adapter qui ft le lien entre les 2
 
-class Controller():
+class Controller(Thread):
         # constructeur du controller
         # Gère l'implémentation active du robot
     def __init__(self, strats):
         """ Initialise le controller 
         :strats: liste de commandes que le controller va realiser
         """
+        super().__init__()
         self.actif = True # etat actif et fonctionne
-        self.strategie = strats
-        self.comd_cour = 0 # commande courante que le controller est en train de realiser
+        self.strategie = strats # liste strats
+        self.comd_cour = 0 # indice commande courante que le controller est en train de realiser 
 
-    def update(self,dt):
-        """ Parcours liste de commandes + exec une par une """
+    def update(self):
+        """ Parcourt liste de commandes + exec une par une """
 
-        if len(self.strategie) == 0:
-            self.actif = False # plus rien a faire 
+        if not self.strategie or self.arret():  # Si aucune commande ou si c la fin des commandes
+            self.actif = False
             return
-            
-        if self.stop():
-            self.status = False
-            return
-            
+        
+        if self.comd_cour < len(self.strategie) and not self.strategie[self.comd_cour].actif:
+            self.strategie[self.comd_cour].debut()
+
+        if self.comd_cour < len(self.strategie):  # Vérifie pour éviter les erreurs d'index
+            self.strategie[self.comd_cour].update()
+            if not self.strategie[self.comd_cour].actif:
+                self.comd_cour += 1 
+    
+    def run(self):
+        """  execute les commandes en boucle 
+        """
+        while self.actif:
+            self.update()
+            time.sleep(0.1) 
+
+    def arret(self):
+        """ Vérifie si toutes les stratégies sont terminées """
+        return self.comd_cour >= len(self.strategie)
+
+        
