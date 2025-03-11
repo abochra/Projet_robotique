@@ -20,25 +20,26 @@ class StrategieTourne():
 
 
     def mise_a_jour(self):
-        """Mise a jour de la strat
-        Met à jour la vitesse des roues du robot pour qu'il tourne sur place
-        Ajoute l'angle parcouru chq ite
-        """
-        self.robot.set_vitesse_roues(self.dps, -self.dps)
-        self.robot.angle_parcouru += self.dps * 0.1
+        """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
+        et ajoute l'angle parcouru à chaque itération."""
+        if self.actif:
+            self.robot.set_vitesse_roues(self.dps, -self.dps)
+            (_,vitesseAng) = self.robot.calculer_vitesse()
+            self.robot.angle_parcouru += vitesseAng * 0.1
+            self.robot.aller_en_avant()
+            if abs(self.robot.angle_parcouru) >= abs(self.angle):
+                self.arret()
 
     def arret(self):
-        """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu 
-        Si c'est le cas, arrête le robot et retourne True
-        """
+        """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
+        Si c'est le cas, arrête le robot et retourne True."""
         if abs(self.robot.angle_parcouru) >= abs(self.angle):
             self.robot.set_vitesse_roues(0, 0)
             self.robot.angle_parcouru = 0
-            return True
-        if self.robot.angle_parcouru < 0:
-            print("Erreur: L'angle parcouru ne peut pas être négatif.")
+            self.actif = False
             return True
         return False
+    
     def start(self):
         """Démarre la stratégie."""
         print(f"Démarrage de la stratégie de rotation de {self.angle}.")
