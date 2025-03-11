@@ -11,9 +11,9 @@ class TestEnvironment(unittest.TestCase):
 
     def test_hors_limite(self):
         """verifie si le robot depasse les limites de l'environnement"""
-        self.assertEqual(self.environnement.hors_limite(self.robot.x, self.robot.y),True)
+        self.assertEqual(self.environnement.hors_limite(self.robot.x, self.robot.y),False)
         self.robot.x = 1001
-        self.assertEqual(self.environnement.hors_limite(self.robot.x, self.robot.y))
+        self.assertEqual(self.environnement.hors_limite(self.robot.x, self.robot.y),True)
 
 if __name__ == '__main__':
     unittest.main()
