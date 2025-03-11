@@ -7,7 +7,7 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 
 
 class StrategieArretOb():
-    def __init__(self, dist, vitesse, robot):
+    def __init__(self, dist, vitesse, robot,environnement):
         """Constructeur de la strategie pour s'arreter a un obstacle/mur
         Initialise la distance, la vitesse et le robot
         :dist: distance a parcourir au max

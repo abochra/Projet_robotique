@@ -26,6 +26,7 @@ class StrategieTourne():
             self.robot.set_vitesse_roues(self.dps, -self.dps)
             (_,vitesseAng) = self.robot.calculer_vitesse()
             self.robot.angle_parcouru += vitesseAng * 0.1
+            self.robot.aller_en_avant() #sans cette instruction le robot ne tourne pzs en simulation!!
             if abs(self.robot.angle_parcouru) >= abs(self.angle):
                 self.arret()
 
