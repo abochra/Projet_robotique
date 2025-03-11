@@ -49,6 +49,10 @@ class Controller(Thread):
 
     def arret(self):
         """ Vérifie si toutes les stratégies sont terminées """
-        return self.comd_cour >= len(self.strategie)
+        return not self.strategie[self.comd_cour].actif and self.comd_cour >= len(self.strategie) 
+
+    def ajout_commandes(self,cmd):
+        """ Ajout d'une commande à la liste strategies"""
+        self.strategie.append(cmd)
 
         
