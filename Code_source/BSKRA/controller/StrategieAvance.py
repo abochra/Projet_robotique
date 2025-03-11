@@ -45,4 +45,6 @@ class StrategieAvance():
     def start(self):
         """Lance la stratégie."""
         self.robot.distance_parcourue = 0
+        self.robot.angle_parcouru = 0
+        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
         self.actif = True
