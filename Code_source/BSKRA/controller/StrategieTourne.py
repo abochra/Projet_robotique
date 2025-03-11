@@ -39,3 +39,8 @@ class StrategieTourne():
             print("Erreur: L'angle parcouru ne peut pas être négatif.")
             return True
         return False
+    def start(self):
+        """Démarre la stratégie."""
+        print(f"Démarrage de la stratégie de rotation de {self.angle}.")
+        self.robot.angle_parcouru = 0
+        self.actif = True
