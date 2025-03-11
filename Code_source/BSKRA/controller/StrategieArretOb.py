@@ -18,27 +18,36 @@ class StrategieArretOb():
         self.dist = dist
         self.vitesse = vitesse
         self.robot = robot
+        self.environnement = environnement
         self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
-        self.d_arret = 3 * self.robot.rayon_roue  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
-            # on met une distance de securite de 3 (+ou-?) fois le rayon de la roue
-
+        self.d_arret = 30  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
+           
     def mise_a_jour(self):
-        """Mise à jour de la stratégie pour que le robot avance."""
-        if self.actif:  
-            self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+        """Mise a jour de la strategie pour que le robot avance 
+        """
+        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+        (vitesseLin,_) = self.robot.calculer_vitesse()
+        self.robot.distance_parcourue += vitesseLin * 0.1
+        print(f"distane {self.robot.distance_parcourue } seuil {self.dist}")
+        self.robot.aller_en_avant()
+        if self.environnement.detecter_approche_obstacle(self.robot,self.d_arret):
+            self.arret()
 
     def arret(self):
-        """Vérifie si la distance parcourue ou la présence d'un obstacle doit arrêter le robot.
-        Retourne True si l'arrêt est nécessaire, sinon False.
+        """Vérifie si la distance parcourue par le robot a atteint ou dépassé la distance 
+        voulue ou bien
+        si le capteur de distance du robot a détecté un obstacle à une distance inférieure à 3
+        fois le rayon de la roue. 
+        Si l'une de ces conditions : arrête le robot et retourne True
         """
-        distance_a_ob = self.robot.capteur.detecter_obstacle(self.robot.environnement)
-        if (self.robot.distance_parcourue >= self.dist) or (distance_a_ob < self.d_arret):
+        if self.environnement.detecter_approche_obstacle(self.robot,self.d_arret):
             self.robot.distance_parcourue = 0
             self.robot.angle_parcouru = 0
             self.robot.set_vitesse_roues(0, 0)
             self.actif = False
             return True
         return False
+
 
     def start(self): 
         """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
