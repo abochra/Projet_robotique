@@ -13,7 +13,7 @@ class StrategieCondition():
     def mise_a_jour(self):
         """Met à jour la stratégie si la condition est remplie
         """
-        if self.condition:  #si la condition est remplie
+        if self.condition():  #si la condition est remplie
             self.strategie.mise_a_jour()  #on met à jour la stratégie à exécuter
         
         #si liste de conditions à remplir:
@@ -35,7 +35,7 @@ class StrategieCondition():
 
     def start(self):
         """Démarre la stratégie si la condition est remplie"""
-        if self.condition:
+        if self.condition():
             self.actif = True
             self.strategie.start()  # Démarrer la stratégie sous condition
 #Pour implémenter StrategieArretObs : 
