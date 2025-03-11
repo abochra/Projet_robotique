@@ -2,19 +2,19 @@ from ..controller import Controller
 
 
 class Simulateur:
-    def __init__(self, controller):
+    def __init__(self, robot, controller,horloge):
         """
         Initialise la simulation avec un controleur.
         :controller: Instance du Controller qui gere le robot et l'environnement.
         """
         self.controller = controller
+        self.robot = robot
 
     def update_robot(self):
         """
         Met a jour la position du robot dans l'environnement
         """
-        self.controller.robot.aller_en_avant()
-        print(f"le robot avance  ({self.controller.robot.x}, {self.controller.robot.y}) ")
+        print(f"Position du robot: x = {self.robot.x}, y = {self.robot.y}, orientation = {self.robot.orientation}")
     
     def update_environnement(self):
         # Verification si le robot est hors des limites

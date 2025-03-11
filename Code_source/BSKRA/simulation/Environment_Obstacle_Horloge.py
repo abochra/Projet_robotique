@@ -60,17 +60,16 @@ class Environment:
                 return 1
         return 0
     
-    def detecter_approche_obstacle(self, robot, distance_seuil=60):
+    def detecter_approche_obstacle(self, robot, distance_seuil=40):
         """Detecte si le robot est proche d'un obstacle en utilisant la methode detecter_obstacle du robot.
     :robot: instance du robot
     :distance_seuil: distance a partir de laquelle on considere que le robot est proche d'un obstacle
     :screen: surface Pygame pour afficher un message (optionnel)
     """
-        obs_x, obs_y, distance = robot.capteur.detecter_obstacle(self, max_distance=distance_seuil, step=1)
-
-        print(f"Distance jusqu'à l'obstacle : {distance} cm")  
+        obs_x, obs_y, distance = robot.capteur.detecter_obstacle(self, max_distance=distance_seuil, step=1) 
     
         if distance < distance_seuil:
+            print(f"Distance jusqu'à l'obstacle : {distance} cm")  
             return 1  # Retourne 1 si un obstacle est proche
         return 0  # Retourne 0 si aucun obstacle n'est proche
 
@@ -119,6 +118,3 @@ class Horloge:
         # Durée idéale d'une frame en secondes
         duree_frame = 1.0 / fps
         time.sleep(duree_frame)
-
-            
-
