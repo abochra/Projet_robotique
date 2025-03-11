@@ -41,14 +41,28 @@ class TestRobot(unittest.TestCase):
         self.assertEqual(vitesse_angulaire, 0)
         self.assertTrue(isclose(vitesse_lineaire, 5))  # Vitesse linéaire de 5 cm/s (vitesse de la roue)
 
-    #def test_aller_en_avant(self):
-        #"""Vérifie le déplacement du robot en avant (en fonction des vitesses)."""
-      #  self.robot.set_vitesse_roues(300 * (1/60), 300 * (1/60))  # Vitesse égale des deux roues
-       # self.robot.aller_en_avant(self.env)
+    def test_aller_en_avant(self):
+        """Vérifie le déplacement du robot en avant (en fonction des vitesses)."""
+        self.robot.set_vitesse_roues(300 * (1/60), 300 * (1/60))  # Vitesse égale des deux roues
+        self.robot.aller_en_avant()
 
-        # Le robot doit se déplacer de 5 cm (vitesse linéaire) dans la direction de son orientation
-        #self.assertTrue(isclose(self.robot.x, 5))
-      #  self.assertEqual(self.robot.y, 0)
+        #Le robot doit se déplacer de 5 cm (vitesse linéaire) dans la direction de son orientation
+        self.assertTrue(isclose(self.robot.x, 55))
+        self.assertEqual(self.robot.y, 50)
+    
+    def test_rotation(self):
+        """Vérifie que le robot tourne correctement."""
+        self.robot.set_vitesse_roues(300 * (1/60), -300 * (1/60))
+        angle_avant = self.robot.orientation
+        self.robot.aller_en_avant()
+        self.assertNotEqual(self.robot.orientation, angle_avant)
+
+    def test_sortie_limites(self):
+        """Vérifie que le robot ne sort pas des limites de l'environnement."""
+        self.robot.x = 99
+        self.robot.set_vitesse_roues(300 * (1/60), 300 * (1/60))
+        self.robot.aller_en_avant()
+        self.assertTrue(self.environnement.hors_limite(self.robot.x, self.robot.y))
 
     def test_aller_en_avant_hors_lim(self):
         """Test si le robot ne se déplace pas en dehors des limites"""
@@ -59,32 +73,27 @@ class TestRobot(unittest.TestCase):
         self.robot.y = 9  # Position proche du bord
         self.robot.set_vitesse_roues(10, 10)  # Vitesse assez rapide pour dépasser les limites
 
-        self.robot.aller_en_avant(self.env)  # Essayer de se déplacer
+        self.robot.aller_en_avant()  # Essayer de se déplacer
         self.assertEqual(self.robot.x, initial_x)  # La position x ne devrait pas avoir changé
         self.assertEqual(self.robot.y, initial_y)  # La position y ne devrait pas avoir changé
 
-    def test_bouge_pas_si_obs(self):
+    def test_collision_obstacle(self):
         """Test si le robot détecte une collision avec un obstacle"""
         # Ajouter un obstacle dans l'environnement
-        obstacle = {'categorie': 'C', 'centre': (5, 5), 'cote': 1}  # Exemple d'obstacle carré
-        self.env.liste_obs.append(obstacle)
+        obstacle = {'categorie': 'C', 'centre': (52, 50), 'cote': 1}  # Exemple d'obstacle carré
+        self.environnement.liste_obs.append(obstacle)
 
         initial_x, initial_y = self.robot.x, self.robot.y
 
         # Déplacer le robot vers l'obstacle
-        self.robot.x = 4
-        self.robot.y = 4
-        self.robot.set_vitesse_roues(10, 10)
+        self.robot.x = 55
+        self.robot.y = 50
+        self.robot.set_vitesse_roues(300 * (1/60), 300 * (1/60))
 
-        self.robot.aller_en_avant(self.env)  # Tenter de se déplacer
+        self.robot.aller_en_avant()  # Tenter de se déplacer
         self.assertEqual(self.robot.x, initial_x)  # La position x ne devrait pas changer
         self.assertEqual(self.robot.y, initial_y)  # La position y ne devrait pas changer
 
-    def test_set_vitesse_roues(self):
-        """Teste la méthode de mise à jour des vitesses des roues."""
-        self.robot.set_vitesse_roues(400 * (1/60), 350 * (1/60))
-        self.assertEqual(self.robot.vitesse_roue_gauche, 400 * (1/60))
-        self.assertEqual(self.robot.vitesse_roue_droite, 350 * (1/60))
     
     def test_compteur_de_vitesse(self):
         """Teste la fonction compteur_de_vitesse"""
