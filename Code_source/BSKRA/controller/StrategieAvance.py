@@ -41,3 +41,8 @@ class StrategieAvance():
             self.actif = False
             return True
         return False
+    
+    def start(self):
+        """Lance la stratégie."""
+        self.robot.distance_parcourue = 0
+        self.actif = True
