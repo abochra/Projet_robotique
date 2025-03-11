@@ -41,12 +41,17 @@ class Controller(Thread):
             self.actif = False
             return
         
-        if self.comd_cour < len(self.strategie) and not self.strategie[self.comd_cour].actif:
-            self.strategie[self.comd_cour].start()
+        if self.comd_cour < len(self.strategie):
+            print(f"Commande {self.comd_cour}: Actif = {self.strategie[self.comd_cour].actif}")
+            if not self.strategie[self.comd_cour].actif:
+                print(f"Démarrage de la stratégie {self.comd_cour}")
+                self.strategie[self.comd_cour].start()
+
 
         if self.comd_cour < len(self.strategie):  # Vérifie pour éviter les erreurs d'index
             self.strategie[self.comd_cour].mise_a_jour()
             if not self.strategie[self.comd_cour].actif:
+                self.strategie[self.comd_cour].arret()
                 self.comd_cour += 1 
     
     def run(self):
