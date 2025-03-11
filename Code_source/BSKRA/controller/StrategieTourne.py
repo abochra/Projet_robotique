@@ -16,6 +16,8 @@ class StrategieTourne():
         self.dps = dps
         self.robot = robot
         self.robot.angle_parcouru = 0 
+        self.actif = False  # Ajout d'un indicateur d'activite
+
 
     def mise_a_jour(self):
         """Mise a jour de la strat
