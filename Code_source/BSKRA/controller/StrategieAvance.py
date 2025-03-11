@@ -21,24 +21,23 @@ class StrategieAvance():
         self.environnement = environnement
 
     def mise_a_jour(self):
-        """ Mise a jour de la strategie
-        Met à jour la vitesse du robot pour qu'il avance
-        Ajoute également la distance parcourue à chaque itération 
-        (on suppose une durée de 0,1 seconde a chq maj ok?).
-        """
-        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
-        self.robot.distance_parcourue += self.vitesse * 0.1
+        """Met à jour la position du robot en avançant."""
+        if self.actif:
+            self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+            (vitesseLin,_) = self.robot.calculer_vitesse()
+            self.robot.distance_parcourue += vitesseLin * 0.1
+            print(f"distane {self.robot.distance_parcourue } seuil {self.distance}")
+            self.robot.aller_en_avant()
+            if self.robot.distance_parcourue >= self.distance or self.environnement.detecter_approche_obstacle(self.robot,self.d_arret) :
+                self.arret()
+
 
     def arret(self):
-        """Vérifie si la distance parcourue par le robot a atteint ou dépassé la distance
-        a parcourir spécifiée dans l'initialisation 
-        Si c'est le cas, arrête le robot et retourne True
-        """
-        if self.robot.distance_parcourue >= self.distance:
-            self.robot.set_vitesse_roues(0, 0)  # Stop
-            self.robot.distance_parcourue = 0  # Reset for next operation
-            return True
-        if self.robot.distance_parcourue < 0:
-            print("Erreur: La distance parcourue ne peut pas être négative.")
+        """Vérifie si la distance parcourue a atteint la distance cible et arrête le robot."""
+        print(f"distane {self.robot.distance_parcourue } seuil {self.distance}")
+        if self.robot.distance_parcourue >= self.distance or self.environnement.detecter_approche_obstacle(self.robot,self.d_arret):
+            self.robot.set_vitesse_roues(0, 0)
+            self.robot.distance_parcourue = 0
+            self.actif = False
             return True
         return False
