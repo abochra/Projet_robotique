@@ -1,0 +1,12 @@
+import unittest
+import time
+from BSKRA import Adapter, Robot, Environment, Horloge
+import unittest
+import time
+
+class TestAdapter(unittest.TestCase):
+    def setUp(self):
+        """Initialisation d'un robot, d'un environnement et de l'adaptateur"""
+        self.environnement = Environment(100, 100)
+        self.robot = Robot(50, 50)
+        self.adapter = Adapter(self.robot, self.environnement, dps=0)
