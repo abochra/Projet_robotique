@@ -4,6 +4,15 @@ import math
 from ..simulation import Environment, Obstacle, Horloge
 from ..simulation import Robot, CapteurDistance
 
+# Import des strat
+from .StrategieAvance import *
+from .StrategieTourne import *
+from .StrategieArretOb import *
+from .StrategieSeq import *
+from .StrategieBoucle import *
+from .StrategieSuiviParcours import *
+from .StrategieCondition import *
+
 from threading import Thread # gere les actions du robot de maniere concurrente
 
 # le controller recoit les actions: cerveau derriere les interactions utilisateur, permet
@@ -20,7 +29,7 @@ class Controller(Thread):
         """ Initialise le controller 
         :strats: liste de commandes que le controller va realiser
         """
-        super().__init__()
+        super().__init__() # herite de thread pour exec les strat en continu 
         self.actif = True # etat actif et fonctionne
         self.strategie = strats # liste strats
         self.comd_cour = 0 # indice commande courante que le controller est en train de realiser 
