@@ -4,6 +4,7 @@ from BSKRA.controller.StrategieCondition import StrategieCondition
 from BSKRA.controller.StrategieAvance import StrategieAvance
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Environment_Obstacle_Horloge import Environment
+from BSKRA.controller.StrategieBoucle import StrategieBoucle
 
 
 class TestStrategieCondition(unittest.TestCase):
@@ -41,8 +42,24 @@ class TestStrategieBoucle(unittest.TestCase):
         """Initialisation du robot et de l'environnement pour tester la stratégie boucle"""
         self.robot = Robot(50, 50)
         self.environnement = Environment(100, 100)
-        self.strategie = StrategieAvance(20, 300 * (1/60), self.robot, self.environnement)
+        self.strategie = [StrategieAvance(20, 300 * (1/60), self.robot, self.environnement)]
         self.boucle = StrategieBoucle(self.strategie, repetitions=2)
+
+    def test_initialisation(self):
+        """Vérifie que la boucle est bien initialisée"""
+        self.assertEqual(self.boucle.compteur, 0)
+        self.assertEqual(self.boucle.ind, 0)
+        self.assertFalse(self.boucle.actif)
+        
+    def test_execution_boucle(self):
+        """Teste si la boucle exécute la stratégie correctement"""
+        self.boucle.start()
+        for _ in range(10):
+            self.boucle.mise_a_jour()
+        self.assertTrue(self.boucle.arret())
+    
+
+    
 
 if __name__ == '__main__':
     unittest.main()
