@@ -7,17 +7,20 @@ import random
 
 
 class TestStrategieAvance(unittest.TestCase):
+    def setUp(self):
+        """Initialisation du robot, de l'environnement et de la stratégie."""
+        self.environnement = Environment(100, 100)
+        self.robot = Robot(50, 50)
+        self.strategie = StrategieAvance(20, 300 * (1/60), self.robot, self.environnement)
+    
+    def test_initialisation(self):
+        """Vérifie que la stratégie est bien initialisée."""
+        self.assertFalse(self.strategie.actif)
+        self.assertEqual(self.strategie.distance, 20)
+        self.assertEqual(self.strategie.vitesse, 300 * (1/60))
+        self.assertEqual(self.strategie.robot, self.robot)
+    
 
-	def setUp(self):
-		self.e = Environment(80, 80, 1)
-		self.r = Robot(5, 6)
-		self.random_vitesse = random.randint(50, 100)
-		self.s = StrategieAvance(0, self.random_vitesse, self.r)
-		
-	# def test_stratavance(self):
-	# 	self.assertIsInstance(self.s.robot, Robot)
-	# 	self.assertEqual(self.s.distance, 0)
-	# 	self.assertEqual(self.s.vitesse, self.random_vitesse)
 
 
 if __name__ == '__main__':
