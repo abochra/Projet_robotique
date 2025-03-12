@@ -34,6 +34,15 @@ class TestStrategieCondition(unittest.TestCase):
         self.robot.x = 65  # La condition doit être fausse
         self.strategie_condition.mise_a_jour()
         self.assertTrue(self.strategie_condition.arret())
-    
+
+
+class TestStrategieBoucle(unittest.TestCase):
+    def setUp(self):
+        """Initialisation du robot et de l'environnement pour tester la stratégie boucle"""
+        self.robot = Robot(50, 50)
+        self.environnement = Environment(100, 100)
+        self.strategie = StrategieAvance(20, 300 * (1/60), self.robot, self.environnement)
+        self.boucle = StrategieBoucle(self.strategie, repetitions=2)
+
 if __name__ == '__main__':
     unittest.main()
