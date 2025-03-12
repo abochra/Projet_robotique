@@ -58,7 +58,29 @@ class TestStrategieBoucle(unittest.TestCase):
             self.boucle.mise_a_jour()
         self.assertTrue(self.boucle.arret())
     
-
+    def test_compteur_apres_repetitions(self):
+        """Vérifie que le compteur atteint bien la valeur de répétition attendue"""
+        self.boucle.start()
+        for _ in range(10):
+            self.boucle.mise_a_jour()
+        self.assertEqual(self.boucle.compteur, 2)  # Vérifie que la boucle s'est exécutée deux fois
+    
+    def test_arret(self):
+        """Teste si la boucle détecte correctement son arrêt"""
+        self.boucle.start()
+        for _ in range(10):
+            self.boucle.mise_a_jour()
+        self.assertTrue(self.boucle.arret())
+    
+    def test_reinitialisation(self):
+        """Vérifie que la boucle se réinitialise correctement"""
+        self.boucle.start()
+        for _ in range(10):
+            self.boucle.mise_a_jour()
+        self.boucle.start()
+        self.assertEqual(self.boucle.compteur, 0)
+        self.assertEqual(self.boucle.ind, 0)
+        self.assertTrue(self.boucle.actif)
     
 
 if __name__ == '__main__':
