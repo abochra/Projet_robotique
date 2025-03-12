@@ -1,6 +1,5 @@
-from BSKRA.controller.StrategieAvance import StrategieAvance
-from BSKRA.simulation.Robot_CapteurDistance import Robot
-from BSKRA.simulation.Environment_Obstacle_Horloge import Environment
+from BSKRA import  Robot, Environment, StrategieAvance
+
 import unittest
 import time
 import unittest

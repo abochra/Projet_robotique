@@ -1,6 +1,6 @@
 import unittest
 import time
-from BSKRA import Robot, Environment, Horloge
+from BSKRA import Robot, Environment
 from BSKRA.simulation.Adapter import Adapter
 class TestAdapter(unittest.TestCase):
 
