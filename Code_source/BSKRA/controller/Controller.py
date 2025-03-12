@@ -1,17 +1,4 @@
 import time
-import math
-
-from ..simulation import Environment, Obstacle, Horloge
-from ..simulation import Robot, CapteurDistance
-
-# Import des strat
-from .StrategieAvance import *
-from .StrategieTourne import *
-from .StrategieArretOb import *
-from .StrategieSeq import *
-from .StrategieBoucle import *
-from .StrategieSuiviParcours import *
-from .StrategieCondition import *
 
 from threading import Thread # gere les actions du robot de maniere concurrente
 
