@@ -22,3 +22,15 @@ class MockupRobot():
 
     def get_motor_position():
         print("Appel méthode : get_motor_position\n")
+
+    def set_led(led, r, g, b):
+        pass
+
+    def set_motor_dps(port, dps):
+        pass
+
+    def offset_motor_encoder(port, offset):
+        pass
+
+    def servo_rotate(port, angle):
+        pass
