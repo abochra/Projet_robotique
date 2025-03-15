@@ -1,5 +1,5 @@
-from .Controller import Controller
-from .StrategieArretOb import StrategieArretOb
-from .StrategieAvance import StrategieAvance
+from .Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieArretOb, StrategieTourne
 from .StrategieSeq import StrategieSeq
-from .StrategieTourne import StrategieTourne
+from .StrategieBoucle import StrategieBoucle
+from .StrategieCondition import StrategieCondition
+from .StrategieSuiviParcours import StrategieSuiviParcours
