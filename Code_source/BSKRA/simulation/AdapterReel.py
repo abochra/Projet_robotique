@@ -1,5 +1,5 @@
 #from robot2I013 import Robot2I013 as Robot2I013
-
+import MockupRobot as Robot2I013 #vrai nom du package
 class AdapterReel:
     """
     Classe AdapterReel pour interfacer le mockup du vrai robot physique.
@@ -27,7 +27,7 @@ class AdapterReel:
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de la distance
-        positions = self.get_motor_position()
+        positions = Robot2I013.get_motor_position()
         self.distance_parcourue = (positions[0] + positions[1]) / 2
         print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
 
@@ -35,21 +35,21 @@ class AdapterReel:
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de l'angle
-        positions = self.get_motor_position()
+        positions = Robot2I013.get_motor_position()
         self.angle_parcouru = (positions[0] - positions[1]) / 2
         print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
 
     def tourner(self):
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
         """
-        self.set_motor_dps("left", 100)
-        self.set_motor_dps("right", -100)
+        Robot2I013.set_motor_dps("left", 100)
+        Robot2I013.set_motor_dps("right", -100)
         print("Mockup: Le robot tourne.")
 
     def stop(self):
         """ Arrête le robot proxy"""
-        self.set_motor_dps("left", 0)
-        self.set_motor_dps("right", 0)
+        Robot2I013.set_motor_dps("left", 0)
+        Robot2I013.set_motor_dps("right", 0)
         print("Mockup: Arrêt du robot.")
 
     def set_vitesse(self, dps1, dps2):
@@ -57,8 +57,8 @@ class AdapterReel:
         :dpsG: degré par seconde souhaité
         :dpsD: 
         """
-        self.set_motor_dps("left", dps1)
-        self.set_motor_dps("right", dps2)
+        Robot2I013.set_motor_dps("left", dps1)
+        Robot2I013.set_motor_dps("right", dps2)
         print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
         self.maj()
 
