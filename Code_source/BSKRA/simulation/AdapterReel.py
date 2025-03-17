@@ -81,4 +81,64 @@ class AdapterReel:
         self.reinit_dist()
         print("Mockup: Réinitialisation complète.")
 
+    def get_voltage():
+        """
+        Récupère l'état des batteries.
+        """
+        return Robot2I013.get_voltage()
+    
+    def get_distance():
+        """
+        Récupère la distance à l'objet le plus proche.
+        """
+        return Robot2I013.get_distance()
+    
+    def get_image():
+        """
+        Récupère l'image de la caméra.
+        """
+        return Robot2I013.get_image()   
+    
+    def set_led(led, r, g, b):
+        """
+        Donne la couleur (r, g, b) à une led.
+
+        Paramètres:
+        -----------
+        led : str
+            La led à contrôler.
+        r : int
+            Valeur rouge.
+        g : int
+            Valeur verte.
+        b : int
+            Valeur bleue.
+        """
+        Robot2I013.set_led(led, r, g, b)
+
+    def offset_motor_encoder(port, offset):
+        """
+        Fixe l'offset d'un moteur.
+
+        Paramètres:
+        -----------
+        port : str
+            Le port du moteur.
+        offset : int
+            L'offset à fixer.
+        """
+        Robot2I013.offset_motor_encoder(port, offset)
+
+    def servo_rotate(port, angle):
+        """
+        Tourne la tête du robot.
+
+        Paramètres:
+        -----------
+        port : str
+            Le port du servo.
+        angle : int
+            L'angle de rotation.
+        """       
+        Robot2I013.servo_rotate(port, angle)
 

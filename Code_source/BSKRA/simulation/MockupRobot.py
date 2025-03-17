@@ -1,7 +1,7 @@
 
 class MockupRobot():
     """MockUp du robot réel
-    
+
      Méthodes:
     ---------
     get_voltage():
@@ -50,7 +50,7 @@ class MockupRobot():
         Récupère l'image de la caméra.
         """
         print("Appel méthode : get_image\n")
-        pass
+        return None
 
     def get_motor_position():
         """
