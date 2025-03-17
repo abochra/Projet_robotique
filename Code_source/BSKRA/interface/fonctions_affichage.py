@@ -75,10 +75,13 @@ def affichage_obstacle_sur_interface(screen, liste):
         elif obs.categorie == 'O':
             pygame.draw.circle(screen, (0, 255, 0), (obs.centre[0], obs.centre[1]), obs.cote)
         elif obs.categorie == 'R':
-            pygame.draw.rect(screen, (0, 255, 0),
-                             pygame.Rect(obs.centre[0] - obs.cote // 2,
-                                         obs.centre[1] - obs.cote_r // 2,
-                                         obs.cote, obs.cote_r))
+            rect = pygame.Rect(
+                int(obs.centre[0] - obs.cote / 2-20),
+                int(obs.centre[1] - obs.cote_r / 2-20),
+                int(obs.cote_r),
+                int(obs.cote)
+            )
+            pygame.draw.rect(screen, (0, 255, 0), rect)
             
 def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
