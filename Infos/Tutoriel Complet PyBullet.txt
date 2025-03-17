@@ -1,0 +1,282 @@
+Tutoriel Complet PyBullet et OpenCV:
+
+Étapes essentielles pour coder en PyBullet
+
+Un programme PyBullet suit généralement ces étapes :
+
+    1.Connexion à PyBullet (ouvrir une simulation)
+    2.Chargement des éléments (sol, obstacles, robots...)
+    3.Boucle de simulation (mise à jour du monde virtuel en continu)
+    4.Interaction et contrôle (déplacer un robot, gérer les collisions...)
+    5.Déconnexion propre (fermer la simulation)
+
+
+
+Exemple de programme:
+
+	import pybullet as p
+	import pybullet_data
+	import time
+
+	# Lancer la simulation PyBullet en mode graphique (GUI)
+	physicsClient = p.connect(p.GUI)  # Mode GUI pour voir la simulation
+
+	# Charger les fichiers URDF (modèles 3D standards)
+	p.setAdditionalSearchPath(pybullet_data.getDataPath())
+
+	# Ajouter un sol
+	planeId = p.loadURDF("plane.urdf")
+
+	# Ajouter un cube qui va tomber
+	cubeStartPos = [0, 0, 2]  # Position initiale du cube (au-dessus du sol) (x,y,z)
+
+	cubeStartOrn = p.getQuaternionFromEuler([0, 0, 0])  # Orientation (aucune rotation)
+
+	cubeId = p.loadURDF("cube.urdf", cubeStartPos, cubeStartOrn) #creation du cube "cube.urdf" est un objet de pybullet ensuite il faut mettre la position (coordonnée) et l'orientation
+
+	# Ajouter de la gravité
+	p.setGravity(0, 0, -9.81)  # Gravité vers le bas
+
+	# Boucle de simulation
+	for i in range(200):
+	    p.stepSimulation()  # Met à jour la physique
+	    time.sleep(1/60)  # Pause pour correspondre à une vraie animation
+
+	# Fermer la simulation proprement
+	p.disconnect()
+
+
+Pour résumer:
+
+    p.connect(p.GUI): Ouvre une fenêtre pour voir la simulation
+    p.setAdditionalSearchPath(pybullet_data.getDataPath()): Charge des modèles URDF préexistants
+    p.loadURDF("plane.urdf"): Ajoute un sol
+    p.loadURDF("cube.urdf", [x, y, z]): Place un cube au-dessus du sol
+    p.setGravity(0, 0, -9.81): Applique la gravité (comme dans la vraie vie)
+    p.stepSimulation(): Fait avancer la simulation
+    p.disconnect(): Ferme proprement PyBullet
+
+
+Pour ajouter un robot:
+	
+	robotId = p.loadURDF("r2d2.urdf", [0, 0, 0])
+
+Pour le déplacer 3 options:
+
+(attention dans les codes suivant la gravité n'est pas défini le robot peut donc voler)
+
+1.Téléportation:
+
+		import pybullet as p
+		import pybullet_data
+		import time
+
+		# Lancer PyBullet
+		physicsClient = p.connect(p.GUI)
+		p.setAdditionalSearchPath(pybullet_data.getDataPath())
+
+		# Charger le sol et R2D2
+		planeId = p.loadURDF("plane.urdf")
+		robotId = p.loadURDF("r2d2.urdf", [0, 0, 0.2])
+
+		# Déplacer R2D2 à une nouvelle position (exemple : x = 2, y = 2)
+		new_position = [2, 2, 0.2]  # Nouvelle position (x, y, z)
+
+		new_orientation = p.getQuaternionFromEuler([0, 0, 0])  # Pas de rotation
+
+		p.resetBasePositionAndOrientation(robotId, new_position, new_orientation)
+
+		# Boucle de simulation pour voir le résultat
+		for i in range(200):
+		    p.stepSimulation()
+		    time.sleep(1/60)
+
+		p.disconnect()
+
+p.resetBasePositionAndOrientation(robotId, [x, y, z], orientation) permet de téléporter R2D2 n'importe où.
+
+p.getQuaternionFromEuler([0, 0, 0]) définit son orientation (ici, il ne tourne pas).
+
+La boucle p.stepSimulation() continue d'exécuter la simulation après la téléportation.
+
+
+2.Déplacement progressif:
+
+		import pybullet as p
+		import pybullet_data
+		import time
+
+		# Lancer PyBullet
+		physicsClient = p.connect(p.GUI)
+		p.setAdditionalSearchPath(pybullet_data.getDataPath())
+
+		# Charger le sol et R2D2
+		planeId = p.loadURDF("plane.urdf")
+		robotId = p.loadURDF("r2d2.urdf", [0, 0, 0.2])
+
+		# Position de départ
+		x, y, z = 0, 0, 0.2
+
+		# Déplacement progressif en ligne droite (vers x = 2)
+		for i in range(200):
+		    x += 0.01  # Augmente la coordonnée X progressivement
+		    new_position = [x, y, z]
+		    new_orientation = p.getQuaternionFromEuler([0, 0, 0])
+		    
+		    p.resetBasePositionAndOrientation(robotId, new_position, new_orientation)
+
+		    p.stepSimulation()
+		    time.sleep(1/60)
+
+		p.disconnect()
+
+Au lieu de téléporter R2D2, on change sa position progressivement.
+À chaque itération, x est augmenté de 0.01 pour qu'il avance lentement.
+p.stepSimulation() fait avancer la physique à chaque pas de temps.
+
+Avec ce code, R2D2 glissera doucement en avant au lieu d’être téléporté d’un coup
+
+
+3.Déplacement avec une vitesse définie:
+
+		import pybullet as p
+		import pybullet_data
+		import time
+
+		# Lancer PyBullet
+		physicsClient = p.connect(p.GUI)
+		p.setAdditionalSearchPath(pybullet_data.getDataPath())
+
+		# Charger le sol et R2D2
+		planeId = p.loadURDF("plane.urdf")
+		robotId = p.loadURDF("r2d2.urdf", [0, 0, 0.2])
+
+		# Donner une vitesse de déplacement au robot
+		p.resetBaseVelocity(robotId, linearVelocity=[10, 0, 0])  # 10 m/s vers la droite (X positif)
+
+		# Boucle temps déplacement robot
+		for i in range(200):
+		    p.stepSimulation()
+		    time.sleep(1/60)
+
+		p.resetBaseVelocity(robotId, linearVelocity=[0, 0, 0])  # on remet a 0 le robot s'arrete
+
+		# Boucle de simulation
+		for i in range(200):
+		    p.stepSimulation()
+		    time.sleep(1/60)
+
+		p.disconnect()
+
+resetBaseVelocity(robotId, linearVelocity=[vx, vy, vz]) donne une vitesse linéaire au robot.
+
+Ici, il avance à 10 mètre par seconde vers l’axe X.
+
+Le robot continue de bouger automatiquement tant qu’on ne lui donne pas une nouvelle vitesse.
+
+Si tu veux qu'il s'arrête après un moment, remets linearVelocity=[0, 0, 0]
+
+
+
+
+
+
+
+L'idée est d'utiliser une caméra virtuelle dans PyBullet pour obtenir une image de la scène, puis de la traiter avec OpenCV.
+
+Le processus se déroule en 3 étapes :
+
+    Définir la caméra dans PyBullet
+        Positionner la caméra virtuelle
+        Définir son orientation et ses paramètres optiques
+
+    Capturer une image avec PyBullet
+        Utiliser la fonction p.getCameraImage()
+        Récupérer l’image sous forme de tableau numpy
+
+    Analyser l’image avec OpenCV
+        Convertir l’image en format OpenCV
+        Afficher ou appliquer un traitement d’image (conversion en niveaux de gris, détection d’objets, etc.)
+
+
+
+
+		import pybullet as p
+		import pybullet_data
+		import cv2
+		import numpy as np
+		import time
+
+		# Connexion à PyBullet
+		p.connect(p.GUI)
+		p.setAdditionalSearchPath(pybullet_data.getDataPath())
+		p.setGravity(0, 0, -9.81)
+
+		# Ajouter un sol et un robot
+		planeId = p.loadURDF("plane.urdf")
+		robotId = p.loadURDF("r2d2.urdf", basePosition=[0, 0, 0.2])
+
+		# Définition de la caméra virtuelle
+		camEye = [0, -3, 1]  # Position de la caméra
+		camTarget = [0, 0, 1]  # Point regardé par la caméra
+		viewMatrix = p.computeViewMatrix(camEye, camTarget, [0, 0, 1])  # Matrice de vue
+		projMatrix = p.computeProjectionMatrixFOV(60, 1.0, 0.1, 5)  # Matrice de projection
+
+		# Capturer une image depuis PyBullet
+		_, _, rgbImg, _, _ = p.getCameraImage(640, 480, viewMatrix, projMatrix)
+
+		# ✅ Convertir en format compatible avec OpenCV
+		rgbImg = np.array(rgbImg, dtype=np.uint8)  # Convertir en uint8
+		rgbImg = rgbImg.reshape((480, 640, 4))[:, :, :3]  # Suppression du canal alpha
+		rgbImg = cv2.cvtColor(rgbImg, cv2.COLOR_RGB2BGR)  # Conversion en BGR
+
+		# Afficher l’image avec OpenCV
+		cv2.imshow("PyBullet Camera", rgbImg)
+		cv2.waitKey(0)
+		cv2.destroyAllWindows()
+
+		# Déconnecter proprement PyBullet
+		p.disconnect()
+
+
+Explication:
+	
+
+
+	camEye = [0, -3, 1] : La caméra est placée derrière le robot (axe Y négatif) et légèrement en hauteur (Z=1)
+
+	camTarget = [0, 0, 1] : La caméra regarde le robot au centre de la scène
+
+	p.computeViewMatrix(camEye, camTarget, [0, 0, 1]) : Génère la matrice de vue, qui définit où regarde la caméra
+
+	p.computeProjectionMatrixFOV(60, 1.0, 0.1, 5) : Définit le champ de vision de la caméra
+
+	    60 : Champ de vision de 60°
+	    1.0 : Ratio largeur/hauteur
+	    0.1, 5 : Distance min et max de vision
+
+	p.getCameraImage(640, 480, viewMatrix, projMatrix) : Capture une image en 640x480 pixels
+
+	rgbImg : Matrice contenant les valeurs de couleur de chaque pixel
+
+Conversion en image OpenCV:
+	
+
+	L’image capturée par PyBullet est en int32 (CV_32S en OpenCV).
+	OpenCV attend une image en uint8 (CV_8U).
+	Solution : np.array(rgbImg, dtype=np.uint8) pour transformer l’image en uint8
+
+	.reshape((480, 640, 4)) : Reformate l’image en tableau 4 canaux (RGBA) 
+
+	[:, :, :3] : Supprime le canal alpha on gare R G B
+
+	cv2.cvtColor(rgbImg, cv2.COLOR_RGB2BGR) : Convertit RGB → BGR pour OpenCV
+
+	
+Affichage avec OpenCV
+
+	cv2.imshow("PyBullet Camera", rgbImg): Affiche l’image capturée
+
+	cv2.waitKey(0): Attend qu’une touche soit pressée
+
+	cv2.destroyAllWindows(): Ferme la fenêtre d’affichage
