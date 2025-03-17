@@ -12,25 +12,81 @@ class MockupRobot():
         self.LED_RIGHT_BLINKER = 4
 
     def get_voltage():
+        """
+        Récupère l'état des batteries.
+        """
         print("Appel méthode : get_voltage\n")
     
     def get_distance():
+        """
+        Récupère la distance à l'objet le plus proche.
+        """
         print("Appel méthode : get_distance\n")
 
     def get_image():
+        """
+        Récupère l'image de la caméra.
+        """
         print("Appel méthode : get_image\n")
 
     def get_motor_position():
+        """
+        Récupère la position des roues.
+        """
         print("Appel méthode : get_motor_position\n")
 
     def set_led(led, r, g, b):
+        """
+        Donne la couleur (r, g, b) à une led.
+
+        Paramètres:
+        -----------
+        led : str
+            La led à contrôler.
+        r : int
+            Valeur rouge.
+        g : int
+            Valeur verte.
+        b : int
+            Valeur bleue.
+        """
         pass
 
     def set_motor_dps(port, dps):
+        """
+        Fixe la vitesse d'une roue.
+
+        Paramètres:
+        -----------
+        port : str
+            Le port du moteur.
+        dps : int
+            La vitesse en degrés par seconde.
+        """
         pass
 
     def offset_motor_encoder(port, offset):
+        """
+        Fixe l'offset d'un moteur.
+
+        Paramètres:
+        -----------
+        port : str
+            Le port du moteur.
+        offset : int
+            L'offset à appliquer.
+        """
         pass
 
     def servo_rotate(port, angle):
+        """
+        Tourne la tête du robot.
+
+        Paramètres:
+        -----------
+        port : str
+            Le port du servo.
+        angle : int
+            L'angle de rotation.
+        """
         pass
