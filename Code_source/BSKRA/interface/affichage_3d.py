@@ -60,3 +60,22 @@ class Simulation3D:
             p.stepSimulation()
             time.sleep(1/60)
 
+    def start(self):
+        """Lance la simulation en 3D dans un thread séparé."""
+        self.thread = threading.Thread(target=self.update)
+        self.thread.start()
+
+        print("Appuyez sur 'q' pour quitter la simulation.")
+        while True:
+            key = input()
+            if key.lower() == 'q':
+                print("Fermeture de la simulation.")
+                self.running = False
+                self.thread.join()
+                p.disconnect()
+                break
+
+# Lancer la simulation 3D
+if __name__ == "__main__":
+    sim = Simulation3D()
+    sim.start()
