@@ -44,3 +44,19 @@ class Simulation3D:
         # Création d'une stratégie d'avancement
         self.strategie = StrategieAvance(distance=50, vitesse=1, robot=self.robot, environnement=self.environnement)
         self.controller = Controller([self.strategie])
+
+    def update(self):
+        """Met à jour la position du robot en fonction de la simulation PyBullet."""
+        self.controller.start()  # Lancer le contrôleur dans un thread séparé
+
+        while self.running:
+            # Lire la position mise à jour du robot
+            pos_robot = [self.robot.x / 10, self.robot.y / 10, 0.2]
+            
+            # Mettre à jour la position dans PyBullet
+            p.resetBasePositionAndOrientation(self.robotId, pos_robot, [0, 0, 0, 1])
+
+            # Avancer la simulation
+            p.stepSimulation()
+            time.sleep(1/60)
+
