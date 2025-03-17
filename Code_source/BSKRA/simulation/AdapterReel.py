@@ -1,5 +1,6 @@
 #from robot2I013 import Robot2I013 as Robot2I013
 import MockupRobot as Robot2I013 #vrai nom du package
+
 class AdapterReel:
     """
     Classe AdapterReel pour interfacer le mockup du vrai robot physique.
@@ -10,8 +11,9 @@ class AdapterReel:
         
     """
 
-    def __init__(self):
+    def __init__(self, MockupRobot):
         print("Initialisation du mockup du robot physique.")
+        self.robot = Robot2I013()
         self.distance_parcourue = 0
         self.angle_parcouru = 0
 
@@ -27,7 +29,7 @@ class AdapterReel:
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de la distance
-        positions = Robot2I013.get_motor_position()
+        positions = self.robot.get_motor_position()
         self.distance_parcourue = (positions[0] + positions[1]) / 2
         print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
 
@@ -35,21 +37,21 @@ class AdapterReel:
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de l'angle
-        positions = Robot2I013.get_motor_position()
+        positions = self.robotget_motor_position()
         self.angle_parcouru = (positions[0] - positions[1]) / 2
         print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
 
     def tourner(self):
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
         """
-        Robot2I013.set_motor_dps("left", 100)
-        Robot2I013.set_motor_dps("right", -100)
+        self.robot.set_motor_dps("left", 100)
+        self.robot.set_motor_dps("right", -100)
         print("Mockup: Le robot tourne.")
 
     def stop(self):
         """ Arrête le robot proxy"""
-        Robot2I013.set_motor_dps("left", 0)
-        Robot2I013.set_motor_dps("right", 0)
+        self.robot.set_motor_dps("left", 0)
+        self.robot.set_motor_dps("right", 0)
         print("Mockup: Arrêt du robot.")
 
     def set_vitesse(self, dps1, dps2):
@@ -57,8 +59,8 @@ class AdapterReel:
         :dpsG: degré par seconde souhaité
         :dpsD: 
         """
-        Robot2I013.set_motor_dps("left", dps1)
-        Robot2I013.set_motor_dps("right", dps2)
+        self.robot.set_motor_dps("left", dps1)
+        self.robot.set_motor_dps("right", dps2)
         print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
         self.maj()
 
@@ -81,25 +83,25 @@ class AdapterReel:
         self.reinit_dist()
         print("Mockup: Réinitialisation complète.")
 
-    def get_voltage():
+    def get_voltage(self):
         """
         Récupère l'état des batteries.
         """
-        return Robot2I013.get_voltage()
+        return self.robot.get_voltage()
     
-    def get_distance():
+    def get_distance(self):
         """
         Récupère la distance à l'objet le plus proche.
         """
-        return Robot2I013.get_distance()
+        return self.robot.get_distance()
     
-    def get_image():
+    def get_image(self):
         """
         Récupère l'image de la caméra.
         """
-        return Robot2I013.get_image()   
+        return self.robot.get_image()   
     
-    def set_led(led, r, g, b):
+    def set_led(self,led, r, g, b):
         """
         Donne la couleur (r, g, b) à une led.
 
@@ -114,9 +116,9 @@ class AdapterReel:
         b : int
             Valeur bleue.
         """
-        Robot2I013.set_led(led, r, g, b)
+        self.robot.set_led(led, r, g, b)
 
-    def offset_motor_encoder(port, offset):
+    def offset_motor_encoder(self, port, offset):
         """
         Fixe l'offset d'un moteur.
 
@@ -127,9 +129,9 @@ class AdapterReel:
         offset : int
             L'offset à fixer.
         """
-        Robot2I013.offset_motor_encoder(port, offset)
+        self.robot.offset_motor_encoder(port, offset)
 
-    def servo_rotate(port, angle):
+    def servo_rotate(self, port, angle):
         """
         Tourne la tête du robot.
 
@@ -140,5 +142,5 @@ class AdapterReel:
         angle : int
             L'angle de rotation.
         """       
-        Robot2I013.servo_rotate(port, angle)
+        self.robot.servo_rotate(port, angle)
 
