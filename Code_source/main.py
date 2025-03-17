@@ -7,7 +7,7 @@ from BSKRA.simulation import Simulateur
 from BSKRA.controller import Controller
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieTourne
-from BSKRA.controller.StrategieArretOb import StrategieArretOb
+from BSKRA.controller.Controller_StrategiesMouvements import StrategieArretOb
 from BSKRA.interface import update
 from BSKRA.interface import graph
 
