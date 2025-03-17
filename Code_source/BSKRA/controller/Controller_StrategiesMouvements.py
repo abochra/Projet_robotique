@@ -159,49 +159,43 @@ class StrategieArretOb():
 
 class StrategieTourne():
     def __init__(self, angle, dps, robot):
+        """Constructeur de la strategie pour tourner
+        Initialise l'angle pr tourner, la vitesse angulaire,et l'objet Robot associé.
+        :angle: angle en degre souhaite
+        :dps: vitesse angulaire en degre par seconde (dps)
+        :robot: objet associe
         """
-        Constructeur de la stratégie pour tourner.
-        :param angle: Angle en degrés à tourner (valeur absolue souhaitée)
-        :param dps: Vitesse angulaire en degrés par seconde.
-        :param robot: Instance du robot associé.
-        """
-        self.angle = abs(angle)
-        self.dps = abs(dps)
+        self.angle = angle
+        self.dps = dps
         self.robot = robot
-        self.actif = False
+        self.robot.angle_parcouru = 0 
+        self.actif = False  # Ajout d'un indicateur d'activite
+
 
     def mise_a_jour(self):
-        """
-        Met à jour la vitesse des roues pour faire tourner le robot et incrémente l'angle parcouru.
-        Supposé être appelé toutes les 0.1 secondes.
-        """
+        """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
+        et ajoute l'angle parcouru à chaque itération."""
         if self.actif:
-            # Appliquer une rotation sur place : roue gauche à dps, roue droite à -dps.
             self.robot.set_vitesse_roues(self.dps, -self.dps)
-            # Estimer l'incrément de l'angle parcouru : 
-            # delta_angle = dps * delta_t (avec delta_t = 0.1 s)
-            delta_angle = self.dps * 0.1
-            self.robot.angle_parcouru += delta_angle
-            print(f"Angle parcouru : {self.robot.angle_parcouru}° (cible : {self.angle}°)")
-            # Vérifier si l'angle souhaité est atteint.
-            if self.robot.angle_parcouru >= self.angle:
+            (_,vitesseAng) = self.robot.calculer_vitesse()
+            self.robot.angle_parcouru += vitesseAng * 0.1
+            self.robot.aller_en_avant() #sans cette instruction le robot ne tourne pzs en simulation!!
+            if abs(self.robot.angle_parcouru) >= abs(self.angle):
                 self.arret()
 
     def arret(self):
-        """
-        Arrête la rotation et réinitialise l'angle parcouru.
-        """
-        self.robot.set_vitesse_roues(0, 0)
-        self.robot.angle_parcouru = 0
-        self.actif = False
-        print("Rotation terminée.")
-        return True
-
+        """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
+        Si c'est le cas, arrête le robot et retourne True."""
+        if abs(self.robot.angle_parcouru) >= abs(self.angle):
+            self.robot.set_vitesse_roues(0, 0)
+            self.robot.angle_parcouru = 0
+            self.actif = False
+            return True
+        return False
+    
     def start(self):
-        """
-        Démarre la stratégie de rotation.
-        """
-        print(f"Démarrage de la stratégie de rotation de {self.angle}°.")
+        """Démarre la stratégie."""
+        print(f"Démarrage de la stratégie de rotation de {self.angle}.")
         self.robot.angle_parcouru = 0
         self.actif = True
 
