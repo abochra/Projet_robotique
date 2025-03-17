@@ -5,7 +5,7 @@ from BSKRA.simulation import Environment, Obstacle, Horloge
 from BSKRA.simulation import Robot
 from BSKRA.simulation import Simulateur
 from BSKRA.controller import Controller
-from BSKRA.controller.StrategieAvance import StrategieAvance
+from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance
 from BSKRA.controller.StrategieTourne import StrategieTourne
 from BSKRA.controller.StrategieArretOb import StrategieArretOb
 from BSKRA.interface import update
