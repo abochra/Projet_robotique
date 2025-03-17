@@ -18,8 +18,8 @@ robot = Robot(400, 300)
 horloge = Horloge()
 strategies = [
     StrategieAvance(10, 5, robot, environnement),
-    StrategieTourne(90, 10, robot),
-    StrategieTraceCarre(10, 5, robot, environnement),
+    StrategieTourne(40, 10, robot),
+    #StrategieTraceCarre(10, 5, robot, environnement),
     StrategieArretOb(20, 5, robot, environnement)
 ]
 
