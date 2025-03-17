@@ -54,7 +54,7 @@ class MockupRobot():
         b : int
             Valeur bleue.
         """
-        pass
+        print(f"Mockup: Configuration de la led {led} avec les couleurs (R: {r}, G: {g}, B: {b}).")
 
     def set_motor_dps(port, dps):
         """
@@ -67,7 +67,7 @@ class MockupRobot():
         dps : int
             La vitesse en degrés par seconde.
         """
-        pass
+        print(f"Mockup: Configuration de la vitesse du moteur {port} à {dps} dps.")
 
     def offset_motor_encoder(port, offset):
         """
@@ -80,7 +80,7 @@ class MockupRobot():
         offset : int
             L'offset à appliquer.
         """
-        pass
+        print(f"Mockup: Configuration de l'offset du moteur {port} à {offset}.")
 
     def servo_rotate(port, angle):
         """
@@ -93,4 +93,4 @@ class MockupRobot():
         angle : int
             L'angle de rotation.
         """
-        pass
+        print(f"Mockup: Rotation de la tête du robot sur le port {port} à l'angle {angle}.")
