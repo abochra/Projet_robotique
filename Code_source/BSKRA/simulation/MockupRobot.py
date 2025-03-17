@@ -1,6 +1,26 @@
 
 class MockupRobot():
-    """MockUp du robot réel"""
+    """MockUp du robot réel
+    
+     Méthodes:
+    ---------
+    get_voltage():
+        Récupère l'état des batteries.
+    get_distance():
+        Récupère la distance à l'objet le plus proche.
+    get_image():
+        Récupère l'image de la caméra.
+    get_motor_position():
+        Récupère la position des roues.
+    set_led(led, r, g, b):
+        Donne la couleur (r, g, b) à une led.
+    set_motor_dps(port, dps):
+        Fixe la vitesse d'une roue.
+    offset_motor_encoder(port, offset):
+        Fixe l'offset d'un moteur.
+    servo_rotate(port, angle):
+        Tourne la tête du robot.
+    """
     def __init__(self):
         self.WHEEL_BASE_WIDTH = 10
         self.WHEEL_DIAMETER = 14
