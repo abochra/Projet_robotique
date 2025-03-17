@@ -76,8 +76,7 @@ class Adapter:
         :dpsG: degré par seconde souhaite
         :dpsD: 
         """
-        self.robot.vitesse_gauche = dps1 #pas sure
-        self.robot.vitesse_droite = dps2 #
+        self.robot.set_vitesse_roues(dps1,dps2)
         self.maj()
 
     def reinit_dist(self): 
