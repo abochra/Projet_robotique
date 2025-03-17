@@ -1,0 +1,46 @@
+import pybullet as p
+import pybullet_data
+import threading
+import time
+from BSKRA.controller.Controller_StrategiesMouvements import Controller, StrategieAvance
+from BSKRA.simulation.Robot_CapteurDistance import Robot
+from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
+
+class Simulation3D:
+    def __init__(self):
+        """Initialise l'affichage PyBullet avec un robot et des obstacles."""
+        self.running = True
+        
+        # Connexion à PyBullet (GUI pour affichage)
+        self.physicsClient = p.connect(p.GUI)
+        p.setAdditionalSearchPath(pybullet_data.getDataPath())
+
+        # Configuration de l'environnement
+        p.setGravity(0, 0, -9.81)
+
+        # Création du sol
+        self.planeId = p.loadURDF("plane.urdf")
+
+        # Création de l'environnement et obstacles
+        self.environnement = Environment(largeur=100, longueur=100)
+        self.obstacles = [
+            Obstacle(centre=(50, 70), cote=10, categorie='O'),  # Obstacle circulaire
+            Obstacle(centre=(20, 40), cote=5, categorie='C'),   # Carré
+        ]
+        self.environnement.liste_obs = self.obstacles
+
+        # Création du robot
+        self.robot = Robot(x=10, y=10)
+        self.robotId = p.loadURDF("r2d2.urdf", basePosition=[self.robot.x / 10, self.robot.y / 10, 0.2])
+
+        # Ajout des obstacles dans PyBullet
+        self.obstacle_ids = []
+        for obs in self.obstacles:
+            shape = p.createCollisionShape(p.GEOM_SPHERE, radius=obs.cote / 10)
+            body = p.createMultiBody(baseMass=0, baseCollisionShapeIndex=shape,
+                                     basePosition=[obs.centre[0] / 10, obs.centre[1] / 10, obs.cote / 10])
+            self.obstacle_ids.append(body)
+
+        # Création d'une stratégie d'avancement
+        self.strategie = StrategieAvance(distance=50, vitesse=1, robot=self.robot, environnement=self.environnement)
+        self.controller = Controller([self.strategie])
