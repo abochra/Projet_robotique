@@ -1,7 +1,13 @@
+import sys
+import os
 import pybullet as p
 import pybullet_data
 import threading
 import time
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+
+
 from BSKRA.controller.Controller_StrategiesMouvements import Controller, StrategieAvance
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
