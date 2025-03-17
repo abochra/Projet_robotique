@@ -16,24 +16,28 @@ class MockupRobot():
         Récupère l'état des batteries.
         """
         print("Appel méthode : get_voltage\n")
+        return 12.0  # Valeur fictive
     
     def get_distance():
         """
         Récupère la distance à l'objet le plus proche.
         """
         print("Appel méthode : get_distance\n")
+        return 100.0  # Valeur fictive
 
     def get_image():
         """
         Récupère l'image de la caméra.
         """
         print("Appel méthode : get_image\n")
+        pass
 
     def get_motor_position():
         """
         Récupère la position des roues.
         """
         print("Appel méthode : get_motor_position\n")
+        return [0, 0]  # Valeurs fictives
 
     def set_led(led, r, g, b):
         """
