@@ -198,3 +198,81 @@ class StrategieTourne():
         print(f"Démarrage de la stratégie de rotation de {self.angle}.")
         self.robot.angle_parcouru = 0
         self.actif = True
+
+
+class StrategieTraceCarre():
+    """
+    Stratégie composite pour faire tracer un carré au robot.
+    
+    Le robot effectue 4 phases d’avancée puis de rotation :
+      - Avance d'une distance donnée avec une certaine vitesse.
+      - Rotation de 90°.
+      
+    La séquence se répète 4 fois et s'interrompt si un obstacle est rencontré.
+    """
+    def __init__(self, distance, vitesse, robot, environnement, dps_rotation=10):
+        """
+        Constructeur de la stratégie trace carré.
+        
+        :param distance: distance à parcourir pour chaque côté du carré.
+        :param vitesse: vitesse linéaire pour avancer.
+        :param robot: instance du robot.
+        :param environnement: instance de l'environnement (nécessaire pour détecter les obstacles).
+        :param dps_rotation: vitesse angulaire pour tourner (degrés par seconde).
+        """
+        self.robot = robot
+        self.environnement = environnement
+        self.distance = distance
+        self.vitesse = vitesse
+        self.dps_rotation = dps_rotation
+        self.actif = False
+        self.index = 0
+        self.sequence = []
+        # Création de la séquence : répéter 4 fois (avancer, tourner)
+        for _ in range(4):
+            # Avancer : on utilise la stratégie existante avec contrôle d'obstacle
+            self.sequence.append(StrategieAvance(distance, vitesse, robot, environnement))
+            # Tourner : rotation de 90°
+            self.sequence.append(StrategieTourne(90, dps_rotation, robot))
+            
+    def start(self):
+        """
+        Démarre la stratégie trace carré.
+        """
+        self.index = 0
+        if self.sequence:
+            self.sequence[0].start()
+        self.actif = True
+        print("Stratégie TraceCarré démarrée.")
+        
+    def mise_a_jour(self):
+        """
+        Met à jour la stratégie composite en déléguant à la sous-stratégie courante.
+        Une fois la sous-stratégie terminée, passe à la suivante.
+        """
+        if not self.actif:
+            return
+        
+        if self.index < len(self.sequence):
+            current = self.sequence[self.index]
+            current.mise_a_jour()
+            if not current.actif:  # Si la sous-stratégie est terminée
+                self.index += 1
+                if self.index < len(self.sequence):
+                    self.sequence[self.index].start()
+                else:
+                    self.actif = False
+                    print("Stratégie TraceCarré terminée.")
+        else:
+            self.actif = False
+
+    def arret(self):
+        """
+        Arrête la stratégie en arrêtant la sous-stratégie courante.
+        """
+        if self.index < len(self.sequence):
+            self.sequence[self.index].arret()
+        self.actif = False
+        print("Stratégie TraceCarré arrêtée.")
+
+

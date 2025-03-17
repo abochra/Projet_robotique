@@ -4,7 +4,7 @@ import math
 import time
 from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur
 from BSKRA.controller import Controller
-from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
+from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb, StrategieTraceCarre
 from BSKRA.interface.fonctions_affichage import update  # Import depuis fonctions_affichage
 
 # Création de l'environnement, du robot et des obstacles
@@ -19,6 +19,7 @@ horloge = Horloge()
 strategies = [
     StrategieAvance(10, 5, robot, environnement),
     StrategieTourne(90, 10, robot),
+    StrategieTraceCarre(10, 5, robot, environnement),
     StrategieArretOb(20, 5, robot, environnement)
 ]
 
