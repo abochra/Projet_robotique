@@ -176,18 +176,21 @@ class StrategieTourne():
         """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération."""
         if self.actif:
-            self.robot.set_vitesse_roues(self.dps, -self.dps)
+            self.robot.set_vitesse_roues(-self.dps, self.dps)
             (_,vitesseAng) = self.robot.calculer_vitesse()
             self.robot.angle_parcouru += vitesseAng * 0.1
-            self.robot.aller_en_avant() #sans cette instruction le robot ne tourne pzs en simulation!!
+            print(f"Angle parcouru : {self.robot.angle_parcouru}, Angle cible : {self.angle}, Vitesse angulaire : {vitesseAng}")
             if abs(self.robot.angle_parcouru) >= abs(self.angle):
                 self.arret()
+
+
 
     def arret(self):
         """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
         Si c'est le cas, arrête le robot et retourne True."""
         if abs(self.robot.angle_parcouru) >= abs(self.angle):
             self.robot.set_vitesse_roues(0, 0)
+            self.robot.orientation = self.robot.angle_parcouru
             self.robot.angle_parcouru = 0
             self.actif = False
             return True
