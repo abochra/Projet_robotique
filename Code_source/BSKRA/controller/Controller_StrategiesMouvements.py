@@ -143,9 +143,8 @@ class StrategieArretOb():
 
     def start(self): 
         """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
-        self.robot.distance_parcourue = 0
-        self.robot.angle_parcouru = 0
-        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)  # Redémarrer le robot avec la vitesse donnée
+        self.adapter.reinit()
+        self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Redémarrer le robot avec la vitesse donnée
         self.actif = True  # La stratégie est maintenant active
 
     
