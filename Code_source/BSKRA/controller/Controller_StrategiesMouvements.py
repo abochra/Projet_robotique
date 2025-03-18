@@ -179,10 +179,10 @@ class StrategieTourne():
     def arret(self):
         """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
         Si c'est le cas, arrête le robot et retourne True."""
-        if abs(self.robot.angle_parcouru) >= abs(self.angle):
-            self.robot.set_vitesse_roues(0, 0)
-            self.robot.orientation += self.robot.angle_parcouru
-            self.robot.angle_parcouru = 0
+        if abs(self.adapter.angle_parcouru) >= abs(self.angle):
+            self.adapter.stop()
+            self.adapter.robot.orientation += self.adapter.angle_parcouru
+            self.adapter.reinit_angle()
             self.actif = False
             return True
         return False
@@ -190,7 +190,7 @@ class StrategieTourne():
     def start(self):
         """Démarre la stratégie."""
         print(f"Démarrage de la stratégie de rotation de {self.angle}.")
-        self.robot.angle_parcouru = 0
+        self.adapter.reinit_angle()
         self.actif = True
 
 
