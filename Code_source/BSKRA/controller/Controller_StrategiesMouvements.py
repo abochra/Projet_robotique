@@ -150,7 +150,7 @@ class StrategieArretOb():
     
 
 class StrategieTourne():
-    def __init__(self, angle, dps, robot):
+    def __init__(self, angle, dps, adapter):
         """Constructeur de la strategie pour tourner
         Initialise l'angle pr tourner, la vitesse angulaire,et l'objet Robot associé.
         :angle: angle en degre souhaite
@@ -159,7 +159,7 @@ class StrategieTourne():
         """
         self.angle = angle
         self.dps = dps
-        self.robot = robot
+        self.adapter = adapter
         self.robot.angle_parcouru = 0 
         self.actif = False  # Ajout d'un indicateur d'activite
 
