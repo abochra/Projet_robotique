@@ -44,18 +44,19 @@ class Adapter:
         """
         (_,vitesseAng) = self.robot.calculer_vitesse()
         self.angle_parcouru += vitesseAng * 0.1
+        print("-----------------",vitesseAng)
 
     def avancer(self):
         """fait avncer le robot"""
         self.robot.aller_en_avant()
 
-    def tourner(self):
+    def tourner(self,dps):
         """ Fait tourner le robot à une vitesse angulaire donne au proxy
         """
         if self.angle_parcouru >= 0:
-            self.robot.set_vitesse_roues(-self.robot.vitesse_roue_gauche,self.robot.vitesse_roue_droite)
+            self.robot.set_vitesse_roues(-dps,dps)
         else:
-            self.robot.set_vitesse_roues(self.robot.vitesse_roue_gauche,-self.robot.vitesse_roue_droite)  
+            self.robot.set_vitesse_roues(dps,-dps)  
 
     def stop(self):
         """ Arrête le robot proxy"""

@@ -160,7 +160,7 @@ class StrategieTourne():
         self.angle = angle
         self.dps = dps
         self.adapter = adapter
-        self.robot.angle_parcouru = 0 
+        self.adapter.angle_parcouru = 0 
         self.actif = False  # Ajout d'un indicateur d'activite
 
 
@@ -168,7 +168,7 @@ class StrategieTourne():
         """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération."""
         if self.actif:
-            self.adapter.tourner()
+            self.adapter.tourner(self.dps)
             self.adapter.maj_angle()
             print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
             if abs(self.adapter.angle_parcouru) >= abs(self.angle):
