@@ -38,21 +38,13 @@ class Adapter:
         """
         (vitesseLin,_) = self.robot.calculer_vitesse()
         self.distance_parcourue += vitesseLin * 0.1
-        print("-----------------------------",self.distance_parcourue)
 
     def maj_angle(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
-        tps0 = time.time() # tps actuel
-        if self.tps_maj == 0:
-            self.tps_maj = tps0 
-        else:
-            v_angD, v_angG = self.robot.vitesse_droite, self.robot.vitesse_gauche
-            tps_ecoule = tps0 - self.tps_maj
-            # on a pas de var rayon du robot donc approxime :
-            rayon = self.ecart_roue / 2 # a voir !!
-            self.angle_parcouru += (tps_ecoule * (v_angD - v_angG) * rayon / self.ecart_roue) * 180 / math.pi # angle de rotation en degre
-
+        (_,vitesseAng) = self.robot.calculer_vitesse()
+        self.robot.angle_parcouru += vitesseAng * 0.1
+        
     def avancer(self):
         """fait avncer le robot"""
         self.robot.aller_en_avant()
@@ -61,9 +53,9 @@ class Adapter:
         """ Fait tourner le robot à une vitesse angulaire donne au proxy
         """
         if self.angle_parcouru >= 0:
-            self.robot.set_vitesse_roues(self.robot.vitesse_roue_gauche,-self.robot.vitesse_roue_droite)
+            self.robot.set_vitesse_roues(-self.robot.vitesse_roue_gauche,self.robot.vitesse_roue_droite)
         else:
-            self.robot.set_vitesse_roues(-self.robot.vitesse_roue_gauche,self.robot.vitesse_roue_droite)  
+            self.robot.set_vitesse_roues(self.robot.vitesse_roue_gauche,-self.robot.vitesse_roue_droite)  
 
     def stop(self):
         """ Arrête le robot proxy"""
