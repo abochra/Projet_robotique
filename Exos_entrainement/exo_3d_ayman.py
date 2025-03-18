@@ -32,6 +32,20 @@ obstacle_id = p.createMultiBody(
     basePosition=[0, 0, 0.3]
 )
 
+# 3 - Ajout d'une caméra virtuelle
+def get_camera_image():
+    width, height = 320, 240
+    view_matrix = p.computeViewMatrix(
+        cameraEyePosition=[-3, 0, 1],  # Position de la caméra
+        cameraTargetPosition=[0, 0, 0.3],  # Point de visée
+        cameraUpVector=[0, 0, 1]
+    )
+    projection_matrix = p.computeProjectionMatrixFOV(
+        fov=60, aspect=width / height, nearVal=0.1, farVal=3.0
+    )
+    _, _, rgb_img, _, _ = p.getCameraImage(width, height, view_matrix, projection_matrix)
+    return np.array(rgb_img)
+
 # Attendre que PyBullet stabilise la simulation
 time.sleep(1)
 
