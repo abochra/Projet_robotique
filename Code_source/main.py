@@ -15,12 +15,13 @@ obstacles = [
     Obstacle((400, 400), 50, 'O')
 ]
 environnement = Environment(1000, 1000, obstacles)
-robot = Robot(400, 300)
+robot = Robot(150, 300)
 adapter = Adapter(robot,environnement,5)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(50, 5, adapter)
+    StrategieAvance(50, 10, adapter),
+    StrategieArretOb(50,10,adapter)
    
 ]
 

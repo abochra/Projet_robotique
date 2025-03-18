@@ -37,7 +37,8 @@ class Adapter:
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         (vitesseLin,_) = self.robot.calculer_vitesse()
-        self.robot.distance_parcourue += vitesseLin * 0.1
+        self.distance_parcourue += vitesseLin * 0.1
+        print("-----------------------------",self.distance_parcourue)
 
     def maj_angle(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)

@@ -69,7 +69,7 @@ class StrategieAvance():
         """
         self.actif = False
         self.distance = distance
-        self.d_arret = 30
+        self.d_arret = 45
         self.vitesse = vitesse
         self.adapter = adapter
 
@@ -114,7 +114,7 @@ class StrategieArretOb():
         self.dist = dist
         self.vitesse = vitesse
         self.adapter = adapter
-        self.d_arret = 30  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
+        self.d_arret = 45  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
            
     def mise_a_jour(self):
         """Mise a jour de la strategie pour que le robot avance 
