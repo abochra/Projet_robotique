@@ -20,3 +20,14 @@ sphere_id = p.createMultiBody(
     baseVisualShapeIndex=p.createVisualShape(p.GEOM_SPHERE, radius=sphere_radius, rgbaColor=[1, 0, 0, 1]),
     basePosition=start_position
 )
+
+# 2 - Création d'un robot et d'un obstacle
+robot_start_pos = [-2, 0, 0.1]  # Le robot commence à gauche sur l'axe X
+robot_id = p.loadURDF("r2d2.urdf", basePosition=robot_start_pos)
+
+obstacle_id = p.createMultiBody(
+    baseMass=0,
+    baseCollisionShapeIndex=p.createCollisionShape(p.GEOM_BOX, halfExtents=[0.3, 0.3, 0.3]),
+    baseVisualShapeIndex=p.createVisualShape(p.GEOM_BOX, halfExtents=[0.3, 0.3, 0.3], rgbaColor=[0, 0, 1, 1]),
+    basePosition=[0, 0, 0.3]
+)
