@@ -19,8 +19,15 @@ robot = Robot(400, 300)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(100, 5, robot, environnement),
+    StrategieAvance(15, 5, robot, environnement),
     StrategieTourne(90, 15, robot),#plus on augmente dps le plus on peut avoir une marge d'erreur dans l'orintation de robot apres tourner
+    StrategieAvance(15, 5, robot, environnement),
+    StrategieTourne(90, 15, robot),
+    StrategieAvance(15, 5, robot, environnement),
+    StrategieTourne(90, 15, robot),
+    StrategieAvance(15, 5, robot, environnement),
+    StrategieTourne(90, 15, robot),
+    StrategieAvance(15, 5, robot, environnement),
     #StrategieTraceCarre,
     StrategieArretOb(20, 5, robot, environnement)
 ]

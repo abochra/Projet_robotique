@@ -193,7 +193,7 @@ class StrategieTourne():
         Si c'est le cas, arrête le robot et retourne True."""
         if abs(self.robot.angle_parcouru) >= abs(self.angle):
             self.robot.set_vitesse_roues(0, 0)
-            self.robot.orientation = self.robot.angle_parcouru
+            self.robot.orientation += self.robot.angle_parcouru
             self.robot.angle_parcouru = 0
             self.actif = False
             return True
