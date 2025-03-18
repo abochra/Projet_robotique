@@ -31,3 +31,11 @@ obstacle_id = p.createMultiBody(
     baseVisualShapeIndex=p.createVisualShape(p.GEOM_BOX, halfExtents=[0.3, 0.3, 0.3], rgbaColor=[0, 0, 1, 1]),
     basePosition=[0, 0, 0.3]
 )
+
+# Attendre que PyBullet stabilise la simulation
+time.sleep(1)
+
+# Maintenir la simulation ouverte
+while True:
+    p.stepSimulation()
+    time.sleep(0.1)
