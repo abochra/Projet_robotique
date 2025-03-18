@@ -60,7 +60,7 @@ class Controller(Thread):
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse,robot,environnement):
+    def __init__(self, distance, vitesse,adapter):
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -71,9 +71,8 @@ class StrategieAvance():
         self.distance = distance
         self.d_arret = 30
         self.vitesse = vitesse
-        self.robot = robot
-        self.environnement = environnement
-
+        self.adapter = adapter
+        
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if self.actif:

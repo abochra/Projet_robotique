@@ -62,7 +62,7 @@ class Adapter:
     def avancer(self):
         """fait avncer le robot"""
         self.robot.aller_en_avant()
-        
+
     def tourner(self):
         """ Fait tourner le robot à une vitesse angulaire donne au proxy
         """
@@ -81,7 +81,7 @@ class Adapter:
         :dpsD: 
         """
         self.robot.set_vitesse_roues(dps1,dps2)
-        self.maj()
+        #self.maj()
 
     def reinit_dist(self): 
         """ réinitialiser la distance parcourue par le adapter robot
