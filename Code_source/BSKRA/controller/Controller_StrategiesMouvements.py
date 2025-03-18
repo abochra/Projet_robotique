@@ -72,16 +72,15 @@ class StrategieAvance():
         self.d_arret = 30
         self.vitesse = vitesse
         self.adapter = adapter
-        
+
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if self.actif:
-            self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
-            (vitesseLin,_) = self.robot.calculer_vitesse()
-            self.robot.distance_parcourue += vitesseLin * 0.1
-            print(f"distane {self.robot.distance_parcourue } seuil {self.distance}")
-            self.robot.aller_en_avant()
-            if self.robot.distance_parcourue >= self.distance or self.environnement.detecter_approche_obstacle(self.robot,self.d_arret) :
+            self.adapter.set_vitesse(self.vitesse, self.vitesse)
+            self.adapter.maj_distance()
+            print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
+            self.adapter.avancer()
+            if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret) :
                 self.arret()
 
 
