@@ -36,15 +36,8 @@ class Adapter:
     def maj_distance(self):
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
-        tps0 = time.time() # maintenant (moment ou fonct appelee)
-        if self.tps_maj == 0: # si c la 1ere maj
-            self.tps_maj = tps0 # va contenir le temps du dernier appel de maj
-            # pas de maj car faut un tmp de ref pour le calcul
-        else:
-            v_angD, v_angG = self.robot.vitesse_droite, self.robot.vitesse_gauche
-            tps_ecoule = tps0 - self.tps_maj
-            dist = self.rayon_roue * tps_ecoule * (v_angD + v_angG) / 2 # distc parcourue en fct du tps ecoule de la vitesse moy et du rayon de la roue
-            self.distance_parcourue += dist
+        (vitesseLin,_) = self.robot.calculer_vitesse()
+        self.robot.distance_parcourue += vitesseLin * 0.1
 
     def maj_angle(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)
