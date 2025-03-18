@@ -103,19 +103,17 @@ class StrategieAvance():
 
 
 class StrategieArretOb():
-    def __init__(self, dist, vitesse, robot,environnement):
+    def __init__(self, dist, vitesse, adapter):
         """Constructeur de la strategie pour s'arreter a un obstacle/mur
         Initialise la distance, la vitesse et le robot
         :dist: distance a parcourir au max
         :vitesse: vitesse des roues 
         :robot: objet associe
         """
-        self.actif = False ##
+        self.actif = False 
         self.dist = dist
         self.vitesse = vitesse
-        self.robot = robot
-        self.environnement = environnement
-        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+        self.adapter = adapter
         self.d_arret = 30  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
            
     def mise_a_jour(self):
