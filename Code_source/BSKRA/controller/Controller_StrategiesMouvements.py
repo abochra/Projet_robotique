@@ -86,19 +86,18 @@ class StrategieAvance():
 
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible et arrête le robot."""
-        print(f"distane {self.robot.distance_parcourue } seuil {self.distance}")
-        if self.robot.distance_parcourue >= self.distance or self.environnement.detecter_approche_obstacle(self.robot,self.d_arret):
-            self.robot.set_vitesse_roues(0, 0)
-            self.robot.distance_parcourue = 0
+        print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
+        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret):
+            self.adapter.stop()
+            self.adapter.reinit_dist()
             self.actif = False
             return True
         return False
     
     def start(self):
         """Lance la stratégie."""
-        self.robot.distance_parcourue = 0
-        self.robot.angle_parcouru = 0
-        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
+        self.adapter.reinit()
+        self.adapter.set_vitesse(self.vitesse, self.vitesse)
         self.actif = True
 
 
