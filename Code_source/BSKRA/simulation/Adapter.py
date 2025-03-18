@@ -59,6 +59,10 @@ class Adapter:
             rayon = self.ecart_roue / 2 # a voir !!
             self.angle_parcouru += (tps_ecoule * (v_angD - v_angG) * rayon / self.ecart_roue) * 180 / math.pi # angle de rotation en degre
 
+    def avancer(self):
+        """fait avncer le robot"""
+        self.robot.aller_en_avant()
+        
     def tourner(self):
         """ Fait tourner le robot à une vitesse angulaire donne au proxy
         """
