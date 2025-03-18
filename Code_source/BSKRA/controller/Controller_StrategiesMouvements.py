@@ -119,12 +119,11 @@ class StrategieArretOb():
     def mise_a_jour(self):
         """Mise a jour de la strategie pour que le robot avance 
         """
-        self.robot.set_vitesse_roues(self.vitesse, self.vitesse)
-        (vitesseLin,_) = self.robot.calculer_vitesse()
-        self.robot.distance_parcourue += vitesseLin * 0.1
-        print(f"distane {self.robot.distance_parcourue } seuil {self.dist}")
-        self.robot.aller_en_avant()
-        if self.environnement.detecter_approche_obstacle(self.robot,self.d_arret):
+        self.adapter.set_vitesse(self.vitesse, self.vitesse)
+        self.adapter.maj_distance()
+        print(f"distane {self.adapter.distance_parcourue } seuil {self.dist}")
+        self.adapter.avancer()
+        if self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret):
             self.arret()
 
     def arret(self):
@@ -134,10 +133,9 @@ class StrategieArretOb():
         fois le rayon de la roue. 
         Si l'une de ces conditions : arrête le robot et retourne True
         """
-        if self.environnement.detecter_approche_obstacle(self.robot,self.d_arret):
-            self.robot.distance_parcourue = 0
-            self.robot.angle_parcouru = 0
-            self.robot.set_vitesse_roues(0, 0)
+        if self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret):
+            self.adapter.stop()
+            self.adapter.reinit()
             self.actif = False
             return True
         return False
