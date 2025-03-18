@@ -1,0 +1,21 @@
+EXERCICE pyBullet:
+
+1/Création d’un environnement PyBullet
+
+Créer une scène simple avec un sol et une sphere. La sphère être mis en hauteur et tombé (donc subit la gravité.
+
+2/Déplacer un robot
+
+Créer une scène simple avec un sol et un robot et un obstacle.
+
+faire déplacer le robot avec la méthode (1 ou 2) et 3
+
+3/
+
+Ajouter une caméra virtuelle à la simulation
+
+
+4/BONUS
+Créer un obstacle (cube ou sphère) devant le robot
+Utiliser la caméra virtuelle pour détecter l'obstacle (par exemple via couleur)
+Arrêter le robot si un obstacle est présent
