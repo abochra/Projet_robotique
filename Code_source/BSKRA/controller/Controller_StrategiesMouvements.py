@@ -168,14 +168,10 @@ class StrategieTourne():
         """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération."""
         if self.actif:
-            if (self.angle >= 0):
-                self.robot.set_vitesse_roues(-self.dps, self.dps) #tourner en sens direct 
-            else:
-                self.robot.set_vitesse_roues(self.dps, -self.dps) #tourner en sens inverse
-            (_,vitesseAng) = self.robot.calculer_vitesse()
-            self.robot.angle_parcouru += vitesseAng * 0.1
-            print(f"Angle parcouru : {self.robot.angle_parcouru}, Angle cible : {self.angle}, Vitesse angulaire : {vitesseAng}")
-            if abs(self.robot.angle_parcouru) >= abs(self.angle):
+            self.adapter.tourner()
+            self.adapter.maj_angle()
+            print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
+            if abs(self.adapter.angle_parcouru) >= abs(self.angle):
                 self.arret()
 
 

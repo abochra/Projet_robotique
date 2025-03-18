@@ -43,8 +43,8 @@ class Adapter:
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
         (_,vitesseAng) = self.robot.calculer_vitesse()
-        self.robot.angle_parcouru += vitesseAng * 0.1
-        
+        self.angle_parcouru += vitesseAng * 0.1
+
     def avancer(self):
         """fait avncer le robot"""
         self.robot.aller_en_avant()
