@@ -12,6 +12,8 @@ from BSKRA.controller.Controller_StrategiesMouvements import Controller, Strateg
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
 
+
+
 class Simulation3D:
     def __init__(self):
         """Initialise l'affichage PyBullet avec un robot et des obstacles."""
