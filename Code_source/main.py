@@ -2,7 +2,7 @@ import threading
 import pygame
 import math
 import time
-from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur
+from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur, Adapter
 from BSKRA.controller import Controller
 from BSKRA.controller import StrategieBoucle, StrategieSeq
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
@@ -16,25 +16,17 @@ obstacles = [
 ]
 environnement = Environment(1000, 1000, obstacles)
 robot = Robot(400, 300)
+adapter = Adapter(robot,environnement,5)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(15, 5, robot, environnement),
-    StrategieTourne(90, 15, robot),#plus on augmente dps le plus on peut avoir une marge d'erreur dans l'orintation de robot apres tourner
-    StrategieAvance(15, 5, robot, environnement),
-    StrategieTourne(90, 15, robot),
-    StrategieAvance(15, 5, robot, environnement),
-    StrategieTourne(90, 15, robot),
-    StrategieAvance(15, 5, robot, environnement),
-    StrategieTourne(90, 15, robot),
-    StrategieAvance(15, 5, robot, environnement),
-    #StrategieTraceCarre,
-    StrategieArretOb(20, 5, robot, environnement)
+    StrategieAvance(50, 5, adapter)
+   
 ]
 
 # Création du contrôleur avec la liste de stratégies
 controller = Controller(strategies)
-simulation = Simulateur(robot, controller, horloge)
+simulation = Simulateur(adapter, controller)
 
 # Initialisation de Pygame et de l'affichage
 pygame.init()
