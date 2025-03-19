@@ -24,15 +24,16 @@ class Controller(Thread):
     def arret(self):
         """ Vérifie si toutes les stratégies sont terminées """
         return self.comd_cour >= len(self.strategie)
-    def main_c(self):
+
+    def main(self):
         """ le main du controleur """
         if not self.arret() : 
             while self.actif:
                 if not self.strategie[self.comd_cour].arret():
                     self.strategie[self.comd_cour].mise_a_jour()
                 else:
-                    self.comd_cour = 0
-                    self.strategie[self.comd_cour].adapter.set_vitesse(0)
+                    self.comd_cour += 1
+                    self.strategie[self.comd_cour].adapter.set_vitesse(0, 0)
                     self.strategie[self.comd_cour].adapter.actif = False
     def ajout_commandes(self,cmd):
         """ Ajout d'une commande à la liste strategies"""
@@ -74,7 +75,7 @@ class Controller(Thread):
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse, adapter):
+    def __init__(self, distance, vitesse, adapter): # enlever la vitesse 
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -83,15 +84,24 @@ class StrategieAvance():
         """
         self.actif = False
         self.distance = distance
-        self.d_arret = 45
         self.vitesse = vitesse
+        self.d_parcouru = 0
         self.adapter = adapter
+
+        self.d_arret = 45  # a enlever ?
+
+    def start(self):
+        """Lance la stratégie."""
+        self.actif = True
+        self.d_parcouru = 0
+        self.adapter.set_vitesse(self.vitesse, self.vitesse)
+        self.adapter.reinit()
 
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
-        if self.actif:
+        if not self.arret():
             self.adapter.set_vitesse(self.vitesse, self.vitesse)
-            print(f"distance {self.adapter.distance_parcourue } seuil {self.distance}")
+            #print(f"distance {self.adapter.distance_parcourue } seuil {self.distance}")
             self.adapter.avancer()
             #self.adapter.maj_dist()
             if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret) :
@@ -108,11 +118,7 @@ class StrategieAvance():
             return True
         return False
     
-    def start(self):
-        """Lance la stratégie."""
-        self.adapter.reinit()
-        self.adapter.set_vitesse(self.vitesse, self.vitesse)
-        self.actif = True
+
 
 
 

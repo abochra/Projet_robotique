@@ -14,6 +14,8 @@ class Robot:
             :capteur: Capteur de distance
         """
 
+        self.control = False # Pour savoir si le robot est gere par le controlleur TEST 
+
         self.x = x
         self.y = y 
         self.orientation = orientation  
