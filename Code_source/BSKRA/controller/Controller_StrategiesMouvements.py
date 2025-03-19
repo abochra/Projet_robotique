@@ -48,7 +48,7 @@ class Controller(Thread):
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse, adapter): # enlever la vitesse ? Constante ? 
+    def __init__(self, distance, adapter): # enlever la vitesse ? Constante ? 
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -60,15 +60,14 @@ class StrategieAvance():
         self.d_parcouru = 0
         self.adapter = adapter
 
-        self.d_arret = 45  # a enlever ?
-        self.vitesse = vitesse
+        self.d_arret = 45 
+
 
     def start(self):
         """Lance la stratégie."""
         self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
 
         self.d_parcouru = 0
-        self.adapter.set_vitesse(self.vitesse, self.vitesse)
         self.adapter.reinit()
 
     def mise_a_jour(self):
@@ -85,7 +84,7 @@ class StrategieAvance():
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible et arrête le robot."""
         print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
-        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret):
+        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
             self.adapter.stop()
             self.adapter.reinit_dist()
             self.actif = False
@@ -94,10 +93,8 @@ class StrategieAvance():
     
 
 
-
-
 class StrategieArretOb():
-    def __init__(self, dist, vitesse, adapter):
+    def __init__(self, dist, adapter):
         """Constructeur de la strategie pour s'arreter a un obstacle/mur
         Initialise la distance, la vitesse et le robot
         :dist: distance a parcourir au max
@@ -106,10 +103,16 @@ class StrategieArretOb():
         """
         self.actif = False 
         self.dist = dist
-        self.vitesse = vitesse
+    
         self.adapter = adapter
         self.d_arret = 45  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
            
+    def start(self): 
+        """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
+        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
+        self.adapter.reinit()
+        self.actif = True  # La stratégie est maintenant active
+
     def mise_a_jour(self):
         """Mise a jour de la strategie pour que le robot avance 
         """
@@ -134,11 +137,7 @@ class StrategieArretOb():
         return False
 
 
-    def start(self): 
-        """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
-        self.adapter.reinit()
-        self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Redémarrer le robot avec la vitesse donnée
-        self.actif = True  # La stratégie est maintenant active
+    
 
     
 
