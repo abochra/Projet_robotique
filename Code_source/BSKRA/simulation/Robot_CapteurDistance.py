@@ -19,11 +19,14 @@ class Robot:
         self.x = x
         self.y = y 
         self.orientation = orientation  
-        self.vitesse_roue_gauche = 300 * (1/60)  # en cm/frame
-        self.vitesse_roue_droite = 300 * (1/60)   # en cm/frame
+        self.vitesse_roue_gauche = 0  # angulaire
+        self.vitesse_roue_droite = 0   # angulaire
+
         self.ecart_roue = 0.5  # distance entre les roues (cm)
         self.rayon_roue = 1 # rayon des roues : elles ont le meme
+
         self.capteur = CapteurDistance(self)  # Association avec un capteur de distance
+
         self.distance_parcourue = 0
         self.angle_parcouru = 0
 
@@ -67,17 +70,6 @@ class Robot:
         self.x = new_x
         self.y = new_y
 
-    def mise_a_jour_position(self, environnement):
-        """Mise à jour continue de la position du robot, 
-         en temps réel : robot se déplace en continu en fonction 
-         de ses vitesses actuelles, comme un moteur
-        + surveille ses interactions avec l'environnement
-        :environnement: dans lequel on se place
-        """
-        while True: # Boucle de contrôle continu
-            self.aller_en_avant(environnement)  # Déplace le robot
-            time.sleep(0.1)  # intervalles reguliers 
-                            #Attente avant la prochaine mise à jour
     
     def compteur_de_vitesse(self, ancienne_position, ancien_temps):
         """Calculer la vitesse du robot.
@@ -85,6 +77,7 @@ class Robot:
         :ancienne_position: coordonnées (x,y) de la position antérieure du robot
         :ancien_temps: temps associé à l'ancienne position du robot 
         """
+        #affichage
         # Calculer la distance parcourue
 
         distance = math.sqrt((self.x - ancienne_position[0]) ** 2 + (self.y - ancienne_position[1]) ** 2)

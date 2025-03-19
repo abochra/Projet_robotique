@@ -8,17 +8,43 @@ class Adapter:
         self.robot = robot
         self.environment = environment
 
-        self.distance_parcourue = 0  # Distance totale parcourue
+        self.distance_parcourue = 0  # Distance totale parcourue, elle est mise a jour dans la fonction maj 
         self.angle_parcouru = 0      # Angle total parcouru
         self.tps_maj = 0             # Dernière mise à jour du temps
+
+        self.x_prec = self.robot.x
+        self.y_prec = self.robot.y
+
+        self.or_prec = self.robot.orientation
+
         self.actif = True
+
+
 
     def set_vitesse(self, v_gauche, v_droite):
         """Définit les vitesses des deux roues"""
         self.robot.set_vitesse_roues(v_gauche, v_droite)
 
+    def tourner(self):
+        """Fait tourner le robot sur place à une vitesse donnée"""
+        self.set_vitesse(-self.robot.vitesse_roue_gauche, self.robot.vitesse_roue_droite)
 
+    def get_dist_obstacle(self):
+        """Renvoie la distance à l'obstacle le plus proche détecté par le capteur"""
+        _, _, dist = self.robot.capteur.detecter_obstacle(self.environment) # on prend la distance a l'obstacle 
+        return dist
 
+    def get_distance_parcourue(self):
+        """Retourne la distance totale parcourue""" 
+        
+        return self.distance_parcourue
+    
+    def get_angle_parcouru(self):
+        """Retourne l'angle total parcouru"""
+
+        return self.angle_parcouru
+
+    
     def maj(self):
         """Mise à jour de la distance et de l'angle parcourus"""
         tps0 = time.time()
@@ -40,10 +66,7 @@ class Adapter:
         delta_angle = (tps_ecoule * (v_droite - v_gauche) * self.robot.rayon_roue) / self.robot.ecart_roue
         self.angle_parcouru += math.degrees(delta_angle)
 
-    def tourner(self, vitesse_rotation):
-        """Fait tourner le robot sur place à une vitesse donnée"""
-        self.robot.set_vitesse_roues(-vitesse_rotation, vitesse_rotation)
-
+    
     def stop(self):
         """Arrête le robot"""
         self.robot.set_vitesse_roues(0, 0)
@@ -61,19 +84,11 @@ class Adapter:
         self.reinit_angle()
         self.reinit_dist()
 
-    def get_dist_obstacle(self):
-        """Renvoie la distance à l'obstacle le plus proche détecté par le capteur"""
-        _, _, dist = self.robot.capteur.detecter_obstacle(self.environment)
-        return dist
 
     def avancer(self):
         """Fait avancer le robot selon sa vitesse"""
         self.robot.aller_en_avant()
 
-    def get_distance_parcourue(self):
-        """Retourne la distance totale parcourue"""
-        return self.distance_parcourue
+   
 
-    def get_angle_parcouru(self):
-        """Retourne l'angle total parcouru"""
-        return self.angle_parcouru
+    

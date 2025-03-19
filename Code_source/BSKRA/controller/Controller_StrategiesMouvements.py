@@ -43,44 +43,8 @@ class Controller(Thread):
     def ajout_commandes(self,cmd):
         """ Ajout d'une commande à la liste strategies"""
         self.strategie.append(cmd)
-
-    def run(self): 
-        """lance une strategie de la liste"""
-        #mettre un while avec sleep sou un if ?? 
-        if not self.strategie[self.comd_cour].adapter.actif : # si ul'adapter est deja run avec une strategie on ne peut pas run encore une fois 
-            self.strategie[self.comd_cour].start()
-            
-
-
-
-
-
-
-    #enlever ? 
-    def update(self):
-        """ Parcourt liste de commandes + exec une par une """
-
-        if not self.strategie or self.arret():  # Si aucune commande ou si c la fin des commandes
-            self.actif = False
-            return
         
-        if self.comd_cour < len(self.strategie):
-            print(f"commande {self.comd_cour}: actif = {self.strategie[self.comd_cour].actif}")
-            if not self.strategie[self.comd_cour].actif:
-                print(f"demarrage de la strategie {self.comd_cour}")
-                self.strategie[self.comd_cour].start()
-
-
-        if self.comd_cour < len(self.strategie):  # Vérifie pour éviter les erreurs d'index
-            self.strategie[self.comd_cour].mise_a_jour()
-            if not self.strategie[self.comd_cour].actif:
-                self.strategie[self.comd_cour].arret()
-                self.comd_cour += 1 
-    
-     
-
-
-        
+       
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
