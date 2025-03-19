@@ -36,14 +36,14 @@ class Adapter:
 
     def get_distance_parcourue(self):
         """Retourne la distance totale parcourue""" 
-        self.distance_parcourue += sqrt((self.robot.x - x_prec)**2 + (self.robot.y - y_prec)**2)
+        self.distance_parcourue += math.sqrt((self.robot.x - self.x_prec)**2 + (self.robot.y - self.y_prec)**2)
         return self.distance_parcourue
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
-        angle_prec = math.atan2(y_prec, x_prec)
-        angle_actu = math.atan2(robot.self.y, robot.self.x)
-        d_angle = angle_actu - angle-prec
+        angle_prec = math.atan2(self.y_prec, self.x_prec)
+        angle_actu = math.atan2(self.robot.y, self.robot.x)
+        d_angle = angle_actu - angle_prec
         self.angle_parcouru += (d_angle + math.pi) % (2 * math.pi) - math.pi #normalisation 
         return self.angle_parcouru
 
