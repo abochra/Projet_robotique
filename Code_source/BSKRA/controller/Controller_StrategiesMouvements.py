@@ -23,21 +23,35 @@ class Controller(Thread):
 
     def arret(self):
         """ Vérifie si toutes les stratégies sont terminées """
-        return self.comd_cour >= len(self.strategie)
+        if self.comd_cour >= len(self.strategie) : 
+            self.actif = False 
+            return True #est arrete
+        else: 
+            return False 
 
     def main(self):
         """ le main du controleur """
-        if not self.arret() : 
-            while self.actif:
+        if self.actif : 
+            while not self.arret():
                 if not self.strategie[self.comd_cour].arret():
                     self.strategie[self.comd_cour].mise_a_jour()
                 else:
                     self.comd_cour += 1
                     self.strategie[self.comd_cour].adapter.set_vitesse(0, 0)
                     self.strategie[self.comd_cour].adapter.actif = False
+
     def ajout_commandes(self,cmd):
         """ Ajout d'une commande à la liste strategies"""
         self.strategie.append(cmd)
+
+    def run(self): 
+        """lance une strategie de la liste"""
+        if not self.strategie[self.comd_cour].adapter.actif : # si ul'adapter est deja run avec une strategie on ne peut pas run encore une fois 
+            self.strategie[self.comd_cour].start()
+            
+
+
+
 
 
 
@@ -61,13 +75,7 @@ class Controller(Thread):
             if not self.strategie[self.comd_cour].actif:
                 self.strategie[self.comd_cour].arret()
                 self.comd_cour += 1 
-    def run(self):
-        """  execute les commandes en boucle 
-        """
-        while self.actif:
-            self.update()
-            time.sleep(0.1) 
-
+    
      
 
 
@@ -82,13 +90,13 @@ class StrategieAvance():
         :vitesse: des roues
         :robot: objet associé
         """
-        self.actif = False
+        #self.actif = False
         self.distance = distance
-        self.vitesse = vitesse
         self.d_parcouru = 0
         self.adapter = adapter
 
         self.d_arret = 45  # a enlever ?
+        self.vitesse = vitesse
 
     def start(self):
         """Lance la stratégie."""

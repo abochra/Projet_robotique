@@ -11,7 +11,7 @@ class Adapter:
         self.distance_parcourue = 0  # Distance totale parcourue
         self.angle_parcouru = 0      # Angle total parcouru
         self.tps_maj = 0             # Dernière mise à jour du temps
-        self.actif = False
+        self.actif = True
 
     def set_vitesse(self, v_gauche, v_droite):
         """Définit les vitesses des deux roues"""
