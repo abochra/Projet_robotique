@@ -2,4 +2,3 @@ from .Controller_StrategiesMouvements import Controller, StrategieAvance, Strate
 from .StrategieSeq import StrategieSeq
 from .StrategieBoucle import StrategieBoucle
 from .StrategieCondition import StrategieCondition
-from .StrategieSuiviParcours import StrategieSuiviParcours
