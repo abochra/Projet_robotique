@@ -1,6 +1,6 @@
 import time
 
-from threading import Thread # gere les actions du robot de maniere concurrente
+#from threading import Thread # gere les actions du robot de maniere concurrente
 
 # le controller recoit les actions: cerveau derriere les interactions utilisateur, permet
 # communication efficace et fluide entre les donnees et l'interface 
@@ -9,7 +9,7 @@ from threading import Thread # gere les actions du robot de maniere concurrente
 
 # pas de robot c l'adapter qui ft le lien entre les 2
 
-class Controller(Thread):
+class Controller():
         # constructeur du controller
         # Gère l'implémentation active du robot
     def __init__(self, strats):
