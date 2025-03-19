@@ -6,8 +6,7 @@ class AdapterReel:
     Classe AdapterReel pour interfacer le mockup du vrai robot physique.
 
     Constructeur du robot réel 
-        :robot: objet Robot 
-        :env: objet Environment
+        :robot: objet Robot
         
     """
 
@@ -17,15 +16,9 @@ class AdapterReel:
         self.distance_parcourue = 0
         self.angle_parcouru = 0
 
-
     # Fonctions de test du mockup qui utilisent les fonctions du robot réel
-    def maj(self):
-        """ mise à jour du robot (adapter)
-        """
-        self.maj_distance()
-        self.maj_angle()
 
-    def maj_distance(self):
+    def get_distance_parcourue(self):
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de la distance
@@ -33,11 +26,11 @@ class AdapterReel:
         self.distance_parcourue = (positions[0] + positions[1]) / 2
         print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
 
-    def maj_angle(self):
+    def get_angle_parcouru(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de l'angle
-        positions = self.robotget_motor_position()
+        positions = self.robot.get_motor_position()
         self.angle_parcouru = (positions[0] - positions[1]) / 2
         print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
 
@@ -82,65 +75,3 @@ class AdapterReel:
         self.reinit_angle()
         self.reinit_dist()
         print("Mockup: Réinitialisation complète.")
-
-    def get_voltage(self):
-        """
-        Récupère l'état des batteries.
-        """
-        return self.robot.get_voltage()
-    
-    def get_distance(self):
-        """
-        Récupère la distance à l'objet le plus proche.
-        """
-        return self.robot.get_distance()
-    
-    def get_image(self):
-        """
-        Récupère l'image de la caméra.
-        """
-        return self.robot.get_image()   
-    
-    def set_led(self,led, r, g, b):
-        """
-        Donne la couleur (r, g, b) à une led.
-
-        Paramètres:
-        -----------
-        led : str
-            La led à contrôler.
-        r : int
-            Valeur rouge.
-        g : int
-            Valeur verte.
-        b : int
-            Valeur bleue.
-        """
-        self.robot.set_led(led, r, g, b)
-
-    def offset_motor_encoder(self, port, offset):
-        """
-        Fixe l'offset d'un moteur.
-
-        Paramètres:
-        -----------
-        port : str
-            Le port du moteur.
-        offset : int
-            L'offset à fixer.
-        """
-        self.robot.offset_motor_encoder(port, offset)
-
-    def servo_rotate(self, port, angle):
-        """
-        Tourne la tête du robot.
-
-        Paramètres:
-        -----------
-        port : str
-            Le port du servo.
-        angle : int
-            L'angle de rotation.
-        """       
-        self.robot.servo_rotate(port, angle)
-
