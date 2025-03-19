@@ -36,7 +36,7 @@ class Adapter:
 
     def get_distance_parcourue(self):
         """Retourne la distance totale parcourue""" 
-        
+        self.distance_parcourue += sqrt((self.robot.x - x_prec)**2 + (self.robot.y - y_prec)**2)
         return self.distance_parcourue
     
     def get_angle_parcouru(self):
