@@ -9,7 +9,7 @@ class Adapter:
         self.environment = environment
 
         self.distance_parcourue = 0  # Distance totale parcourue, elle est mise a jour dans la fonction maj 
-        self.angle_parcouru = 0      # Angle total parcouru
+        self.angle_parcouru = 0      # RADIAN Angle total parcouru
         self.tps_maj = 0             # Dernière mise à jour du temps
 
         self.x_prec = self.robot.x
@@ -43,7 +43,8 @@ class Adapter:
         """Retourne l'angle total parcouru"""
         angle_prec = math.atan2(y_prec, x_prec)
         angle_actu = math.atan2(robot.self.y, robot.self.x)
-        self.angle_parcouru += (angle_actu - angle-prec)
+        d_angle = angle_actu - angle-prec
+        self.angle_parcouru += (d_angle + math.pi) % (2 * math.pi) - math.pi #normalisation 
         return self.angle_parcouru
 
     
