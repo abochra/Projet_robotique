@@ -46,6 +46,7 @@ class Controller(Thread):
 
     def run(self): 
         """lance une strategie de la liste"""
+        #mettre un while avec sleep sou un if ?? 
         if not self.strategie[self.comd_cour].adapter.actif : # si ul'adapter est deja run avec une strategie on ne peut pas run encore une fois 
             self.strategie[self.comd_cour].start()
             
@@ -83,7 +84,7 @@ class Controller(Thread):
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse, adapter): # enlever la vitesse 
+    def __init__(self, distance, vitesse, adapter): # enlever la vitesse ? Constante ? 
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -100,7 +101,8 @@ class StrategieAvance():
 
     def start(self):
         """Lance la stratégie."""
-        self.actif = True
+        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
+
         self.d_parcouru = 0
         self.adapter.set_vitesse(self.vitesse, self.vitesse)
         self.adapter.reinit()
