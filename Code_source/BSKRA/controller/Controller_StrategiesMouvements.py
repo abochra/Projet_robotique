@@ -76,20 +76,19 @@ class StrategieAvance():
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if self.actif:
+            print(f"Avance : Distance parcourue = {self.adapter.distance_parcourue}, Distance cible = {self.distance}")
             self.adapter.set_vitesse(self.vitesse, self.vitesse)
             self.adapter.maj_distance()
-            print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
             self.adapter.avancer()
-            if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret) :
+            if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
                 self.arret()
 
 
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible et arrête le robot."""
-        print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
-        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret):
+        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
             self.adapter.stop()
-            self.adapter.reinit_dist()
+            self.adapter.reinit_dist()  # Réinitialise la distance parcourue
             self.actif = False
             return True
         return False
@@ -177,12 +176,11 @@ class StrategieTourne():
 
 
     def arret(self):
-        """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
-        Si c'est le cas, arrête le robot et retourne True."""
+        """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu."""
         if abs(self.adapter.angle_parcouru) >= abs(self.angle):
             self.adapter.stop()
-            self.adapter.robot.orientation += self.adapter.angle_parcouru
-            self.adapter.reinit_angle()
+            self.adapter.robot.orientation += self.adapter.angle_parcouru  # Met à jour l'orientation
+            self.adapter.reinit_angle()  # Réinitialise l'angle parcouru
             self.actif = False
             return True
         return False
