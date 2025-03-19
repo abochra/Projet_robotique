@@ -1,4 +1,4 @@
-from .simulation import Robot, Environment, Obstacle, Horloge, CapteurDistance
+from .simulation import Robot, Environment, Obstacle, Horloge, CapteurDistance, AdapterReel, AdapterSimule
 from .interface import update
 from .controller import Controller, StrategieArretOb, StrategieAvance, StrategieSeq, StrategieTourne, StrategieCondition, StrategieBoucle
 
