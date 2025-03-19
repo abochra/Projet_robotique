@@ -21,6 +21,26 @@ class Controller(Thread):
         self.strategie = strats # liste strats
         self.comd_cour = 0 # indice commande courante que le controller est en train de realiser 
 
+    def arret(self):
+        """ Vérifie si toutes les stratégies sont terminées """
+        return self.comd_cour >= len(self.strategie)
+    def main_c(self):
+        """ le main du controleur """
+        if not self.arret() : 
+            while self.actif:
+                if not self.strategie[self.comd_cour].arret():
+                    self.strategie[self.comd_cour].mise_a_jour()
+                else:
+                    self.comd_cour = 0
+                    self.strategie[self.comd_cour].adapter.set_vitesse(0)
+                    self.strategie[self.comd_cour].adapter.actif = False
+    def ajout_commandes(self,cmd):
+        """ Ajout d'une commande à la liste strategies"""
+        self.strategie.append(cmd)
+
+
+
+    #enlever ? 
     def update(self):
         """ Parcourt liste de commandes + exec une par une """
 
@@ -40,7 +60,6 @@ class Controller(Thread):
             if not self.strategie[self.comd_cour].actif:
                 self.strategie[self.comd_cour].arret()
                 self.comd_cour += 1 
-    
     def run(self):
         """  execute les commandes en boucle 
         """
@@ -48,19 +67,14 @@ class Controller(Thread):
             self.update()
             time.sleep(0.1) 
 
-    def arret(self):
-        """ Vérifie si toutes les stratégies sont terminées """
-        return self.comd_cour >= len(self.strategie) 
+     
 
-    def ajout_commandes(self,cmd):
-        """ Ajout d'une commande à la liste strategies"""
-        self.strategie.append(cmd)
 
         
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse, adapter : Adapter):
+    def __init__(self, distance, vitesse, adapter):
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
