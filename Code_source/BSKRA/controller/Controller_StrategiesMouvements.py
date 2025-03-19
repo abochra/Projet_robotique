@@ -60,7 +60,7 @@ class Controller(Thread):
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse,adapter):
+    def __init__(self, distance, vitesse, adapter : Adapter):
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -77,9 +77,9 @@ class StrategieAvance():
         """Met à jour la position du robot en avançant."""
         if self.actif:
             self.adapter.set_vitesse(self.vitesse, self.vitesse)
-            self.adapter.maj_distance()
-            print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
+            print(f"distance {self.adapter.distance_parcourue } seuil {self.distance}")
             self.adapter.avancer()
+            #self.adapter.maj_dist()
             if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret) :
                 self.arret()
 
@@ -120,7 +120,6 @@ class StrategieArretOb():
         """Mise a jour de la strategie pour que le robot avance 
         """
         self.adapter.set_vitesse(self.vitesse, self.vitesse)
-        self.adapter.maj_distance()
         print(f"distane {self.adapter.distance_parcourue } seuil {self.dist}")
         self.adapter.avancer()
         if self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret):
@@ -169,7 +168,7 @@ class StrategieTourne():
         et ajoute l'angle parcouru à chaque itération."""
         if self.actif:
             self.adapter.tourner(self.dps)
-            self.adapter.maj_angle()
+            #self.adapter.maj_angle()
             print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
             if abs(self.adapter.angle_parcouru) >= abs(self.angle):
                 self.arret()
