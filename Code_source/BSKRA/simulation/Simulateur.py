@@ -26,7 +26,6 @@ class Simulateur:
 
             if self.controller.arret():
                 print("Le robot a terminé toutes les commandes. Fin de la simulation.")
-                self.controller.actif = False  # Arrête le contrôleur
                 break
 
             time.sleep(0.1)
