@@ -1,6 +1,7 @@
 from BSKRA import Controller, Robot, Environment, Horloge, StrategieAvance
 import unittest
 import time
+
 class TestController(unittest.TestCase):
     def setUp(self):
         self.mock_strat = MockStrategy()
@@ -20,6 +21,7 @@ class TestController(unittest.TestCase):
         new_strat = MockStrategy()
         self.controller.ajout_commandes(new_strat)
         self.assertEqual(len(self.controller.strategie), 2)
+
 #versions simplifiee imitant le comportement des vraie classe strategy et adapter 
 class MockStrategy:
     def __init__(self):
