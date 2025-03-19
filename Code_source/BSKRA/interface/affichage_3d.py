@@ -50,7 +50,7 @@ class Simulation3D:
             self.obstacle_ids.append(body)
 
         # Création d'une stratégie d'avancement
-        self.strategie = StrategieAvance(distance=50, vitesse=1, robot=self.robot, environnement=self.environnement)
+        self.strategie = StrategieAvance(distance=50, vitesse=1, robot=self.robot)
         self.controller = Controller([self.strategie])
 
     def update(self):
