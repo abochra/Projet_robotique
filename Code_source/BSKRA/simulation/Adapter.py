@@ -41,7 +41,9 @@ class Adapter:
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
-
+        angle_prec = math.atan2(y_prec, x_prec)
+        angle_actu = math.atan2(robot.self.y, robot.self.x)
+        self.angle_parcouru += (angle_actu - angle-prec)
         return self.angle_parcouru
 
     
