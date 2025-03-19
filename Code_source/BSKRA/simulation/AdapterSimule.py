@@ -1,7 +1,7 @@
 import time
 import math
 
-class Adapter:
+class AdapterSimule:
     """Classe de l'adapter qui simule le comportement du robot réel"""
     def __init__(self, robot, environment):
         """Initialise l'adapter avec un robot réel et son environnement"""

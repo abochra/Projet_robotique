@@ -1,5 +1,5 @@
 #from robot2I013 import Robot2I013 as Robot2I013
-import MockupRobot as Robot2I013 #vrai nom du package
+from . import MockupRobot as Robot2I013 #vrai nom du package
 
 class AdapterReel:
     """
