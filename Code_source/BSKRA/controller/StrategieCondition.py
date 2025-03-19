@@ -7,27 +7,29 @@ class StrategieCondition():
         """
         self.robot = robot
         self.strategie = strategie
-        self.condition = condition     #question à poser : est ce qu'on peut avoir une liste de conditions à remplir? 
+        self.condition = condition   
         self.actif = False
+        self.verif = True
+
+    def verifier_conditions(self):
+        """Vérifie si toutes les conditions sont vérifiées
+        """
+        for cond in self.condition:  #on parcourt toutes les conditions pour voir si elles sont TOUTES verifiees
+            if not cond :       #si il y en a une qui n'est pas verifiee alors, la verification a echoue
+               self.verif = False
 
     def mise_a_jour(self):
         """Met à jour la stratégie si la condition est remplie
         """
-        if self.condition():  #si la condition est remplie
-            self.strategie.mise_a_jour()  #on met à jour la stratégie à exécuter
-        
-        #si liste de conditions à remplir:
-        #verif = True
-        # for cond in condition:  #on parcourt toutes les conditions pour voir si elles sont TOUTES verifiees
-        #    if not cond :       #si il y en a une qui n'est pas verifiee alors, la verification a echoue
-        #       verif = False
-        #if verif:               #si toutes les conditions sont verifiees, on met a jour la strategie
-        #   self.strategie.mise_a_jour()
+        self.verifier_conditions()
+        if self.verif:               #si toutes les conditions sont verifiees, on met a jour la strategie
+           self.strategie.mise_a_jour()
     
     def arret(self):
         """Vérifie si la stratégie doit s'arrêter
         """
-        if not self.condition():  # Si la condition est fausse, on arrête tout
+        self.verifier_conditions()
+        if not self.verif:  # Si la condition est fausse, on arrête tout
             self.actif = False
             self.strategie.arret()
             return True
@@ -35,9 +37,12 @@ class StrategieCondition():
 
     def start(self):
         """Démarre la stratégie si la condition est remplie"""
-        if self.condition():
+        self.verifier_conditions()
+        if self.verif:               #si toutes les conditions sont verifiees, commence la strategie
             self.actif = True
-            self.strategie.start()  # Démarrer la stratégie sous condition
+            self.strategie.start()  # Démarre la stratégie sous condition
+
+
 #Pour implémenter StrategieArretObs : 
 # strategie_avance = StrategieAvance(robot, vitesse)
 # strategie_arret_obs = StrategieCondition(robot, strategie_avance, robot.capteur.detecter_obstacle(robot.environnement) > 3 * robot.rayon_roue)
