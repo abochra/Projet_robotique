@@ -11,7 +11,7 @@ import time
 import math 
 
 class Adapter: 
-    def __init__(self, robot, environment, dps):
+    def __init__(self, robot, environment, time_step):
         """ Constructeur du robot virtuel (=adapter/proxy)
         :robot: objet Robot 
         :env: objet Environment
@@ -23,7 +23,7 @@ class Adapter:
         self.distance_parcourue = 0 # distance parcourue depuis le debut
         self.angle_parcouru = 0 # angle parcourue depuis le debut 
         self.tps_maj = 0 # dernier temps ou l'on a ft la mise a jour
-        self.dps = dps # angle (orientation) en deg
+        self.time_step = time_step # angle (orientation) en deg
 
     def maj(self):
         """ mise à jour du robot (adapter)
@@ -36,15 +36,18 @@ class Adapter:
     def maj_distance(self):
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
-        (vitesseLin,_) = self.robot.calculer_vitesse()
+        (vitesseLin, _) = self.robot.calculer_vitesse()
         self.distance_parcourue += vitesseLin * 0.1
+        print(f"[DEBUG] Distance mise à jour : {self.distance_parcourue} (vitesseLin = {vitesseLin})")
 
     def maj_angle(self):
-        """ mise à jour de l'angle parcouru par le robot (adapter)
-        """
-        (_,vitesseAng) = self.robot.calculer_vitesse()
-        self.angle_parcouru += vitesseAng * 0.1
-        print("-----------------",vitesseAng)
+        """Mise à jour de l'angle parcouru par le robot (adapter)."""
+        vitesse_angulaire = (self.robot.vitesse_droite - self.robot.vitesse_gauche) / self.robot.ecart_roue
+        delta_angle = vitesse_angulaire * self.time_step
+        self.angle_parcouru += delta_angle
+        self.robot.orientation += delta_angle
+        self.robot.orientation %= 360
+        print(f"[DEBUG] Adapter: Updated angle_parcouru = {self.angle_parcouru}, Robot orientation = {self.robot.orientation}")
 
     def avancer(self):
         """fait avncer le robot"""
@@ -62,12 +65,13 @@ class Adapter:
         """ Arrête le robot proxy"""
         self.robot.set_vitesse_roues(0,0)
     
-    def set_vitesse(self, dps1, dps2):
+    def set_vitesse(self, vitesse_gauche, vitesse_droite):
         """ fait avancer le robot proxy à la vitesse donnée
         :dpsG: degré par seconde souhaite
         :dpsD: 
         """
-        self.robot.set_vitesse_roues(dps1,dps2)
+        self.robot.vitesse_gauche = vitesse_gauche
+        self.robot.vitesse_droite = vitesse_droite
         #self.maj()
 
     def reinit_dist(self): 

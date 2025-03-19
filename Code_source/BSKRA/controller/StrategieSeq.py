@@ -13,39 +13,34 @@ class StrategieSeq():
         :adapter: objet associé
         """
         self.liste = liste
-        self.ind = 0  # indice courant de la liste des séquences
+        self.ind = 0  # Indice courant de la liste des séquences
         self.adapter = adapter
         self.actif = False
 
     def mise_a_jour(self):
-        """Met à jour la stratégie actuelle dans la liste.
-        Si la stratégie actuelle est terminée, passe à la suivante.
-        """
         if not self.actif or self.ind >= len(self.liste):
-            return  # Arrêter si non actif ou si toutes les stratégies sont terminées
+            return
 
+        print(f"[DEBUG] StrategieSeq: Executing strategy {self.ind}")
         self.liste[self.ind].mise_a_jour()
 
-        if self.liste[self.ind].arret():  # Si la stratégie actuelle est terminée
-            self.ind += 1  # Passe à la suivante
+        if self.liste[self.ind].arret():
+            print(f"[DEBUG] StrategieSeq: Strategy {self.ind} completed")
+            self.ind += 1
             if self.ind < len(self.liste):
-                self.liste[self.ind].start()  # Démarre la stratégie suivante
+                print(f"[DEBUG] StrategieSeq: Starting strategy {self.ind}")
+                self.liste[self.ind].start()
             else:
-                self.actif = False  # Désactiver une fois toutes les stratégies terminées
+                print(f"[DEBUG] StrategieSeq: All strategies completed")
+                self.actif = False
 
     def arret(self):
-        """Vérifie si toutes les stratégies de la liste ont été exécutées
-        Si c'est le cas : retourne True
-        """
-        if self.ind >= len(self.liste):
-            self.actif = False  # Désactiver une fois la séquence terminée
-            return True
-        return False
-
+        """Vérifie si toutes les stratégies de la liste ont été exécutées."""
+        return self.ind >= len(self.liste)
 
     def start(self):
-        """Démarre la séquence de stratégies"""
-        self.ind = 0  # Réinitialise l'index
+        """Démarre la séquence de stratégies."""
+        self.ind = 0  # Réinitialise l'indice
         self.actif = True  # Active la stratégie
         if self.liste:
             self.liste[self.ind].start()  # Démarre la première stratégie

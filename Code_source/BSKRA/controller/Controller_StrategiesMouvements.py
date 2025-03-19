@@ -22,24 +22,21 @@ class Controller(Thread):
         self.comd_cour = 0 # indice commande courante que le controller est en train de realiser 
 
     def update(self):
-        """ Parcourt liste de commandes + exec une par une """
-
-        if not self.strategie or self.arret():  # Si aucune commande ou si c la fin des commandes
+        if not self.strategie or self.arret():
             self.actif = False
             return
-        
+
         if self.comd_cour < len(self.strategie):
-            print(f"commande {self.comd_cour}: actif = {self.strategie[self.comd_cour].actif}")
+            print(f"[DEBUG] Controller: Executing strategy {self.comd_cour}")
             if not self.strategie[self.comd_cour].actif:
-                print(f"demarrage de la strategie {self.comd_cour}")
+                print(f"[DEBUG] Controller: Starting strategy {self.comd_cour}")
                 self.strategie[self.comd_cour].start()
 
-
-        if self.comd_cour < len(self.strategie):  # Vérifie pour éviter les erreurs d'index
+        if self.comd_cour < len(self.strategie):
             self.strategie[self.comd_cour].mise_a_jour()
             if not self.strategie[self.comd_cour].actif:
-                self.strategie[self.comd_cour].arret()
-                self.comd_cour += 1 
+                print(f"[DEBUG] Controller: Strategy {self.comd_cour} completed")
+                self.comd_cour += 1
     
     def run(self):
         """  execute les commandes en boucle 
@@ -86,18 +83,19 @@ class StrategieAvance():
 
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible et arrête le robot."""
-        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
-            self.adapter.stop()
-            self.adapter.reinit_dist()  # Réinitialise la distance parcourue
-            self.actif = False
-            return True
-        return False
+        return self.ind >= len(self.liste)
     
     def start(self):
         """Lance la stratégie."""
         self.adapter.reinit()
         self.adapter.set_vitesse(self.vitesse, self.vitesse)
         self.actif = True
+
+    def arret(self):
+        if self.adapter.distance_parcourue >= self.distance:
+            print(f"[DEBUG] StrategieAvance arrêtée : distance parcourue = {self.adapter.distance_parcourue}, distance cible = {self.distance}")
+            return True
+        return False
 
 
 
@@ -150,45 +148,38 @@ class StrategieArretOb():
 
 class StrategieTourne():
     def __init__(self, angle, dps, adapter):
-        """Constructeur de la strategie pour tourner
-        Initialise l'angle pr tourner, la vitesse angulaire,et l'objet Robot associé.
-        :angle: angle en degre souhaite
-        :dps: vitesse angulaire en degre par seconde (dps)
-        :robot: objet associe
+        """Constructeur de la stratégie pour tourner
+        Initialise l'angle pour tourner, la vitesse angulaire, et l'objet Robot associé.
+        :angle: angle en degrés souhaité
+        :dps: vitesse angulaire en degrés par seconde (dps)
+        :adapter: objet associé
         """
         self.angle = angle
         self.dps = dps
         self.adapter = adapter
-        self.adapter.angle_parcouru = 0 
-        self.actif = False  # Ajout d'un indicateur d'activite
-
+        self.actif = False
 
     def mise_a_jour(self):
         """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération."""
         if self.actif:
-            self.adapter.tourner(self.dps)
-            self.adapter.maj_angle()
-            print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
-            if abs(self.adapter.angle_parcouru) >= abs(self.angle):
-                self.arret()
-
-
+            print(f"[DEBUG] StrategieTourne: Angle parcouru = {self.adapter.angle_parcouru}, Angle cible = {self.angle}")
+            self.adapter.set_vitesse(-self.dps, self.dps)  # Tourner sur place
+            self.adapter.maj_angle()  # Mettre à jour l'angle parcouru
+            print(f"[DEBUG] Robot orientation: {self.adapter.robot.orientation}")
+            if self.arret():  # Vérifier si l'angle cible est atteint
+                print(f"[DEBUG] StrategieTourne: Target angle reached. Stopping.")
+                self.adapter.set_vitesse(0, 0)  # Arrêter le robot
+                self.actif = False  # Désactiver la stratégie
 
     def arret(self):
         """Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu."""
-        if abs(self.adapter.angle_parcouru) >= abs(self.angle):
-            self.adapter.stop()
-            self.adapter.robot.orientation += self.adapter.angle_parcouru  # Met à jour l'orientation
-            self.adapter.reinit_angle()  # Réinitialise l'angle parcouru
-            self.actif = False
-            return True
-        return False
+        return abs(self.adapter.angle_parcouru) >= abs(self.angle)
     
     def start(self):
         """Démarre la stratégie."""
-        print(f"Démarrage de la stratégie de rotation de {self.angle}.")
-        self.adapter.reinit_angle()
+        print(f"[DEBUG] StrategieTourne: Starting turn of {self.angle} degrees.")
+        self.adapter.reinit_angle()  # Réinitialiser l'angle parcouru
         self.actif = True
 
 
