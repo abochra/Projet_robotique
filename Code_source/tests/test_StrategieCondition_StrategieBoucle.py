@@ -3,8 +3,8 @@ import time
 from BSKRA import StrategieCondition, StrategieBoucle
 
 from unittest.mock import MagicMock
-#On va utiliser un Mock pour tester seulement la StrategieCondition, parce que si Robot et StrategieAvance par exemple ont un problème alors nos tests vont échouer mais 
-#l'erreur ne sera pas dans la classe StrategieCondition
+#On va utiliser un Mock pour tester seulement la StrategieCondition ou StrategieBoucle, parce que si Robot et StrategieAvance par exemple ont un problème alors nos tests vont échouer mais 
+#l'erreur ne sera pas dans la classe StrategieCondition ou StrategieBoucle
 #On utilise plus spécifiquement MagicMock pour inclure automatiquement les méthodes et attributs de classe appelée (pas besoin de les définir manuellement)
 
 class TestStrategieCondition(unittest.TestCase):
