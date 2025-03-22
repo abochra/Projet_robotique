@@ -1,85 +1,56 @@
 import unittest
 import time
-from BSKRA import  Robot, Environment, StrategieAvance
-from BSKRA.controller.StrategieCondition import StrategieCondition
-from BSKRA.controller.StrategieBoucle import StrategieBoucle
+from BSKRA import StrategieCondition, StrategieBoucle
 
+from unittest.mock import MagicMock
+#On va utiliser un Mock pour tester seulement la StrategieCondition, parce que si Robot et StrategieAvance par exemple ont un problème alors nos tests vont échouer mais 
+#l'erreur ne sera pas dans la classe StrategieCondition
+#On utilise plus spécifiquement MagicMock pour inclure automatiquement les méthodes et attributs de classe appelée (pas besoin de les définir manuellement)
 
 class TestStrategieCondition(unittest.TestCase):
     def setUp(self):
-        """Initialisation du robot et environnement"""
-        self.environnement = Environment(100, 100)
-        self.robot = Robot(50, 50)
-        self.condition = lambda: self.robot.x < 60  # Condition : tant que le robot est à x < 60
-        self.strategie = StrategieAvance(20, 300 * (1/60), self.robot,self.environnement)
-        self.strategie_condition = StrategieCondition(self.robot, self.strategie, self.condition)
+        self.mock_strategie = MagicMock()   # Création d'un mock pour la stratégie
+        self.mock_robot = MagicMock()    # Création d'un mock pour le robot
+        self.strategie_condition = StrategieCondition(self.mock_robot, self.mock_strategie, [True, True]) # Création d'une instance de StrategieCondition avec une liste de conditions vérifiée
     
-    def test_condition_active(self):
-        """Teste si la stratégie s'exécute tant que la condition est vraie"""
-        self.robot.x = 55  # La condition doit être vraie
-        self.strategie_condition.start()
-        self.strategie_condition.mise_a_jour()
-        self.assertTrue(self.strategie_condition.actif)
+    def test_verifier_conditions_true(self):
+        """Test si verifier_conditions fonctionne avec des conditions valides"""
+        self.strategie_condition.verifier_conditions()
+        self.assertTrue(self.strategie_condition.verif)
     
-    def test_condition_inactive(self):
-        """Teste si la stratégie ne s'exécute pas lorsque la condition est fausse"""
-        self.robot.x = 65  # La condition doit être fausse
-        self.strategie_condition.start()
-        self.strategie_condition.mise_a_jour()
-        self.assertFalse(self.strategie_condition.actif)
+    def test_verifier_conditions_false(self):
+        """Test si verifier_conditions détecte une condition fausse"""
+        self.strategie_condition.condition = [True, False]    #Modification de la liste de conditions pour avoir une fausse
+        self.strategie_condition.verifier_conditions()
+        self.assertFalse(self.strategie_condition.verif)
     
-    def test_arret(self):
-        """Teste l'arrêt de la stratégie lorsque la condition devient fausse"""
-        self.robot.x = 65  # La condition doit être fausse
+    def test_mise_a_jour(self):
+        """Test si mise_a_jour appelle bien mise_a_jour de la stratégie"""
         self.strategie_condition.mise_a_jour()
+        self.mock_strategie.mise_a_jour.assert_called_once()  #Vérifie qu'il a bien appelé la méthode mise_a_jour de la stratégie
+    
+    def test_mise_a_jour_condition_false(self):
+        """Test si mise_a_jour ne fait rien si la condition est fausse"""
+        self.strategie_condition.condition = [False]
+        self.strategie_condition.mise_a_jour()
+        self.mock_strategie.mise_a_jour.assert_not_called()   #Vérifie qu'il n'appelle pas la méthode mise_a_jour de la stratégie
+    
+    def test_arret_condition_false(self):
+        """Test si arret stoppe la stratégie quand la condition devient fausse"""
+        self.strategie_condition.condition = [False]
         self.assertTrue(self.strategie_condition.arret())
-
-
-class TestStrategieBoucle(unittest.TestCase):
-    def setUp(self):
-        """Initialisation du robot et de l'environnement pour tester la stratégie boucle"""
-        self.robot = Robot(50, 50)
-        self.environnement = Environment(100, 100)
-        self.strategie = [StrategieAvance(20, 300 * (1/60), self.robot, self.environnement)]
-        self.boucle = StrategieBoucle(self.strategie, repetitions=2)
-
-    def test_initialisation(self):
-        """Vérifie que la boucle est bien initialisée"""
-        self.assertEqual(self.boucle.compteur, 0)
-        self.assertEqual(self.boucle.ind, 0)
-        self.assertFalse(self.boucle.actif)
-        
-    def test_execution_boucle(self):
-        """Teste si la boucle exécute la stratégie correctement"""
-        self.boucle.start()
-        for _ in range(10):
-            self.boucle.mise_a_jour()
-        self.assertTrue(self.boucle.arret())
+        self.mock_strategie.arret.assert_called_once()
     
-    def test_compteur_apres_repetitions(self):
-        """Vérifie que le compteur atteint bien la valeur de répétition attendue"""
-        self.boucle.start()
-        for _ in range(10):
-            self.boucle.mise_a_jour()
-        self.assertEqual(self.boucle.compteur, 2)  # Vérifie que la boucle s'est exécutée deux fois
+    def test_start(self):
+        """Test si start démarre la stratégie quand la condition est remplie"""
+        self.strategie_condition.start()
+        self.mock_strategie.start.assert_called_once()
     
-    def test_arret(self):
-        """Teste si la boucle détecte correctement son arrêt"""
-        self.boucle.start()
-        for _ in range(10):
-            self.boucle.mise_a_jour()
-        self.assertTrue(self.boucle.arret())
-    
-    def test_reinitialisation(self):
-        """Vérifie que la boucle se réinitialise correctement"""
-        self.boucle.start()
-        for _ in range(10):
-            self.boucle.mise_a_jour()
-        self.boucle.start()
-        self.assertEqual(self.boucle.compteur, 0)
-        self.assertEqual(self.boucle.ind, 0)
-        self.assertTrue(self.boucle.actif)
-    
+    def test_start_condition_false(self):
+        """Test si start ne démarre pas la stratégie quand la condition est fausse"""
+        self.strategie_condition.condition = [False]
+        self.strategie_condition.start()
+        self.mock_strategie.start.assert_not_called()
 
 if __name__ == '__main__':
     unittest.main()

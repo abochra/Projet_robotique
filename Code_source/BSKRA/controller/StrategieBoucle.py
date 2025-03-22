@@ -1,5 +1,3 @@
-from .StrategieSeq import StrategieSeq
-
 class StrategieBoucle():
     def __init__(self, strategies, repetitions):
         """Constructeur de la stratégie boucle

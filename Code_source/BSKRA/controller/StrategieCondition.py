@@ -8,7 +8,6 @@ class StrategieCondition():
         self.robot = robot
         self.strategie = strategie
         self.condition = condition   
-        self.actif = False
         self.verif = True
 
     def verifier_conditions(self):
@@ -30,7 +29,6 @@ class StrategieCondition():
         """
         self.verifier_conditions()
         if not self.verif:  # Si la condition est fausse, on arrête tout
-            self.actif = False
             self.strategie.arret()
             return True
         return False
@@ -39,7 +37,6 @@ class StrategieCondition():
         """Démarre la stratégie si la condition est remplie"""
         self.verifier_conditions()
         if self.verif:               #si toutes les conditions sont verifiees, commence la strategie
-            self.actif = True
             self.strategie.start()  # Démarre la stratégie sous condition
 
 
