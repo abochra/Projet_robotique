@@ -5,7 +5,6 @@ class StrategieBoucle():
         :strategies: la séquence de stratégies à exécuter en boucle
         :repetitions: le nombre de fois qu'on veut exécuter les stratégies
         """
-        self.actif = False
         #Pas besoin d'un robot car on va déjà mettre en argument le robot quand on appellera le constructeur de la StrategieSeq
         self.strategies = strategies
         self.repetitions = repetitions
@@ -30,7 +29,6 @@ class StrategieBoucle():
     
     def start(self):
         """Démarre l'exécution de la stratégie en boucle."""
-        self.actif = True
         self.compteur = 0
         self.ind = 0
         for strat in self.strategies:
