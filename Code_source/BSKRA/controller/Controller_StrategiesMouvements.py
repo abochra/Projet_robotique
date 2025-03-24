@@ -1,5 +1,3 @@
-import time
-
 #from threading import Thread # gere les actions du robot de maniere concurrente
 
 # le controller recoit les actions: cerveau derriere les interactions utilisateur, permet

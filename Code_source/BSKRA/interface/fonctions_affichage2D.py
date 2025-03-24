@@ -1,6 +1,5 @@
 import pygame
 import math
-from ..simulation import Environment, Horloge, Robot, Obstacle, CapteurDistance
 
 def affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses):
     """Affichage des informations nécessaires sur l'interface graphique

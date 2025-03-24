@@ -1,10 +1,7 @@
 import threading
 import pygame
-import math
-import time
 from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur, AdapterSimule
 from BSKRA.controller import Controller
-from BSKRA.controller import StrategieBoucle, StrategieSeq
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
 from BSKRA.interface.fonctions_affichage2D import update  # Import depuis fonctions_affichage
 

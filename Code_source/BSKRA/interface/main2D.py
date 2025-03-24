@@ -3,7 +3,7 @@ from ..simulation import Environment, Obstacle, Horloge
 from ..simulation import Robot
 from ..simulation import Simulateur
 from ..controller import Controller
-from .fonctions_affichage import update
+from .fonctions_affichage2D import update
 #on fait des imports relatifs donc on ne peut pas exécuter graph.py dans le module interface mais de toute façon ce n'est pas l'utilisation qu'on en fait car on import graph dans main.py
 #et lorsqu'on va exécuter le main on aura un import de graph qui va exécuter ce fichier 
 

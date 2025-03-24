@@ -1,5 +1,4 @@
 import time
-from ..controller import Controller
 
 
 class Simulateur:
