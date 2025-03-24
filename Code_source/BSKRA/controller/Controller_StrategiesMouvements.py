@@ -162,8 +162,8 @@ class StrategieTourne():
     def mise_a_jour(self):
         """Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération."""
-        if not self.arret:
-            self.adapter.tourner(self.dps)
+        if not self.arret():
+            self.adapter.tourner()
             #self.adapter.maj_angle()
             print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
             if abs(self.adapter.angle_parcouru) >= abs(self.angle):
