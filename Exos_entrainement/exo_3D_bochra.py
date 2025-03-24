@@ -1,6 +1,9 @@
 import pybullet as p
 import pybullet_data
 import time
+import cv2
+import numpy as np
+
 
 # Connexion et initialisation du sol
 physicsClient = p.connect(p.GUI)
@@ -44,6 +47,23 @@ for i in range(200):
 p.resetBaseVelocity(robotId, linearVelocity=[0, 0, 0])  # on remet a 0 le robot s'arrete
 
 
+# Définition de la caméra virtuelle
+camEye = [0, -3, 1]  # Position de la caméra
+camTarget = [0, 0, 1]  # Point regardé par la caméra
+viewMatrix = p.computeViewMatrix(camEye, camTarget, [0, 0, 1])  # Matrice de vue
+projMatrix = p.computeProjectionMatrixFOV(60, 1.0, 0.1, 5)  # Matrice de projection
+
+# Capturer une image depuis PyBullet
+_, _, rgbImg, _, _ = p.getCameraImage(640, 480, viewMatrix, projMatrix)
+
+rgbImg = np.array(rgbImg, dtype=np.uint8)  # Convertir en uint8
+rgbImg = rgbImg.reshape((480, 640, 4))[:, :, :3]  # Suppression du canal alpha
+rgbImg = cv2.cvtColor(rgbImg, cv2.COLOR_RGB2BGR)  # Conversion en BGR
+
+# Affichage de l'image 
+cv2.imshow("PyBullet Camera", rgbImg)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
 
 # Lancer la simulation
 for _ in range(200):
