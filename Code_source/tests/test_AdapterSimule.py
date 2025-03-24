@@ -1,14 +1,14 @@
 import unittest
 import time
 from BSKRA import Robot, Environment
-from BSKRA.simulation.Adapter import Adapter
+from BSKRA.simulation.AdapterSimule import AdapterSimule
 class TestAdapter(unittest.TestCase):
 
     def setUp(self):
         """Initialisation d'un robot, d'un environnement et de l'adaptateur"""
         self.environnement = Environment(100, 100)
         self.robot = Robot(50, 50)
-        self.adapter = Adapter(self.robot, self.environnement, dps=0)
+        self.adapter = AdapterSimule(self.robot, self.environnement, dps=0)
 
     def test_initialisation(self):
         """Vérifie que l'Adapter est correctement initialisé"""
