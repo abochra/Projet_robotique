@@ -10,13 +10,13 @@ class TestStrategieTourne(unittest.TestCase):
         self.strategie_tourne = StrategieTourne(90, self.mock_adapter)
 
     def test_start(self):
-        """Test si start initialise correctement la rotation."""
+        """Teste si start initialise correctement la rotation."""
         self.strategie_tourne.start()
         self.mock_adapter.robot.__setattr__.assert_called_with('control', True)  # Vérifie que l'attribut control de robot a bien été modifié avec True
         self.mock_adapter.reinit.assert_called_once()
 
     def test_mise_a_jour(self):
-        """Test la mise à jour de la rotation et l'arrêt après avoir atteint l'angle."""
+        """Teste la mise à jour de la rotation et l'arrêt après avoir atteint l'angle."""
         self.mock_adapter.angle_parcouru = 45
         self.strategie_tourne.mise_a_jour()
         self.mock_adapter.tourner.assert_called_once()
@@ -26,10 +26,20 @@ class TestStrategieTourne(unittest.TestCase):
         self.mock_adapter.stop.assert_called_once()
 
     def test_arret(self):
-        """Test si arret détecte correctement la fin de la rotation."""
+        """Teste si arret détecte correctement la fin de la rotation."""
         self.mock_adapter.angle_parcouru = 90
         self.assertTrue(self.strategie_tourne.arret())
         self.mock_adapter.robot.__setattr__.assert_called_with('control', False)
         self.mock_adapter.set_vitesse.assert_called_with(0, 0)
         self.mock_adapter.reinit_angle.assert_called_once()
         self.mock_adapter.stop.assert_called_once()
+
+    def test_arret_non_fini(self):
+        """Teste si arret retourne False tant que l'angle n'est pas atteint.
+        """
+        self.mock_adapter.angle_parcouru = 45
+        self.assertFalse(self.strategie_tourne.arret())
+        self.mock_adapter.stop.assert_not_called()   # Pas appelé car pas encore fini la rotation
+
+if __name__ == '__main__':
+    unittest.main()
