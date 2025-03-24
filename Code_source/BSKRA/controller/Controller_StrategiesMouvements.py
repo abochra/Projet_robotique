@@ -127,7 +127,7 @@ class StrategieArretOb():
         fois le rayon de la roue. 
         Si l'une de ces conditions : arrête le robot et retourne True
         """
-        if distob <= d_arret:
+        if self.distob <= self.d_arret:
             self.adapter.stop()
             self.adapter.reinit()
             #self.actif = False
