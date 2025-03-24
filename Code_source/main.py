@@ -6,7 +6,7 @@ from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur, 
 from BSKRA.controller import Controller
 from BSKRA.controller import StrategieBoucle, StrategieSeq
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
-from BSKRA.interface.fonctions_affichage import update  # Import depuis fonctions_affichage
+from BSKRA.interface.fonctions_affichage2D import update  # Import depuis fonctions_affichage
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [
@@ -16,7 +16,7 @@ obstacles = [
 ]
 environnement = Environment(1000, 1000, obstacles)
 robot = Robot(150, 300)
-adapter = Adapter(robot,environnement,5)
+adapter = AdapterSimule(robot,environnement,5)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
