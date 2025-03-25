@@ -33,6 +33,9 @@ class Controller():
             while not self.arret():
                 if not self.strategie[self.comd_cour].arret():
                     self.strategie[self.comd_cour].mise_a_jour()
+                    current_strategy = self.strategie[self.comd_cour]
+                    if current_strategy.mise_a_jour():  # Si la stratégie est terminée
+                        self.comd_cour += 1  # Passe à la stratégie suivante
                 else:
                     self.comd_cour += 1
                     self.strategie[self.comd_cour].adapter.set_vitesse(0, 0)

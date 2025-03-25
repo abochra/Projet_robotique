@@ -110,7 +110,7 @@ class Horloge:
         millisecondes = int((elapsed - secondes) * 1000)
         return secondes, millisecondes
 
-    def actualiser_affichage(self, fps):
+    def update(self, fps):
         """
         Attend le temps nécessaire pour atteindre le nombre de frames par seconde souhaité.
         Cette attente n'influence pas le calcul du temps écoulé puisque celui-ci est basé sur le temps absolu.

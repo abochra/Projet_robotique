@@ -18,7 +18,7 @@ horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
     StrategieAvance(50, 10, adapter),
-    StrategieArretOb(50,10,adapter),
+    StrategieArretOb(adapter),
     StrategieTourne(90,adapter),
     StrategieTourne(45,adapter),
     StrategieAvance(50, 10, adapter)
