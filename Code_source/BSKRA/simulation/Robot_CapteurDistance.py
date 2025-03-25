@@ -102,17 +102,24 @@ class CapteurDistance:
 
     def detecter_obstacle(self, environnement, max_distance=200, step=5):
         """
-        Simule un capteur de distance en avancant par pas de 'step' dans la direction
-        du robot. Des qu'une position est hors limite ou entre en collision avec un obstacle,
-        la methode retourne le point d'intersection et la distance parcourue.
-        :environnement: environnement dans lequel on se trouve 
-        :max_distance: la distance maximale que le capteur peut detecter en unite
-        :step: pas de deplacement pour chaque verification de collision
+        Simule un capteur de distance en avançant par pas de 'step' dans la direction
+        du robot. Retourne le point d'intersection et la distance parcourue.
         """
-        for d in range(0, max_distance+1, step):
-            check_x = self.robot.x + d * math.cos(math.radians(self.robot.orientation)) # verif en x 
-            check_y = self.robot.y - d * math.sin(math.radians(self.robot.orientation)) # verif en y 
-            print(check_x, check_y, max_distance)
-            if environnement.hors_limite(check_x, check_y) or environnement.obstacle_trouve(check_x, check_y):
-                return check_x, check_y, d # coordonnées dans lql se trouve l'obstacle et la distance parcourue d 
+        for d in range(0, max_distance + 1, step):
+            # Calcul des coordonnées à vérifier
+            check_x = self.robot.x + d * math.cos(math.radians(self.robot.orientation))
+            check_y = self.robot.y - d * math.sin(math.radians(self.robot.orientation))
+            
+            # Debugging pour vérifier les coordonnées
+            print(f"Checking position: ({check_x}, {check_y}), distance: {d}")
+            
+            # Vérification des limites et des obstacles
+            if environnement.hors_limite(check_x, check_y):
+                print(f"Hors limite détecté à ({check_x}, {check_y})")
+                return check_x, check_y, d
+            if environnement.obstacle_trouve(check_x, check_y):
+                print(f"Obstacle détecté à ({check_x}, {check_y})")
+                return check_x, check_y, d
+        
+        # Si aucun obstacle n'est détecté, retourne la distance maximale
         return check_x, check_y, max_distance
