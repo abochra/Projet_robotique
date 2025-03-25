@@ -27,7 +27,7 @@ class Controller():
         else: 
             return False 
 
-    def main(self):
+    def update(self):
         """ le main du controleur """
         if self.actif : 
             while not self.arret():
