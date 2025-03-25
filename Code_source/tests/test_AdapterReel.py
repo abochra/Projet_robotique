@@ -31,3 +31,15 @@ class TestAdapterReel(unittest.TestCase):
         self.adapter.stop()
         self.adapter.robot.set_motor_dps.assert_any_call("left", 0)
         self.adapter.robot.set_motor_dps.assert_any_call("right", 0)
+
+    def test_set_vitesse(self):
+        """Test du déplacement à une vitesse donnée."""
+        self.adapter.set_vitesse(50, 50)
+        self.adapter.robot.set_motor_dps.assert_any_call("left", 50)
+        self.adapter.robot.set_motor_dps.assert_any_call("right", 50)
+    
+    def test_reinit_dist(self):
+        """Test de la réinitialisation de la distance parcourue."""
+        self.adapter.distance_parcourue = 20
+        self.adapter.reinit_dist()
+        self.assertEqual(self.adapter.distance_parcourue, 0)
