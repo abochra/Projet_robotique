@@ -14,10 +14,23 @@ class TestStrategieArretOb(unittest.TestCase):
         """Test le démarrage de la stratégie d'arrêt à un obstacle."""
         self.strategie.start()
         self.mock_adapter.reinit.assert_called()
+    
+    def test_mise_a_jour(self):
+        """Test la mise à jour de la stratégie d'arrêt à un obstacle."""
+        self.mock_adapter.environment.detecter_approche_obstacle.return_value = 60
+        self.strategie.mise_a_jour()
+        self.mock_adapter.set_vitesse.assert_not_called()
+
+        self.mock_adapter.environment.detecter_approche_obstacle.return_value = 30
+        self.strategie.mise_a_jour()
+        self.mock_adapter.set_vitesse.assert_called_with(0, 0)
 
 
     def test_arret(self):
         """Test l'arrêt de la stratégie d'arrêt devant un obstacle."""
         self.mock_adapter.environment.detecter_approche_obstacle.return_value = 30
         self.assertTrue(self.strategie.arret())
+        
+if __name__ == '__main__':
+    unittest.main()
 
