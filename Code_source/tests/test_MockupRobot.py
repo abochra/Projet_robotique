@@ -16,4 +16,15 @@ class TestMockupRobot(unittest.TestCase):
         """Vérifie que la distance mesurée est correcte."""
         distance = self.robot.get_distance()
         self.assertEqual(distance, 100.0)
-        
+
+    def test_get_motor_position(self):
+        """Vérifie que la position initiale des moteurs est [0, 0]."""
+        position = self.robot.get_motor_position()
+        self.assertEqual(position, [0, 0])
+
+    def test_set_motor_dps(self):
+        """Vérifie que la mise à jour de la vitesse des moteurs affecte leur position."""
+        self.robot.set_motor_dps("left", 100)
+        self.robot.set_motor_dps("right", 50)
+        position = self.robot.get_motor_position()
+        self.assertEqual(position, [10, 5])
