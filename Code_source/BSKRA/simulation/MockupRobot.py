@@ -1,4 +1,3 @@
-
 class MockupRobot():
     """MockUp du robot réel
 
@@ -30,6 +29,8 @@ class MockupRobot():
         self.LED_RIGHT_EYE = 8
         self.LED_LEFT_BLINKER = 9
         self.LED_RIGHT_BLINKER = 4
+        self.position_gauche = 0
+        self.position_droite = 0
 
     def get_voltage():
         """
@@ -52,12 +53,15 @@ class MockupRobot():
         print("Appel méthode : get_image\n")
         return None
 
-    def get_motor_position():
+    def get_motor_position(self):
         """
-        Récupère la position des roues.
+        Simule la position des moteurs.
+        Retourne une liste [position_gauche, position_droite].
         """
-        print("Appel méthode : get_motor_position\n")
-        return [0, 0]  # Valeurs fictives
+        # Exemple : incrémente les positions pour simuler le mouvement
+        self.position_gauche += 10  # Simule un déplacement
+        self.position_droite -= 10  # Simule un déplacement opposé
+        return [self.position_gauche, self.position_droite]
 
     def set_led(led, r, g, b):
         """
