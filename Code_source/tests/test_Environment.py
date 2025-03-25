@@ -1,27 +1,20 @@
-import unittest 
-import math
-from BSKRA import Controller, Robot, Environment, Horloge, StrategieAvance, AdapterSimule
+import unittest
+from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
 
 class TestEnvironment(unittest.TestCase):
-    """Classe de test unitaire pour la classe Environment"""
     def setUp(self):
-        """Initialisation de l'environnement et du robot"""
-        self.env = Environment()
-        self.robot = Robot(300,450)    
+        self.env = Environment(largeur=1000, longueur=1000)
 
     def test_hors_limite(self):
-        """verifie si le robot depasse les limites de l'environnement"""
-        self.assertEqual(self.env.hors_limite(self.robot.x, self.robot.y),False)
-        self.robot.x = 1001
-        self.assertEqual(self.env.hors_limite(self.robot.x, self.robot.y),True)
+        self.assertFalse(self.env.hors_limite(500, 500))  # Dans les limites
+        self.assertTrue(self.env.hors_limite(1001, 500))  # Hors des limites (x)
+        self.assertTrue(self.env.hors_limite(500, 1001))  # Hors des limites (y)
 
-    def test_initial_state(self):
-        self.assertIsNotNone(self.env)
-        self.assertEqual(self.env.some_property, "default_value")  # Remplacez par une propriété réelle
-
-    def test_update_environment(self):
-        self.env.update()
-        self.assertTrue(self.env.updated)  # Remplacez par une vérification réelle
+    def test_obstacle_trouve(self):
+        obstacle = Obstacle(centre=(500, 500), cote=10, categorie='C')
+        self.env.liste_obs.append(obstacle)
+        self.assertTrue(self.env.obstacle_trouve(500, 500))  # Dans l'obstacle
+        self.assertFalse(self.env.obstacle_trouve(0, 0))  # En dehors de l'obstacle
 
 if __name__ == '__main__':
     unittest.main()
