@@ -29,8 +29,7 @@ class MockupRobot():
         self.LED_RIGHT_EYE = 8
         self.LED_LEFT_BLINKER = 9
         self.LED_RIGHT_BLINKER = 4
-        self.position_gauche = 0
-        self.position_droite = 0
+
 
     def get_voltage():
         """

@@ -164,23 +164,21 @@ class StrategieTourne():
         Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération.
         """
-        if not self.arret():
-            self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
-            print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
-            if abs(self.adapter.angle_parcouru) >= abs(self.angle):
-                self.arret()
+        self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
+        print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
+        if self.arret():  # Vérifie si l'angle cible est atteint
+            self.adapter.set_vitesse(0, 0)  # Arrête les roues
+            self.adapter.robot.control = False
+            self.adapter.stop()
 
     def arret(self):
         """
         Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
-        Si c'est le cas, arrête le robot et retourne True.
+        Si c'est le cas, retourne True.
         """
         if abs(self.adapter.angle_parcouru) >= abs(self.angle):
-            self.adapter.robot.control = False
-            self.adapter.set_vitesse(0, 0)  # Arrête les roues
             self.adapter.robot.orientation += self.adapter.angle_parcouru  # Met à jour l'orientation du robot
             self.adapter.reinit_angle()  # Réinitialise l'angle parcouru
-            self.adapter.stop()
             return True
         return False
 
