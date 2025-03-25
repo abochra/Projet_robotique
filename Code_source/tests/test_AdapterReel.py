@@ -19,3 +19,15 @@ class TestAdapterReel(unittest.TestCase):
         """Test de la mise a jour de l'angle parcouru."""
         self.adapter.get_angle_parcouru()
         self.assertEqual(self.adapter.angle_parcouru, 0)
+
+    def test_tourner(self):
+        """Test de la fonction tourner."""
+        self.adapter.tourner()
+        self.adapter.robot.set_motor_dps.assert_any_call("left", 100)
+        self.adapter.robot.set_motor_dps.assert_any_call("right", -100)
+    
+    def test_stop(self):
+        """Test de l'arrêt du robot."""
+        self.adapter.stop()
+        self.adapter.robot.set_motor_dps.assert_any_call("left", 0)
+        self.adapter.robot.set_motor_dps.assert_any_call("right", 0)
