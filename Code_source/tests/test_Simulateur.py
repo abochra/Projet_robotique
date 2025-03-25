@@ -27,3 +27,19 @@ class TestSimulateur(unittest.TestCase):
         with unittest.mock.patch("builtins.print") as mock_print:
             self.simulateur.update_robot()
             mock_print.assert_called_with("Position du robot: x = 100, y = 50, orientation = 90")
+
+    def test_run(self):
+        """Verifie si la simulation s'arrete bien quand le controleur indique arret"""
+        self.mock_controller.arret.side_effect = [False, True]
+
+        with unittest.mock.patch("builtins.print") as mock_print:
+            with unittest.mock.patch("time.sleep", return_value=None): 
+                self.simulateur.run()
+
+            # Verifie que la mise a jour et l'affichage de la position
+            self.mock_controller.update.assert_called()
+            mock_print.assert_any_call("Mise a jour de la simulation...")
+            mock_print.assert_any_call("Le robot a termine toutes les commandes. Fin de la simulation.")
+
+    if __name__ == "__main__":
+        unittest.main()
