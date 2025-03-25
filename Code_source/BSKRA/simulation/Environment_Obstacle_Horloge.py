@@ -93,28 +93,31 @@ class Obstacle:
 
 class Horloge:
     def __init__(self):
-        """initialise l'horloge de la simulation"""
-        # On enregistre le temps de départ en secondes
-        self.start_time = time.time()
+        """Initialise l'horloge de la simulation."""
+        self.start_time = time.time()  # Temps de départ
+        self.last_time = self.start_time  # Temps de la dernière mise à jour
 
     def get_temps_ecoule(self):
         """
         Retourne le temps écoulé depuis le démarrage sous la forme d'un tuple (secondes, millisecondes).
-        Le format sera par exemple 12.345 (12 secondes et 345 millisecondes).
         """
-        # Calcul du temps écoulé en secondes (nombre flottant)
         elapsed = time.time() - self.start_time
-        # Extraction de la partie entière (secondes)
         secondes = int(elapsed)
-        # Extraction des millisecondes (reste multiplié par 1000)
         millisecondes = int((elapsed - secondes) * 1000)
         return secondes, millisecondes
+
+    def get_delta_t(self):
+        """
+        Retourne le temps écoulé (delta_t) depuis la dernière mise à jour en secondes.
+        """
+        current_time = time.time()
+        delta_t = current_time - self.last_time
+        self.last_time = current_time
+        return delta_t
 
     def update(self, fps):
         """
         Attend le temps nécessaire pour atteindre le nombre de frames par seconde souhaité.
-        Cette attente n'influence pas le calcul du temps écoulé puisque celui-ci est basé sur le temps absolu.
         """
-        # Durée idéale d'une frame en secondes
         duree_frame = 1.0 / fps
         time.sleep(duree_frame)
