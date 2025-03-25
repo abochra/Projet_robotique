@@ -3,7 +3,7 @@ import pygame
 from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur, AdapterSimule
 from BSKRA.controller import Controller
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
-from BSKRA.interface.fonctions_affichage2D import update  # Import depuis fonctions_affichage
+from BSKRA.interface.main2D import Simulation2D  # Import depuis fonctions_affichage
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [
@@ -18,7 +18,7 @@ horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
     StrategieAvance(50, 10, adapter),
-    StrategieArretOb(adapter),
+    StrategieArretOb(50,10,adapter),
     StrategieTourne(90,adapter),
     StrategieTourne(45,adapter),
     StrategieAvance(50, 10, adapter)
@@ -29,10 +29,7 @@ strategies = [
 controller = Controller(strategies)
 simulation = Simulateur(adapter, controller)
 
-# Initialisation de Pygame et de l'affichage
-pygame.init()
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Simulation Robotique")
+
 
 def run_simulation():
     simulation.run()
@@ -41,16 +38,6 @@ def run_simulation():
 sim_thread = threading.Thread(target=run_simulation, daemon=True)
 sim_thread.start()
 
-clock = pygame.time.Clock()
-running = True
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-
-    # Utiliser la fonction update du module fonctions_affichage
-    update(screen, environnement, robot, horloge)
-    
-    clock.tick(60)
-
-pygame.quit()
+# Initialisation de Pygame
+simulation_2d = Simulation2D(obstacles, robot, environnement, horloge)
+simulation_2d.start()
