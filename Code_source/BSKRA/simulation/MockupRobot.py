@@ -57,9 +57,6 @@ class MockupRobot():
         Simule la position des moteurs.
         Retourne une liste [position_gauche, position_droite].
         """
-        # Exemple : incrémente les positions pour simuler le mouvement
-        self.position_gauche += 10  # Simule un déplacement
-        self.position_droite -= 10  # Simule un déplacement opposé
         return [self.position_gauche, self.position_droite]
 
     def set_led(led, r, g, b):
