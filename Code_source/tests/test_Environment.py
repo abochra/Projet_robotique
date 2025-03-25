@@ -1,7 +1,6 @@
 import unittest 
 import math
-from Environment import Environment
-from BSKRA import Robot
+from BSKRA import Controller, Robot, Environment, Horloge, StrategieAvance, AdapterSimule
 
 class TestEnvironment(unittest.TestCase):
     """Classe de test unitaire pour la classe Environment"""

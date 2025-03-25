@@ -1,22 +1,16 @@
 import unittest
-from obstacle import Obstacle
+from BSKRA import Robot, Environment, Obstacle
 
 class TestObstacle(unittest.TestCase):
-    def test_obstacle_creation(self):
-        obstacle = Obstacle(5, 10)
-        self.assertEqual(obstacle.x, 5)
-        self.assertEqual(obstacle.y, 10)
+    def setUp(self):
+        self.obstacle = Obstacle(position=(0, 0))
 
-    def test_obstacle_position(self):
-        obstacle = Obstacle(5, 10)
-        obstacle.set_position(15, 20)
-        self.assertEqual(obstacle.x, 15)
-        self.assertEqual(obstacle.y, 20)
+    def test_initial_position(self):
+        self.assertEqual(self.obstacle.position, (0, 0))
 
-    def test_obstacle_collision(self):
-        obstacle1 = Obstacle(5, 10)
-        obstacle2 = Obstacle(5, 10)
-        self.assertTrue(obstacle1.collides_with(obstacle2))
+    def test_move_obstacle(self):
+        self.obstacle.move((1, 1))
+        self.assertEqual(self.obstacle.position, (1, 1))
 
 if __name__ == '__main__':
     unittest.main()
