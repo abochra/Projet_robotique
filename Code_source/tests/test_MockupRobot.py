@@ -28,7 +28,7 @@ class TestMockupRobot(unittest.TestCase):
         self.robot.set_motor_dps("right", 50)
         position = self.robot.get_motor_position()
         self.assertEqual(position, [10, 5])
-        
+
     def test_offset_motor_encoder(self):
         """Vérifie que l'offset du moteur est bien appliqué (simulation uniquement)."""
         self.robot.offset_motor_encoder("left", 5)
@@ -39,3 +39,10 @@ class TestMockupRobot(unittest.TestCase):
         """Teste si la fonction set_led fonctionne sans erreur."""
         self.robot.set_led("left", 255, 0, 0)  # Rouge
         self.robot.set_led("right", 0, 255, 0)  # Vert
+    
+    def test_servo_rotate(self):
+        """Teste la rotation du servo sans erreur."""
+        self.robot.servo_rotate(1, 90)  # Rotation de 90 degrés
+
+if __name__ == '__main__':
+    unittest.main()
