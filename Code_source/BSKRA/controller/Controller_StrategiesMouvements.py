@@ -138,7 +138,7 @@ class StrategieArretOb():
 
 
 class StrategieTourne():
-    def __init__(self, angle, adapter, v_angD=12, v_angG=10):
+    def __init__(self, angle, adapter, v_angD=12, v_angG=10, precision=2):
         """
         Constructeur de la stratégie pour tourner.
         Initialise l'angle à tourner, la vitesse angulaire, et l'objet associé.
@@ -146,11 +146,14 @@ class StrategieTourne():
         :adapter: objet associé
         :v_angD: vitesse angulaire de la roue droite
         :v_angG: vitesse angulaire de la roue gauche
+        :precision: nombre de décimales pour arrondir l'angle parcouru
         """
         self.angle = angle
         self.adapter = adapter
         self.v_angD = v_angD
         self.v_angG = v_angG
+        self.precision = precision  # Précision pour l'arrondi
+        self.actif = False  # Indicateur pour savoir si la stratégie est active
 
     def start(self):
         """Démarre la stratégie."""
@@ -158,27 +161,37 @@ class StrategieTourne():
         self.adapter.robot.control = True
         self.adapter.reinit()  # Réinitialise les compteurs de l'adapter
         self.adapter.set_vitesse(self.v_angD, -self.v_angG)  # Configure les roues pour tourner sur place
+        self.actif = True  # Active la stratégie
 
     def mise_a_jour(self):
         """
         Met à jour la vitesse des roues du robot pour qu'il tourne sur place
         et ajoute l'angle parcouru à chaque itération.
         """
+        if not self.actif:  # Si la stratégie n'est pas active, ne rien faire
+            return
+
         self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
         print(f"Angle parcouru : {self.adapter.angle_parcouru}, Angle cible : {self.angle}")
         if self.arret():  # Vérifie si l'angle cible est atteint
             self.adapter.set_vitesse(0, 0)  # Arrête les roues
             self.adapter.robot.control = False
             self.adapter.stop()
+            self.actif = False  # Désactive la stratégie
 
     def arret(self):
         """
         Vérifie si l'angle parcouru par le robot a atteint ou dépassé l'angle voulu.
         Si c'est le cas, retourne True.
         """
-        if abs(self.adapter.angle_parcouru) >= abs(self.angle):
-            self.adapter.robot.orientation += self.adapter.angle_parcouru  # Met à jour l'orientation du robot
+        # Arrondir l'angle parcouru et l'angle cible à la précision définie
+        angle_parcouru_arrondi = round(self.adapter.angle_parcouru, self.precision)
+        angle_cible_arrondi = round(self.angle, self.precision)
+
+        if abs(angle_parcouru_arrondi) >= abs(angle_cible_arrondi):
+            self.adapter.robot.orientation += angle_parcouru_arrondi  # Met à jour l'orientation du robot
             self.adapter.reinit_angle()  # Réinitialise l'angle parcouru
+            print(f"Arrêt : Angle atteint avec précision ({self.precision} décimales).")
             return True
         return False
 
