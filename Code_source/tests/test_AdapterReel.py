@@ -43,3 +43,20 @@ class TestAdapterReel(unittest.TestCase):
         self.adapter.distance_parcourue = 20
         self.adapter.reinit_dist()
         self.assertEqual(self.adapter.distance_parcourue, 0)
+
+    def test_reinit_angle(self):
+        """Test de la réinitialisation de l'angle parcouru."""
+        self.adapter.angle_parcouru = 15
+        self.adapter.reinit_angle()
+        self.assertEqual(self.adapter.angle_parcouru, 0)
+    
+    def test_reinit(self):
+        """Test de la réinitialisation complète."""
+        self.adapter.angle_parcouru = 15
+        self.adapter.distance_parcourue = 30
+        self.adapter.reinit()
+        self.assertEqual(self.adapter.angle_parcouru, 0)
+        self.assertEqual(self.adapter.distance_parcourue, 0)
+
+if __name__ == "__main__":
+    unittest.main()
