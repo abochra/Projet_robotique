@@ -59,56 +59,29 @@ def affichage_robot_sur_interface(screen, robot):
 
 
 def affichage_obstacle_sur_interface(screen, liste):
-    """Affiche sur l'interface graphique de Pygame les obstacles que le robot devra contourner.
-    Les obstacles peuvent être des cercles (obs.categorie == 'O'), des carrés (obs.categorie == 'C') ou des rectangles (obs.categorie == 'R').
-    :screen: la surface sur laquelle afficher les obstacles
-    :list: la liste d'obstacles à afficher
-    """
-
+    """Affiche sur l'interface graphique de Pygame les obstacles que le robot devra contourner."""
     for obs in liste:
-        if obs.categorie == 'C':
+        if obs.categorie == 'C':  # Carré
             pygame.draw.rect(screen, (0, 255, 0),
                              pygame.Rect(obs.centre[0] - obs.cote // 2,
                                          obs.centre[1] - obs.cote // 2,
                                          obs.cote, obs.cote))
-        elif obs.categorie == 'O':
-            pygame.draw.circle(screen, (0, 255, 0), (obs.centre[0], obs.centre[1]), obs.cote)
-        elif obs.categorie == 'R':
+        elif obs.categorie == 'O':  # Cercle
+            pygame.draw.circle(screen, (0, 255, 0), (int(obs.centre[0]), int(obs.centre[1])), int(obs.cote))
+        elif obs.categorie == 'R':  # Rectangle
             rect = pygame.Rect(
-                int(obs.centre[0] - obs.cote / 2-20),
-                int(obs.centre[1] - obs.cote_r / 2-20),
-                int(obs.cote_r),
-                int(obs.cote)
+                int(obs.centre[0] - obs.cote / 2),
+                int(obs.centre[1] - obs.cote_r / 2),
+                int(obs.cote),
+                int(obs.cote_r)
             )
             pygame.draw.rect(screen, (0, 255, 0), rect)
-            
+
 def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
-    
-    # Sauvegarder l'ancienne position du robot
-   #ancienne_position = (robot.x, robot.y)
-    # Récupérer le temps écoulé en secondes via l'horloge (on prend la première valeur du tuple)
-   # ancien_temps, _ = horloge.get_temps_ecoule()
-
-    # Mettre à jour la position du robot
-    #new_position = robot.calcule_new_coor()
-    #robot.x, robot.y = new_position
-
-    # Calculer la vitesse globale du robot
-   # vitesse_global = robot.compteur_de_vitesse(ancienne_position, ancien_temps)
-    #vitesses = (robot.vitesse_roue_gauche, robot.vitesse_roue_droite)
-
-
-    screen.fill((255, 255, 255))
+    screen.fill((255, 255, 255))  # Efface l'écran
     affichage_robot_sur_interface(screen, robot)
     affichage_obstacle_sur_interface(screen, environment.liste_obs)
-
-    # Afficher les informations (toujours redessinées pour actualiser le timer, etc.)
-    #affichage_infos_sur_interface(screen, environment, robot, horloge, vitesse_global, vitesses)
-    
-    # Utiliser  horloge pour limiter le rafraîchissement à 60 FPS
-    horloge.actualiser_affichage(60)
-    
-    # Mettre à jour uniquement les zones modifiées
-    pygame.display.update()
+    horloge.actualiser_affichage(60)  # Limite à 60 FPS
+    pygame.display.update()  # Met à jour l'affichage
 
