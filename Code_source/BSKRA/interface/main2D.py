@@ -33,7 +33,7 @@ class Simulation2D:
         while self.running:
             try:
                 # Mise à jour de l'horloge
-                self.horloge.update()
+                self.horloge.update(60)
                 # Ajoutez ici d'autres mises à jour si nécessaire (ex. robot, environnement)
                 time.sleep(1 / 60)  # Limite à 60 FPS
             except Exception as e:

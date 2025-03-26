@@ -82,6 +82,6 @@ def update(screen, environment, robot, horloge):
     screen.fill((255, 255, 255))  # Efface l'écran
     affichage_robot_sur_interface(screen, robot)
     affichage_obstacle_sur_interface(screen, environment.liste_obs)
-    horloge.actualiser_affichage(60)  # Limite à 60 FPS
+    horloge.update(60)  # Limite à 60 FPS
     pygame.display.update()  # Met à jour l'affichage
 

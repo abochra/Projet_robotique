@@ -6,7 +6,7 @@
 #  Il doit plutôt déléguer ces responsabilités à d'autres classes.
 
 # pas de robot c l'adapter qui ft le lien entre les 2
-
+import time
 class Controller():
         # constructeur du controller
         # Gère l'implémentation active du robot
@@ -77,6 +77,7 @@ class StrategieAvance():
         if not self.arret():
             self.adapter.set_vitesse(self.vitesse, self.vitesse)
             #print(f"distance {self.adapter.distance_parcourue } seuil {self.distance}")
+
             self.adapter.avancer()
             #self.adapter.maj_dist()
             if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret) :
