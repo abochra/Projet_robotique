@@ -33,13 +33,14 @@ class Controller():
             while not self.arret():
                 if not self.strategie[self.comd_cour].arret():
                     self.strategie[self.comd_cour].mise_a_jour()
-                    current_strategy = self.strategie[self.comd_cour]
-                    if current_strategy.mise_a_jour():  # Si la stratégie est terminée
-                        self.comd_cour += 1  # Passe à la stratégie suivante
+                    #current_strategy = self.strategie[self.comd_cour]
+                    # if current_strategy.mise_a_jour():  # Si la stratégie est terminée
+                    #     self.comd_cour += 1  # Passe à la stratégie suivante
                 else:
                     self.comd_cour += 1
-                    self.strategie[self.comd_cour].adapter.set_vitesse(0, 0)
-                    self.strategie[self.comd_cour].adapter.actif = False
+                    if self.comd_cour < len(self.strategie):
+                        self.strategie[self.comd_cour].adapter.set_vitesse(0, 0)
+                        self.strategie[self.comd_cour].adapter.actif = False
 
     def ajout_commandes(self,cmd):
         """ Ajout d'une commande à la liste strategies"""
@@ -49,7 +50,7 @@ class Controller():
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, distance, vitesse, adapter, d_arret = 45): # enlever la vitesse ? Constante ? 
+    def __init__(self, adapter, distance, vitesse, d_arret = 45): # enlever la vitesse ? Constante ? 
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -95,7 +96,7 @@ class StrategieAvance():
 
 
 class StrategieArretOb():
-    def __init__(self,adapter, d_arret = 45, distob = 0):
+    def __init__(self, adapter, d_arret = 45, distob = 0):
         """Constructeur de la strategie pour s'arreter a un obstacle/mur
         Initialise la distance, la vitesse et le robot
         :distob: distance a avoir entre le robot et l'obstacle 
@@ -141,7 +142,7 @@ class StrategieArretOb():
 
 
 class StrategieTourne():
-    def __init__(self, angle, adapter, v_angD=12, v_angG=10, precision=2):
+    def __init__(self, adapter, angle, v_angD=12, v_angG=10, precision=2):
         """
         Constructeur de la stratégie pour tourner.
         Initialise l'angle à tourner, la vitesse angulaire, et l'objet associé.

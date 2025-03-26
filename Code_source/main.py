@@ -1,5 +1,4 @@
 import threading
-import pygame
 from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur, AdapterSimule
 from BSKRA.controller import Controller
 from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
@@ -17,11 +16,11 @@ adapter = AdapterSimule(robot,environnement)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(50, 10, adapter),
+    StrategieAvance(adapter,50, 10),
     StrategieArretOb(adapter),
-    StrategieTourne(90,adapter),
-    StrategieTourne(45,adapter),
-    StrategieAvance(50, 10, adapter)
+    StrategieTourne(adapter, 90),
+    StrategieTourne(adapter,45),
+    StrategieAvance(adapter,50, 10)
    
 ]
 

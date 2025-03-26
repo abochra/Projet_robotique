@@ -26,7 +26,11 @@ class AdapterSimule:
 
     def tourner(self):
         """Fait tourner le robot sur place à une vitesse donnée"""
-        self.set_vitesse(-self.robot.vitesse_roue_gauche, self.robot.vitesse_roue_droite)
+        if self.angle_parcouru >= 0:
+            self.robot.set_vitesse_roues(self.robot.vitesse_roue_gauche,-self.robot.vitesse_roue_droite)
+        else:
+            self.robot.set_vitesse_roues(-self.robot.vitesse_roue_gauche,self.robot.vitesse_roue_droite) 
+
 
     def get_dist_obstacle(self):
         """Renvoie la distance à l'obstacle le plus proche détecté par le capteur"""
