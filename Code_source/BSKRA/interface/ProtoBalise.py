@@ -50,4 +50,40 @@ def detecter_centre_rouge(image_cv):
         return centre_x
     return None
 
+# Boucle principale
+centre_ecran = 160
+vitesse_avance = 1  # Vitesse à laquelle le robot essaiera d'avancer vers le cube
+vitesse_rotation = 1 # Vitesse de rotation pour aligner le robot avec le cube
 
+while True:
+    #  Met à jour la position du cube 
+    position_x_cube += 0.01 * direction_mouvement
+    p.resetBasePositionAndOrientation(identifiant_cube, [position_x_cube, 0.0, 0.6], orientation_initiale_cube)
+
+    #  Caméra et détection 
+    image_camera = obtenir_image_camera(identifiant_robot)
+    centre_x_detecte = detecter_centre_rouge(image_camera)
+
+    vitesse_lineaire = [0, 0, 0]
+    vitesse_angulaire = [0, 0, 0]
+
+    if centre_x_detecte is not None:
+        erreur_x = centre_x_detecte - centre_ecran
+        print("Centre détecté :", centre_x_detecte)
+        if abs(erreur_x) > 10:
+            # Ajuster la vitesse angulaire pour aligner le robot
+            angle_rotation = -vitesse_rotation * erreur_x
+            vitesse_angulaire = [0, 0, angle_rotation]
+            # Le robot avance seulement si le cube est à peu près centré horizontalement
+        else:
+            vitesse_lineaire = [vitesse_avance, 0, 0] # Avancer vers le cube
+            vitesse_angulaire = [0, 0, 0]
+    else:
+        print("Balise non détectée")
+        vitesse_lineaire = [0, 0, 0]
+        vitesse_angulaire = [0, 0, 0.1] # Tourner légèrement pour chercher la balise
+
+    p.resetBaseVelocity(identifiant_robot, linearVelocity=vitesse_lineaire, angularVelocity=vitesse_angulaire)
+
+    p.stepSimulation()
+    time.sleep(1 / 60)
