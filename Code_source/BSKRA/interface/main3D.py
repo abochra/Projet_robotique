@@ -11,6 +11,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".
 from BSKRA.controller.Controller_StrategiesMouvements import Controller, StrategieAvance
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
+from BSKRA.simulation.AdapterSimule import AdapterSimule
 
 
 
@@ -39,6 +40,7 @@ class Simulation3D:
 
         # Création du robot
         self.robot = Robot(x=10, y=10)
+        self.adapter = AdapterSimule(self.robot, self.environnement)
         self.robotId = p.loadURDF("r2d2.urdf", basePosition=[self.robot.x / 10, self.robot.y / 10, 0.2])
 
         # Ajout des obstacles dans PyBullet
@@ -50,12 +52,12 @@ class Simulation3D:
             self.obstacle_ids.append(body)
 
         # Création d'une stratégie d'avancement
-        self.strategie = StrategieAvance(distance=50, vitesse=1, robot=self.robot)
+        self.strategie = StrategieAvance(self.adapter, distance=50, vitesse=1)
         self.controller = Controller([self.strategie])
 
     def update(self):
         """Met à jour la position du robot en fonction de la simulation PyBullet."""
-        self.controller.start()  # Lancer le contrôleur dans un thread séparé
+        self.controller.update()  # Lancer le contrôleur dans un thread séparé
 
         while self.running:
             # Lire la position mise à jour du robot
