@@ -28,19 +28,16 @@ class Controller():
             return False 
 
     def update(self):
-        """ le main du controleur """
-        if self.actif : 
+        """Le main du contrôleur."""
+        if self.actif:
             while not self.arret():
-                if not self.strategie[self.comd_cour].arret():
-                    self.strategie[self.comd_cour].mise_a_jour()
-                    #current_strategy = self.strategie[self.comd_cour]
-                    # if current_strategy.mise_a_jour():  # Si la stratégie est terminée
-                    #     self.comd_cour += 1  # Passe à la stratégie suivante
+                current_strategy = self.strategie[self.comd_cour]
+                if not current_strategy.arret():  # Si la stratégie actuelle n'est pas terminée
+                    current_strategy.mise_a_jour()  # Met à jour la stratégie
                 else:
-                    self.comd_cour += 1
-                    if self.comd_cour < len(self.strategie):
-                        self.strategie[self.comd_cour].adapter.set_vitesse(0, 0)
-                        self.strategie[self.comd_cour].adapter.actif = False
+                    self.comd_cour += 1  # Passe à la stratégie suivante
+                    if self.comd_cour < len(self.strategie):  # Si une stratégie suivante existe
+                        self.strategie[self.comd_cour].start()  # Démarre la stratégie suivante
 
     def ajout_commandes(self,cmd):
         """ Ajout d'une commande à la liste strategies"""
@@ -74,23 +71,19 @@ class StrategieAvance():
 
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
-        if not self.arret():
-            self.adapter.set_vitesse(self.vitesse, self.vitesse)
-            #print(f"distance {self.adapter.distance_parcourue } seuil {self.distance}")
-
-            self.adapter.avancer()
-            #self.adapter.maj_dist()
-            if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret) :
-                self.arret()
-
+        if not self.arret():  # Vérifie si la stratégie doit continuer
+            self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
+            self.adapter.avancer()  # Fait avancer le robot
+        else:
+            self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
     def arret(self):
-        """Vérifie si la distance parcourue a atteint la distance cible et arrête le robot."""
-        print(f"distane {self.adapter.distance_parcourue } seuil {self.distance}")
-        if self.adapter.distance_parcourue >= self.distance or self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
-            self.adapter.stop()
-            self.adapter.reinit_dist()
-            self.adapter.robot.control = False
+        """Vérifie si la distance parcourue a atteint la distance cible ou si un obstacle est détecté."""
+        if self.adapter.distance_parcourue >= self.distance or \
+           self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
+            self.adapter.stop()  # Arrête le robot
+            self.adapter.reinit_dist()  # Réinitialise la distance parcourue
+            self.adapter.robot.control = False  # Désactive le contrôle du robot
             return True
         return False
     
