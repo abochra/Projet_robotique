@@ -37,12 +37,14 @@ class AdapterSimule:
         _, _, dist = self.robot.capteur.detecter_obstacle(self.environment) # on prend la distance a l'obstacle 
         return dist
 
+    
     def get_distance_parcourue(self):
         """Retourne la distance totale parcourue""" 
-        self.distance_parcourue += math.sqrt((self.robot.x - self.x_prec)**2 + (self.robot.y - self.y_prec)**2)
+        distance= math.sqrt((self.robot.x - self.x_prec)**2 + (self.robot.y - self.y_prec)**2)
+        self.distance_parcourue += distance
         self.x_prec=self.robot.x
         self.y_prec=self.robot.y
-        return self.distance_parcourue
+        return distance
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
