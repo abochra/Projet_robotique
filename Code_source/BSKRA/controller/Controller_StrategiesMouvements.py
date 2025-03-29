@@ -30,7 +30,7 @@ class Controller():
     def update(self):
         """Le main du contrôleur."""
         if self.actif:
-            while not self.arret():
+            if not self.arret():
                 current_strategy = self.strategie[self.comd_cour]
                 if not current_strategy.arret():  # Si la stratégie actuelle n'est pas terminée
                     current_strategy.mise_a_jour()  # Met à jour la stratégie
@@ -67,19 +67,19 @@ class StrategieAvance():
         self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
 
         self.d_parcouru = 0
-        self.adapter.reinit()
 
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if not self.arret():  # Vérifie si la stratégie doit continuer
             self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
             self.adapter.avancer()  # Fait avancer le robot
+            self.d_parcouru+=self.adapter.get_distance_parcourue()
         else:
             self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible ou si un obstacle est détecté."""
-        if self.adapter.distance_parcourue >= self.distance or \
+        if self.d_parcouru >= self.distance or \
            self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
             self.adapter.stop()  # Arrête le robot
             self.adapter.reinit_dist()  # Réinitialise la distance parcourue
