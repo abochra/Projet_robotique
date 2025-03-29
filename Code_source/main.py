@@ -16,11 +16,11 @@ adapter = AdapterSimule(robot,environnement)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(adapter,5, 10),
-    StrategieArretOb(adapter),
-    StrategieTourne(adapter, 90),
-    StrategieTourne(adapter,45),
-    StrategieAvance(adapter,50, 10)
+    StrategieAvance(adapter,99999, 10)#,
+    #StrategieArretOb(adapter),
+    # StrategieTourne(adapter, 90),
+    # StrategieTourne(adapter,45),
+    
    
 ]
 

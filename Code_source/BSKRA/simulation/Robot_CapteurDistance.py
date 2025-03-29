@@ -111,7 +111,7 @@ class CapteurDistance:
             check_y = self.robot.y - d * math.sin(math.radians(self.robot.orientation))
             
             # Debugging pour vérifier les coordonnées
-            print(f"Checking position: ({check_x}, {check_y}), distance: {d}")
+            #print(f"Checking position: ({check_x}, {check_y}), distance: {d}")
             
             # Vérification des limites et des obstacles
             if environnement.hors_limite(check_x, check_y):
