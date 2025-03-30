@@ -16,9 +16,9 @@ adapter = AdapterSimule(robot,environnement)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(adapter,99999, 10)#,
+    StrategieAvance(adapter,100, 10),
     #StrategieArretOb(adapter),
-    # StrategieTourne(adapter, 90),
+   #  StrategieTourne(adapter, 90)#,
     # StrategieTourne(adapter,45),
     
    
@@ -36,7 +36,7 @@ def run_simulation():
 # Exécuter la simulation dans un thread séparé
 sim_thread = threading.Thread(target=run_simulation, daemon=True)
 sim_thread.start()
-
 # Initialisation de Pygame
 simulation_2d = Simulation2D(obstacles, robot, environnement, horloge)
 simulation_2d.start()
+

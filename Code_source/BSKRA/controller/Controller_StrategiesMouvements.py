@@ -61,19 +61,18 @@ class StrategieAvance():
         self.vitesse = vitesse
         self.d_arret = d_arret
 
-
     def start(self):
         """Lance la stratégie."""
         self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
-
         self.d_parcouru = 0
+        self.adapter.reinit_dist()
 
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if not self.arret():  # Vérifie si la stratégie doit continuer
             self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
             self.adapter.avancer()  # Fait avancer le robot
-            self.d_parcouru+=self.adapter.get_distance_parcourue()
+            self.d_parcouru=self.adapter.get_distance_parcourue()
         else:
             self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
@@ -82,7 +81,6 @@ class StrategieAvance():
         if self.d_parcouru >= self.distance or \
            self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
             self.adapter.stop()  # Arrête le robot
-            self.adapter.reinit_dist()  # Réinitialise la distance parcourue
             self.adapter.robot.control = False  # Désactive le contrôle du robot
             return True
         return False
