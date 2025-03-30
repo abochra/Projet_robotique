@@ -79,7 +79,7 @@ class StrategieAvance():
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible ou si un obstacle est détecté."""
         if self.d_parcouru >= self.distance or \
-           self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret):
+           self.adapter.get_dist_obstacle() < 40:
             self.adapter.stop()  # Arrête le robot
             self.adapter.robot.control = False  # Désactive le contrôle du robot
             return True
