@@ -26,6 +26,7 @@ class AdapterReel:
         self.robot.set_motor_dps(1, dps1)
         self.robot.set_motor_dps(2, dps2)
         print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
+        
     def tourner(self,dps):
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
         """
@@ -67,7 +68,8 @@ class AdapterReel:
 
     def stop(self):
         """ Arrête le robot proxy"""
-        self.robot.set_motor_dps(3, 0)
+        self.robot.set_motor_dps(1, 0)
+        self.robot.set_motor_dps(2, 0)
         print("Mockup: Arrêt du robot.")
 
     
