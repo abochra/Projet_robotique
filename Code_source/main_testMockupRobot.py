@@ -6,3 +6,7 @@ import time
 mockup = MockupRobot()
 adapter = AdapterReel(mockup)
 
+# Création des stratégies
+strategie1 = StrategieAvance(adapter, distance=200, vitesse=1)  # avancer de 200 mm
+strategie2 = StrategieTourne(adapter, angle=90, v_ang=1)        # tourner de 90°
+
