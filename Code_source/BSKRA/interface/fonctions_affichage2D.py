@@ -45,10 +45,11 @@ def affichage_roues_robot_sur_interface(screen, robot, wheel):
     pygame.draw.rect(screen, (0, 255, 0),
                      (right_wheel_x - wheel_width//2, right_wheel_y - wheel_height//2, wheel_width, wheel_height))
 
-def affichage_robot_sur_interface(screen, robot):
+def affichage_robot_sur_interface(screen, robot, environment):
     """Affichage du robot sur l'interface graphique
     :screen: la surface sur laquelle afficher
     :robot: le robot qu'on affiche
+    :environment: l'environnement dans lequel évolue le robot
     """
     # Dessin du robot (cercle bleu)
     pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 23.4)
@@ -58,6 +59,11 @@ def affichage_robot_sur_interface(screen, robot):
     pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 11.7)
     # Dessin des roues
     affichage_roues_robot_sur_interface(screen, robot, (10, 5, 28.4))  # Largeur, hauteur et décalage des roues
+    # Dessin du capteur de distance (ligne rouge)
+    capteur_distance = robot.capteur
+    obs_x, obs_y, distance = capteur_distance.detecter_obstacle(environment, max_distance=200, step=5)
+    if distance is not None:
+        pygame.draw.line(screen, (255, 0, 0), (int(robot.x), int(robot.y)), (int(obs_x), int(obs_y)), 2)
 
 
 def affichage_obstacle_sur_interface(screen, liste):
@@ -82,7 +88,7 @@ def affichage_obstacle_sur_interface(screen, liste):
 def update(screen, environment, robot, horloge):
     """Met à jour l'affichage graphique en fonction de l'état du robot et de l'environnement."""
     screen.fill((255, 255, 255))  # Efface l'écran
-    affichage_robot_sur_interface(screen, robot)
+    affichage_robot_sur_interface(screen, robot, environment)
     affichage_obstacle_sur_interface(screen, environment.liste_obs)
     horloge.update(60)  # Limite à 60 FPS
     pygame.display.update()  # Met à jour l'affichage
