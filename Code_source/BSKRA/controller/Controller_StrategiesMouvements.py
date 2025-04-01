@@ -199,6 +199,8 @@ class StrategieContourneObstacle():
         if not self.arret():
             self.adapter.set_vitesse(self.vitesse, self.vitesse)
             self.d_parcouru += self.adapter.get_distance_parcourue()
+            print(f"Distance parcouru (contourne) : {self.d_parcouru}, Distance cible : {self.distance}")
+
         else:
             self.adapter.set_vitesse(0, 0)
 
