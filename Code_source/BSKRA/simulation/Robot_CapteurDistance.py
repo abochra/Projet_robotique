@@ -22,8 +22,8 @@ class Robot:
         self.vitesse_roue_gauche = 0  # angulaire deg/s (dps)
         self.vitesse_roue_droite = 0   # angulaire deg/s (dps)
 
-        self.ecart_roue = 0.5  # distance entre les roues (cm)
-        self.rayon_roue = 1 # rayon des roues : elles ont le meme
+        self.ecart_roue = 11.7  # distance entre les roues (cm)
+        self.rayon_roue = 6.6 # rayon des roues : elles ont le meme
 
         self.capteur = CapteurDistance(self)  # Association avec un capteur de distance
 
@@ -45,12 +45,15 @@ class Robot:
         delta_t = t_actuel - self._last_time
         self._last_time = t_actuel
 
+        AngleG = self.vitesse_roue_gauche * delta_t * 360  # degre/s * temps *s = degre
+        AngleD = self.vitesse_roue_droite * delta_t * 360
+
         # Avancement des encodeurs
-        self.angle_gauche += self.vitesse_roue_gauche * delta_t * 360  # degre/s * temps *s = degre
-        self.angle_droit += self.vitesse_roue_droite * delta_t * 360
+        self.angle_gauche += AngleG  # degre/s * temps *s = degre
+        self.angle_droit += AngleD
         
-        v_gauche = (self.angle_gauche / 360) * (2 * math.pi * self.rayon_roue)  # v = r * ω (physique...)
-        v_droite = (self.angle_droit / 360) * (2 * math.pi * self.rayon_roue)
+        v_gauche = (AngleG / 360) * (2 * math.pi * self.rayon_roue)  # v = r * ω (physique...)
+        v_droite = (AngleD / 360) * (2 * math.pi * self.rayon_roue)
 
         # Vitesse linéaire (moyenne des deux)
             # positive : Le robot se déplace en avant
@@ -75,7 +78,13 @@ class Robot:
         self.x = new_x
         self.y = new_y
 
-    
+    def reset_encoder(self):
+        """
+        Fixe l'offset des moteurs à 0 (en degres)
+        """
+        self.angle_gauche = 0
+        self.angle_droit = 0
+        
     def compteur_de_vitesse(self, ancienne_position, ancien_temps):
         """Calculer la vitesse du robot.
         :robot: l'objet dont on étudie la vitesse

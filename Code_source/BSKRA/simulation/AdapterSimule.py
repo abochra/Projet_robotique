@@ -13,7 +13,6 @@ class AdapterSimule:
 
         self.x_prec = self.robot.x
         self.y_prec = self.robot.y
-
         self.or_prec = self.robot.orientation
 
         self.actif = True
@@ -48,12 +47,10 @@ class AdapterSimule:
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
-        ang_g = self.robot.angle_gauche
-        ang_d = self.robot.angle_droit
-
-        dist_g = (ang_g / 360) * (2 * math.pi * self.robot.rayon_roue)
-        dist_d = (ang_d / 360) * (2 * math.pi * self.robot.rayon_roue)
-
+        ang_g, ang_d = self.robot.angle_gauche,self.robot.angle_droit
+        self.robot.reset_encoder()
+        dist_g = (ang_g / 360) * self.robot.ecart_roue
+        dist_d = (ang_d / 360) * self.robot.ecart_roue
         angle_rad = (dist_g - dist_d) / self.robot.ecart_roue
         return math.degrees(angle_rad)
 

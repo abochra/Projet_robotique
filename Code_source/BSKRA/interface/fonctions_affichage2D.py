@@ -51,11 +51,11 @@ def affichage_robot_sur_interface(screen, robot):
     :robot: le robot qu'on affiche
     """
     # Dessin du robot (cercle bleu)
-    pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 10)
+    pygame.draw.circle(screen, (0, 0, 255), (int(robot.x), int(robot.y)), 23.4)
     # Dessin de la face avant (point rouge)
-    dot_x = robot.x + 15 * math.cos(math.radians(robot.orientation))
-    dot_y = robot.y - 15 * math.sin(math.radians(robot.orientation))
-    pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 5)
+    dot_x = robot.x + 28.4 * math.cos(math.radians(robot.orientation))
+    dot_y = robot.y - 28.4 * math.sin(math.radians(robot.orientation))
+    pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 11.7)
 
 
 def affichage_obstacle_sur_interface(screen, liste):
