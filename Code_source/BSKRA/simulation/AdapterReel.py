@@ -12,7 +12,7 @@ class AdapterReel:
 
     def __init__(self, MockupRobot):
         print("Initialisation du mockup du robot physique.")
-        self.robot = Robot2I013()
+        self.robot = MockupRobot
         self.distance_parcourue = 0
         self.angle_parcouru = 0
 
@@ -21,18 +21,23 @@ class AdapterReel:
     def get_distance_parcourue(self):
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
-        # Utilisation de la méthode get_motor_position pour simuler la mise à jour de la distance
-        positions = self.robot.get_motor_position()
-        self.distance_parcourue = (positions[0] + positions[1]) / 2
+        ang_g, ang_d = self.robot.get_motor_position()
+        self.robot.offset_motor_encoder(self.MOTOR_LEFT_RIGHT, 0)
+        dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
+        dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
         print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
+        return (dist_g + dist_d)/2
 
     def get_angle_parcouru(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de l'angle
-        positions = self.robot.get_motor_position()
-        self.angle_parcouru = (positions[0] - positions[1]) / 2
+        ang_g, ang_d = self.robot.get_motor_position()
+        self.robot.offset_motor_encoder(self.MOTOR_LEFT_RIGHT, 0)
+        dist_d = (ang_d/360) * math.pi * self.robot.WHEEL_CIRCUMFERENCE
+        dist_g = (ang_g/360) * math.pi * self.robot.WHEEL_CIRCUMFERENCE
         print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
+        return math.degrees((dist_g-dist_d)/self.robot.WHEEL_BASE_WIDTH)
 
     def tourner(self):
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
