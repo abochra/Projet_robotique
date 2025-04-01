@@ -16,25 +16,33 @@ class TestRobot(unittest.TestCase):
         self.assertEqual(self.robot.x, 0)
         self.assertEqual(self.robot.y, 0)
         self.assertEqual(self.robot.orientation, 0)
+        self.assertEqual(self.robot.vitesse_roue_gauche, 0)
+        self.assertEqual(self.robot.vitesse_roue_droite, 0)
+
+    def test_mettre_a_jour_etat(self):
+        """Test de mise à jour de l'état après un déplacement."""
+        self.robot.set_vitesse_roues(10, 10)
+        x_avant, y_avant = self.robot.x, self.robot.y
+        x_apres, y_apres = self.robot.mettre_a_jour_etat()
+        self.assertNotEqual((x_avant, y_avant), (x_apres, y_apres))
 
     def test_set_vitesse_roues(self):
         self.robot.set_vitesse_roues(10, 15)
         self.assertEqual(self.robot.vitesse_roue_gauche, 10)
         self.assertEqual(self.robot.vitesse_roue_droite, 15)
+    
+    def test_get_motor_position(self):
+        """Test de la récupération de la position des encodeurs moteurs."""
+        self.robot.angle_gauche = 30
+        self.robot.angle_droit = 45
+        self.assertEqual(self.robot.get_motor_position(), (30, 45))
 
-    def test_calculer_vitesse(self):
-        self.robot.set_vitesse_roues(10, 20)
-        v_lin, v_ang = self.robot.calculer_vitesse()
-        # v_lin = (r * v_g + r * v_d) / 2 => (1*10 + 1*20) / 2 = 15
-        # v_ang = (r * v_d - r * v_g) / ecart => (20 - 10)/0.5 = 20
-        self.assertAlmostEqual(v_lin, 15)
-        self.assertAlmostEqual(v_ang, 20)
-
-    def test_calcule_new_coor(self):
-        self.robot.set_vitesse_roues(10, 10)  # Robot va tout droit
-        new_x, new_y = self.robot.calcule_new_coor()
-        self.assertTrue(isinstance(new_x, float))
-        self.assertTrue(isinstance(new_y, float))
+    def test_reset_encoder(self):
+        """Test de la réinitialisation des encodeurs moteurs."""
+        self.robot.angle_gauche = 50
+        self.robot.angle_droit = 60
+        self.robot.reset_encoder()
+        self.assertEqual(self.robot.get_motor_position(), (0, 0))
 
     def test_aller_en_avant(self):
         self.robot.set_vitesse_roues(10, 10)
@@ -51,11 +59,6 @@ class TestRobot(unittest.TestCase):
         vitesse = self.robot.compteur_de_vitesse(ancienne_position, ancien_temps)
         self.assertTrue(vitesse > 0)
 
-    def test_mise_a_jour_distance(self):
-        self.robot.mise_a_jour_distance(5)
-        self.assertEqual(self.robot.distance_parcourue, 5)
-        self.robot.mise_a_jour_distance(3)
-        self.assertEqual(self.robot.distance_parcourue, 8)
 
 if __name__ == '__main__':
     unittest.main()
