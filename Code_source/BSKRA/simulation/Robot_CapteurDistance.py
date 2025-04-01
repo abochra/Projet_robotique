@@ -39,7 +39,7 @@ class Robot:
         self.vitesse_roue_gauche = vitesse_gauche
         self.vitesse_roue_droite = vitesse_droite
         
-    def calculer_vitesse(self):
+    def mettre_a_jour_etat(self):
         """Calcule la vitesse linéaire et angulaire du robot."""
         t_actuel = time.time()
         delta_t = t_actuel - self._last_time
@@ -55,18 +55,12 @@ class Robot:
         # Vitesse linéaire (moyenne des deux)
             # positive : Le robot se déplace en avant
             # négative : Le robot se déplace en arrière
-        vitesse_lineaire = (v_gauche + v_droite) / 2
+        distance = (v_gauche + v_droite) / 2
         
         # Vitesse angulaire (différence entre les vitesses des roues) direction de rotation du robot
             # positive :  le robot tourne dans le sens horaire (vers la droite)
             # negative :  Le robot tourne dans le sens antihoraire (vers la gauche)
-        vitesse_angulaire = (v_droite - v_gauche) / self.ecart_roue # radians
-
-        return vitesse_lineaire, vitesse_angulaire
-
-    def calcule_new_coor(self):
-        """Calcule les prochaines coordonnée du robot """
-        distance, vitesse_angle = self.calculer_vitesse()
+        vitesse_angle = (v_droite - v_gauche) / self.ecart_roue # radians
 
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle)
@@ -77,7 +71,7 @@ class Robot:
         return new_x, new_y
 
     def aller_en_avant(self):
-        new_x, new_y = self.calcule_new_coor()
+        new_x, new_y = self.mettre_a_jour_etat()
         self.x = new_x
         self.y = new_y
 
