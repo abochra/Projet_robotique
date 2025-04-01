@@ -23,8 +23,8 @@ class AdapterReel:
         :dpsG: degré par seconde souhaité
         :dpsD: 
         """
-        self.robot.set_motor_dps("left", dps1)
-        self.robot.set_motor_dps("right", dps2)
+        self.robot.set_motor_dps(1, dps1)
+        self.robot.set_motor_dps(2, dps2)
         print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
         self.maj()
 
