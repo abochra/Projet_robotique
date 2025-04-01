@@ -40,11 +40,14 @@ class AdapterSimule:
     
     def get_distance_parcourue(self):
         """Met à jour la distance totale parcourue et la renvoie""" 
-        distance= math.sqrt((self.robot.x - self.x_prec)**2 + (self.robot.y - self.y_prec)**2)
-        self.distance_parcourue += distance
-        self.x_prec=self.robot.x
-        self.y_prec=self.robot.y
-        return self.distance_parcourue
+        ang_g = self.robot.angle_gauche
+        ang_d = self.robot.angle_droit
+
+        dist_g = (ang_g / 360) * (2 * math.pi * self.robot.rayon_roue)
+        dist_d = (ang_d / 360) * (2 * math.pi * self.robot.rayon_roue)
+
+        distance = (dist_g + dist_d) / 2
+        return distance
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""

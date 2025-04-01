@@ -66,13 +66,13 @@ class Robot:
 
     def calcule_new_coor(self):
         """Calcule les prochaines coordonnée du robot """
-        vitesse, vitesse_angle = self.calculer_vitesse()
+        distance, vitesse_angle = self.calculer_vitesse()
 
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle)
 
-        new_x = self.x + vitesse * math.cos(math.radians(self.orientation))
-        new_y = self.y - vitesse * math.sin(math.radians(self.orientation))
+        new_x = self.x + distance * math.cos(math.radians(self.orientation))
+        new_y = self.y - distance * math.sin(math.radians(self.orientation))
         return new_x, new_y
 
     def aller_en_avant(self):
