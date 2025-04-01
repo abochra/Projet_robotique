@@ -43,7 +43,7 @@ class AdapterSimule:
         self.distance_parcourue += distance
         self.x_prec=self.robot.x
         self.y_prec=self.robot.y
-        return self.distance_parcourue
+        return distance
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
