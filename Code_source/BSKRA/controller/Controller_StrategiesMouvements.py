@@ -86,54 +86,6 @@ class StrategieAvance():
             return True
         return False
     
-
-
-class StrategieArretOb():
-    def __init__(self, adapter, d_arret = 45, distob = 0):
-        """Constructeur de la strategie pour s'arreter a un obstacle/mur
-        Initialise la distance, la vitesse et le robot
-        :distob: distance a avoir entre le robot et l'obstacle 
-        :vitesse: vitesse des roues 
-        :robot: objet associe
-        """
-        #self.actif = False 
-        self.distob = distob # au debut grand espace entre les deux et a mesur qu'on avance diminue et il faut qu'il soit inf ou eg a d_arret
-    
-        self.adapter = adapter
-        self.d_arret = d_arret  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
-           
-    def start(self): 
-        """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
-        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies
-        self.distob = self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret) #important
-        self.adapter.reinit()
-        #self.actif = True  # La stratégie est maintenant active
-
-    def mise_a_jour(self):
-        """Mise a jour de la strategie pour que le robot avance 
-        """
-        if not self.arret(): 
-            self.distob = self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret)
-        else : 
-            self.adapter.set_vitesse(0,0)
-
-    def arret(self):
-        """Vérifie si la distance parcourue par le robot a atteint ou dépassé la distance 
-        voulue ou bien
-        si le capteur de distance du robot a détecté un obstacle à une distance inférieure à 3
-        fois le rayon de la roue. 
-        Si l'une de ces conditions : arrête le robot et retourne True
-        """
-        if self.distob <= self.d_arret:
-            self.adapter.stop()
-            self.adapter.reinit()
-            #self.actif = False
-            self.adapter.robot.control = False 
-            return True
-        return False
-
-
-
 class StrategieTourne():
     def __init__(self, adapter, angle, v_ang=0.5, precision=2):
         """
@@ -232,10 +184,10 @@ class StrategieContourneObstacle():
                 self.adapter.set_vitesse(0, 0)
 
                 listeStrat = [
-                    StrategieTourne(self.adapter, 90, 2),
+                    StrategieTourne(self.adapter, 90),
                     # StrategieAvance(self.adapter, 20, 10),
                     StrategieContourneObstacle(self.adapter, 20, 10),
-                    StrategieTourne(self.adapter, -90, 2)
+                    StrategieTourne(self.adapter, -90)
                 ]
                 self.controller_contournement = Controller(listeStrat)
                 self.en_contournement = True
@@ -257,4 +209,47 @@ class StrategieContourneObstacle():
             return True
         return False
 
+class StrategieArretOb():
+    def __init__(self, adapter, d_arret = 45, distob = 0):
+        """Constructeur de la strategie pour s'arreter a un obstacle/mur
+        Initialise la distance, la vitesse et le robot
+        :distob: distance a avoir entre le robot et l'obstacle 
+        :vitesse: vitesse des roues 
+        :robot: objet associe
+        """
+        #self.actif = False 
+        self.distob = distob # au debut grand espace entre les deux et a mesur qu'on avance diminue et il faut qu'il soit inf ou eg a d_arret
+    
+        self.adapter = adapter
+        self.d_arret = d_arret  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
+           
+    def start(self): 
+        """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
+        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies
+        self.distob = self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret) #important
+        self.adapter.reinit()
+        #self.actif = True  # La stratégie est maintenant active
+
+    def mise_a_jour(self):
+        """Mise a jour de la strategie pour que le robot avance 
+        """
+        if not self.arret(): 
+            self.distob = self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret)
+        else : 
+            self.adapter.set_vitesse(0,0)
+
+    def arret(self):
+        """Vérifie si la distance parcourue par le robot a atteint ou dépassé la distance 
+        voulue ou bien
+        si le capteur de distance du robot a détecté un obstacle à une distance inférieure à 3
+        fois le rayon de la roue. 
+        Si l'une de ces conditions : arrête le robot et retourne True
+        """
+        if self.distob <= self.d_arret:
+            self.adapter.stop()
+            self.adapter.reinit()
+            #self.actif = False
+            self.adapter.robot.control = False 
+            return True
+        return False
 
