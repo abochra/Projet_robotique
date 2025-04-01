@@ -21,6 +21,7 @@ strategies = [
     StrategieTourne(adapter, 90),
     StrategieContourneObstacle(adapter,1000, 10),
     
+    
    
 ]
 
