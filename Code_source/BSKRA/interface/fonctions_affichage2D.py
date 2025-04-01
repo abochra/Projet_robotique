@@ -56,6 +56,8 @@ def affichage_robot_sur_interface(screen, robot):
     dot_x = robot.x + 28.4 * math.cos(math.radians(robot.orientation))
     dot_y = robot.y - 28.4 * math.sin(math.radians(robot.orientation))
     pygame.draw.circle(screen, (255, 0, 0), (int(dot_x), int(dot_y)), 11.7)
+    # Dessin des roues
+    affichage_roues_robot_sur_interface(screen, robot, (10, 5, 28.4))  # Largeur, hauteur et décalage des roues
 
 
 def affichage_obstacle_sur_interface(screen, liste):
