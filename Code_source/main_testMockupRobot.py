@@ -17,8 +17,8 @@ controller = Controller(liste_strategies)
 print("\n=== Début des stratégies ===")
 while controller.actif:
     controller.update()
-    print("Distance actuelle :", adapter.get_distance_parcourue())
-    print("Angle actuel :", adapter.get_angle_parcouru())
+    # print("Distance actuelle :", adapter.get_distance_parcourue())
+    # print("Angle actuel :", adapter.get_angle_parcouru())
 
     time.sleep(0.1)  # Simulation du pas de temps
 
