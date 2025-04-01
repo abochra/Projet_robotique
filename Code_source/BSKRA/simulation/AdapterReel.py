@@ -18,6 +18,28 @@ class AdapterReel:
 
     # Fonctions de test du mockup qui utilisent les fonctions du robot réel
 
+    def set_vitesse(self, dps1, dps2):
+        """ fait avancer le robot proxy à la vitesse donnée
+        :dpsG: degré par seconde souhaité
+        :dpsD: 
+        """
+        self.robot.set_motor_dps("left", dps1)
+        self.robot.set_motor_dps("right", dps2)
+        print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
+        self.maj()
+
+    def tourner(self):
+        """ Fait tourner le robot à une vitesse angulaire donnée au proxy
+        """
+        self.robot.set_motor_dps("left", 100)
+        self.robot.set_motor_dps("right", -100)
+        print("Mockup: Le robot tourne.")
+
+    def get_dist_obstacle(self):
+        """ Renvoie la distance à l'obstacle le plus proche détecté par le capteur
+        """
+        return self.robot.get_distance()
+    
     def get_distance_parcourue(self):
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
@@ -39,34 +61,20 @@ class AdapterReel:
         print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
         return math.degrees((dist_g-dist_d)/self.robot.WHEEL_BASE_WIDTH)
 
-    def tourner(self):
-        """ Fait tourner le robot à une vitesse angulaire donnée au proxy
-        """
-        self.robot.set_motor_dps("left", 100)
-        self.robot.set_motor_dps("right", -100)
-        print("Mockup: Le robot tourne.")
+    
 
     def stop(self):
         """ Arrête le robot proxy"""
         self.robot.set_motor_dps("left", 0)
         self.robot.set_motor_dps("right", 0)
         print("Mockup: Arrêt du robot.")
-        
-    def get_distance_capteur(self):
-        return self.robot.get_distance()
+
+    
 
     def get_image(self):
         return self.robot.get_image()
 
-    def set_vitesse(self, dps1, dps2):
-        """ fait avancer le robot proxy à la vitesse donnée
-        :dpsG: degré par seconde souhaité
-        :dpsD: 
-        """
-        self.robot.set_motor_dps("left", dps1)
-        self.robot.set_motor_dps("right", dps2)
-        print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
-        self.maj()
+    
 
     def reinit_dist(self):
         """ réinitialiser la distance parcourue par le adapter robot
