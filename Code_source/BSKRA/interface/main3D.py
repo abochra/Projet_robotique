@@ -19,10 +19,13 @@ class Simulation3D:
         self.running = True
 
         # Connexion à PyBullet (GUI pour affichage)
-        self.physicsClient = p.connect(p.GUI)
+        try:
+            self.physicsClient = p.connect(p.GUI)
+        except Exception as e:
+            print(f"Erreur de connexion à PyBullet: {e}")
+            sys.exit(1)
+        
         p.setAdditionalSearchPath(pybullet_data.getDataPath())
-
-        # Configuration de l'environnement
         p.setGravity(0, 0, -9.81)
 
         # Création du sol
@@ -57,7 +60,7 @@ class Simulation3D:
             self.obstacle_ids.append(body)
 
         # Création d'une stratégie d'avancement
-        self.strategie = StrategieAvance(self.adapter, distance=50, vitesse=1)
+        self.strategie = StrategieAvance(self.adapter, distance=50, vitesse=1)  # Adjust speed as necessary
         self.controller = Controller([self.strategie])
 
     def update(self):
