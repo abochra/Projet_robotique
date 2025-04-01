@@ -1,3 +1,5 @@
+import math
+
 class MockupRobot():
     """MockUp du robot réel
 
@@ -21,10 +23,13 @@ class MockupRobot():
         Tourne la tête du robot.
     """
     def __init__(self):
-        self.WHEEL_BASE_WIDTH = 10
-        self.WHEEL_DIAMETER = 14
+        self.WHEEL_BASE_WIDTH = 117 # distance (mm) ecart entre les roues.
+        self.WHEEL_DIAMETER = 66.5 #  diametre des roues (mm)
+        self.WHEEL_BASE_CIRCUMFERENCE = self.WHEEL_BASE_WIDTH * math.pi # perimetre du cercle de rotation (mm)
+        self.WHEEL_CIRCUMFERENCE      = self.WHEEL_DIAMETER   * math.pi # perimetre de la roue (mm)
         self.MOTOR_LEFT = 3
         self.MOTOR_RIGHT = 5
+
         self.LED_LEFT_EYE = 7
         self.LED_RIGHT_EYE = 8
         self.LED_LEFT_BLINKER = 9
