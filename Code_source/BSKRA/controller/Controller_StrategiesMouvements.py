@@ -17,7 +17,9 @@ class Controller():
         super().__init__() # herite de thread pour exec les strat en continu 
         self.actif = True # etat actif et fonctionne
         self.strategie = strats # liste strats
-        self.comd_cour = 0 # indice commande courante que le controller est en train de realiser 
+        self.comd_cour = 0 # indice commande courante que le controller est en train de realiser
+        if self.strategie:  # Démarrer la première stratégie
+            self.strategie[0].start()
 
     def arret(self):
         """ Vérifie si toutes les stratégies sont terminées """
