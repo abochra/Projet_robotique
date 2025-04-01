@@ -255,4 +255,85 @@ class StrategieArretOb():
             self.adapter.robot.control = False 
             return True
         return False
+    
 
+class StrategieMurPlusProche():
+    def __init__(self, adapter, d_arret=45):
+        """Constructeur de la stratégie pour s'arrêter à un mur ou obstacle le plus proche.
+        :adapter: objet associé
+        :d_arret: distance à laquelle le robot doit s'arrêter par rapport au mur
+        """
+        self.adapter = adapter
+        self.d_arret = d_arret  # Distance d'arrêt
+        self.actif = False  # Indicateur pour savoir si la stratégie est active
+        self.distances = []  # Liste pour stocker les distances mesurées
+        self.angle_optimal = None  # Angle vers l'obstacle le plus proche
+        self.tour_complet = False  # Indique si le tour complet est terminé
+
+    def start(self):
+        """Démarre la stratégie."""
+        self.adapter.robot.control = True  # Le robot est contrôlé par la stratégie
+        self.adapter.reinit()  # Réinitialise les compteurs de distance
+        self.distances = []  # Réinitialise les distances mesurées
+        self.tour_complet = False  # Réinitialise l'état du tour complet
+        self.actif = True  # Active la stratégie
+        # Démarre un tour complet sur lui-même
+        self.tourner = StrategieTourne(self.adapter, 360)
+        self.tourner.start()
+
+    def mise_a_jour(self):
+        """Met à jour la stratégie."""
+        if not self.actif:
+            return
+
+        if not self.tour_complet:
+            # Pendant le tour complet, mesure les distances
+            self.tourner.mise_a_jour()
+            self.detecter_distance()  # Mesure la distance actuelle et l'angle
+            if self.tourner.arret():
+                self.tour_complet = True
+                if not self.distances:
+                    print("Aucune distance détectée pendant le tour complet.")
+                    self.actif = False
+                    return
+                self.angle_optimal = self.calculer_angle_optimal()
+                print(f"Angle optimal trouvé : {self.angle_optimal}°")
+                # Tourne vers l'angle optimal
+                self.retourner = StrategieTourne(self.adapter, self.angle_optimal)
+                self.retourner.start()
+        elif self.angle_optimal is not None:
+            # Retourne vers l'angle optimal
+            self.retourner.mise_a_jour()
+            if self.retourner.arret():
+                # Avance vers l'obstacle le plus proche
+                distance_min = min(self.distances, key=lambda x: x[0])[0]
+                print(f"Distance minimale : {distance_min} cm")
+                self.avancer = StrategieAvance(self.adapter, distance_min, 10)
+                self.avancer.start()
+                self.angle_optimal = None
+        else:
+            # Avance vers l'obstacle
+            self.avancer.mise_a_jour()
+            if self.avancer.arret():
+                self.adapter.set_vitesse(0, 0)
+                self.actif = False  # Désactive la stratégie
+
+    def calculer_angle_optimal(self):
+        """Calcule l'angle vers l'obstacle le plus proche."""
+        if not self.distances:
+            return 0
+        _, angle = min(self.distances, key=lambda x: x[0])  # Trouve la distance minimale
+        return angle
+
+    def detecter_distance(self):
+        """Mesure la distance actuelle et l'angle."""
+        distance = self.adapter.robot.capteur.detecter_obstacle(
+            self.adapter.environment, max_distance=200, step=5
+        )[2]  # On récupère uniquement la distance détectée
+        angle = self.adapter.robot.orientation % 360  # Angle actuel du robot
+        if distance is not None:
+            self.distances.append((distance, angle))
+
+    def arret(self):
+        """Vérifie si la stratégie est terminée."""
+        return not self.actif
