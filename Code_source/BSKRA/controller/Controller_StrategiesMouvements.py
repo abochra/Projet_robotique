@@ -73,9 +73,7 @@ class StrategieAvance():
         """Met à jour la position du robot en avançant."""
         if not self.arret():  # Vérifie si la stratégie doit continuer
             self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
-            self.adapter.avancer()  # Fait avancer le robot
-            time.sleep(1/60)
-            self.d_parcouru+=self.adapter.get_distance_parcourue()
+            self.d_parcouru+=self.adapter.get_distance_parcourue() # Fait avancer le robot
         else:
             self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
@@ -173,7 +171,6 @@ class StrategieTourne():
         if not self.actif:  # Si la stratégie n'est pas active, ne rien faire
             return
         if not self.arret():
-            self.adapter.avancer()
             self.a_parcouru += self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
             print(f"Angle parcouru : {self.a_parcouru}, Angle cible : {self.angle}")
         else:  # Vérifie si l'angle cible est atteint
@@ -248,8 +245,6 @@ class StrategieContourneObstacle():
         # Si la stratégie n’est pas terminée : avancer
         if not self.arret():
             self.adapter.set_vitesse(self.vitesse, self.vitesse)
-            self.adapter.avancer()
-            time.sleep(1/60)
             self.d_parcouru += self.adapter.get_distance_parcourue()
         else:
             self.adapter.set_vitesse(0, 0)

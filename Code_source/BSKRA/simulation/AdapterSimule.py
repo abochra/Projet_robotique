@@ -1,5 +1,5 @@
 import math
-
+import time
 class AdapterSimule:
     """Classe de l'adapter qui simule le comportement du robot réel"""
     def __init__(self, robot, environment):
@@ -39,6 +39,8 @@ class AdapterSimule:
     
     def get_distance_parcourue(self):
         """Met à jour la distance totale parcourue et la renvoie""" 
+        self.robot.aller_en_avant()
+        time.sleep(1/60)
         distance= math.sqrt((self.robot.x - self.x_prec)**2 + (self.robot.y - self.y_prec)**2)
         self.distance_parcourue += distance
         self.x_prec=self.robot.x
@@ -47,16 +49,13 @@ class AdapterSimule:
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
+        self.robot.aller_en_avant()
+        time.sleep(1/60)
         current = self.robot.orientation
         ecart = (current - self.or_prec)
         self.or_prec=current
         
         return ecart
-
-
-    def avancer(self):
-        """Fait avancer le robot selon sa vitesse"""
-        self.robot.aller_en_avant()
     
     def stop(self):
         """Arrête le robot"""
