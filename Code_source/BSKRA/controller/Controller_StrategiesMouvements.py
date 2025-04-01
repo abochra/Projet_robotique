@@ -135,7 +135,7 @@ class StrategieArretOb():
 
 
 class StrategieTourne():
-    def __init__(self, adapter, angle, v_angD=1, v_angG=1, precision=2):
+    def __init__(self, adapter, angle, v_angD=0.01, v_angG=0.01, precision=2):
         """
         Constructeur de la stratégie pour tourner.
         Initialise l'angle à tourner, la vitesse angulaire, et l'objet associé.
@@ -158,6 +158,8 @@ class StrategieTourne():
         print(f"Démarrage de la stratégie de rotation de {self.angle}°.")
         self.adapter.robot.control = True
         self.adapter.reinit_angle()  # Réinitialise les compteurs de l'adapter
+        self.adapter.robot.angle_gauche = 0
+        self.adapter.robot.angle_droit = 0
         if self.angle >= 0:
             self.adapter.set_vitesse(self.v_angD, -self.v_angG)
         else:
@@ -172,7 +174,9 @@ class StrategieTourne():
         if not self.actif:  # Si la stratégie n'est pas active, ne rien faire
             return
         if not self.arret():
+            self.adapter.avancer()
             self.a_parcouru = self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
+            self.a_parcouru %= 360
             print(f"Angle parcouru : {self.a_parcouru}, Angle cible : {self.angle}")
         else:  # Vérifie si l'angle cible est atteint
             self.adapter.set_vitesse(0, 0)  # Arrête les roues

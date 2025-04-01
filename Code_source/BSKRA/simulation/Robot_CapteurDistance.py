@@ -70,6 +70,7 @@ class Robot:
 
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle)
+        self.orientation %=360
 
         new_x = self.x + distance * math.cos(math.radians(self.orientation))
         new_y = self.y - distance * math.sin(math.radians(self.orientation))
