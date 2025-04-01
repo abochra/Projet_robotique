@@ -18,7 +18,7 @@ horloge = Horloge()
 strategies = [
     StrategieAvance(adapter,100, 1),
     #StrategieArretOb(adapter),
-     StrategieTourne(adapter, 90)
+     StrategieTourne(adapter, -90)
     # StrategieTourne(adapter,45),
     
    

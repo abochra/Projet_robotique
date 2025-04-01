@@ -52,8 +52,8 @@ class Robot:
         self.angle_gauche += AngleG  # degre/s * temps *s = degre
         self.angle_droit += AngleD
         
-        v_gauche = (AngleG / 360) * (2 * math.pi * self.rayon_roue)  # v = r * ω (physique...)
-        v_droite = (AngleD / 360) * (2 * math.pi * self.rayon_roue)
+        v_gauche = (self.angle_gauche / 360) * (2 * math.pi * self.rayon_roue)  # v = r * ω (physique...)
+        v_droite = (self.angle_droit / 360) * (2 * math.pi * self.rayon_roue)
 
         # Vitesse linéaire (moyenne des deux)
             # positive : Le robot se déplace en avant
@@ -67,7 +67,7 @@ class Robot:
 
         # Mise à jour de l'orientation
         self.orientation += math.degrees(vitesse_angle)
-        self.orientation %=360
+        
 
         new_x = self.x + distance * math.cos(math.radians(self.orientation))
         new_y = self.y - distance * math.sin(math.radians(self.orientation))
@@ -77,7 +77,8 @@ class Robot:
         new_x, new_y = self.mettre_a_jour_etat()
         self.x = new_x
         self.y = new_y
-
+    def get_motor_position(self):
+        return self.angle_gauche,self.angle_droit
     def reset_encoder(self):
         """
         Fixe l'offset des moteurs à 0 (en degres)
