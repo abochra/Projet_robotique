@@ -1,6 +1,6 @@
 import unittest
 import time
-from BSKRA.simulation.Environment_Obstacle_Horloge import Horloge
+from BSKRA import Horloge
 
 class TestHorloge(unittest.TestCase):
     def setUp(self):

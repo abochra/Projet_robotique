@@ -2,7 +2,7 @@ import unittest
 from math import isclose
 import time
 
-from BSKRA import Robot, Environment, Obstacle, CapteurDistance
+from BSKRA import Robot, CapteurDistance
 
 
 class TestRobot(unittest.TestCase):

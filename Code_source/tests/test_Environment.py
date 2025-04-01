@@ -1,5 +1,5 @@
 import unittest
-from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
+from BSKRA import Environment, Obstacle
 
 class TestEnvironment(unittest.TestCase):
     def setUp(self):
