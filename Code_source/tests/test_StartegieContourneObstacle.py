@@ -16,6 +16,18 @@ class TestStrategieContourneObstacle(unittest.TestCase):
         self.assertTrue(self.strategie_contourne.actif)
         self.assertTrue(self.mock_adapter.robot.control)
         self.mock_adapter.reinit_dist.assert_called_once()
+
+    def test_mise_a_jour(self):
+        """Teste la mise à jour du déplacement et le déclenchement du contournement."""
+        self.mock_adapter.get_distance_parcourue.return_value = 50
+        self.strategie_contourne.start()
+        self.strategie_contourne.mise_a_jour()
+        self.assertEqual(self.strategie_contourne.d_parcouru, 50)
+
+        self.mock_adapter.get_dist_obstacle.return_value = 30
+        self.strategie_contourne.mise_a_jour()
+        self.assertTrue(self.strategie_contourne.en_contournement)
+        self.mock_adapter.set_vitesse.assert_called_with(0, 0)
     
     if __name__ == '__main__':
         unittest.main()
