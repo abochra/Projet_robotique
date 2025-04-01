@@ -22,7 +22,7 @@ class TestAdapterReel(unittest.TestCase):
 
     def test_tourner(self):
         """Test de la fonction tourner."""
-        self.adapter.tourner()
+        self.adapter.tourner(100)
         self.adapter.robot.set_motor_dps.assert_any_call("left", 100)
         self.adapter.robot.set_motor_dps.assert_any_call("right", -100)
     
