@@ -74,6 +74,7 @@ class StrategieAvance():
         if not self.arret():  # Vérifie si la stratégie doit continuer
             self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
             self.d_parcouru+=self.adapter.get_distance_parcourue() # Fait avancer le robot
+            print(f"Distance parcouru : {self.d_parcouru}, Distance cible : {self.distance}")
         else:
             self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 

@@ -30,9 +30,9 @@ class AdapterReel:
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
         """
         if self.angle_parcouru >= 0:
-            set_vitesse(self, dps, -dps)
+            self.set_vitesse(self, dps, -dps)
         else:
-            set_vitesse(self, -dps, dps) 
+            self.set_vitesse(self, -dps, dps) 
 
         
         print("Mockup: Le robot tourne.")
