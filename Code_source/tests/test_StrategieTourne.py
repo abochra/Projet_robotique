@@ -12,8 +12,10 @@ class TestStrategieTourne(unittest.TestCase):
     def test_start(self):
         """Teste si start initialise correctement la rotation."""
         self.strategie_tourne.start()
-        self.assertEqual(self.mock_adapter.robot.control, True) # Vérifie que l'attribut control de robot a bien été modifié avec True
-        self.mock_adapter.reinit.assert_called_once()
+        self.assertTrue(self.strategie_tourne.actif)
+        self.assertTrue(self.mock_adapter.robot.control) # Vérifie que l'attribut control de robot a bien été modifié avec True
+        self.mock_adapter.reinit_angle.assert_called_once()
+        self.mock_adapter.set_vitesse.assert_called()
 
     def test_mise_a_jour(self):
         """Teste la mise à jour de la rotation et l'arrêt après avoir atteint l'angle."""
