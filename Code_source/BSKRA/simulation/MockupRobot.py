@@ -76,8 +76,8 @@ class MockupRobot():
         delta_t = now - self.last_time
         self.last_time = now
         # Simulation simple : on incrémente à chaque appel (à adapter si tu as un vrai timer)
-        self.angle_gauche += self.dpsg * delta_t  # par exemple, incrémenter "à chaque cycle"
-        self.angle_droit += self.dpsd * delta_t
+        self.angle_gauche += self.vitesse_roue_gauche * delta_t  # par exemple, incrémenter "à chaque cycle"
+        self.angle_droit += self.vitesse_roue_droite * delta_t
         return self.angle_gauche, self.angle_droit
 
     def set_led(self,led, r, g, b):

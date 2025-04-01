@@ -1,6 +1,6 @@
 #from robot2I013 import Robot2I013 as Robot2I013
 #from . import MockupRobot as Robot2I013 #vrai nom du package
-
+import math
 class AdapterReel:
     """
     Classe AdapterReel pour interfacer le mockup du vrai robot physique.
@@ -26,8 +26,6 @@ class AdapterReel:
         self.robot.set_motor_dps(1, dps1)
         self.robot.set_motor_dps(2, dps2)
         print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
-        self.maj()
-
     def tourner(self,dps):
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
         """
@@ -48,7 +46,7 @@ class AdapterReel:
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         ang_g, ang_d = self.robot.get_motor_position()
-        self.robot.offset_motor_encoder(3, 0)
+        #self.robot.offset_motor_encoder(3, 0)
         dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
         dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
         print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
@@ -59,7 +57,7 @@ class AdapterReel:
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de l'angle
         ang_g, ang_d = self.robot.get_motor_position()
-        self.robot.offset_motor_encoder(3, 0)
+        #self.robot.offset_motor_encoder(3, 0)
         dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
         dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
         print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
