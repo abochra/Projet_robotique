@@ -27,7 +27,7 @@ class MockupRobot():
         self.WHEEL_BASE_WIDTH = 117 # distance (mm) ecart entre les roues.
         self.WHEEL_DIAMETER = 66.5 #  diametre des roues (mm)
         self.WHEEL_BASE_CIRCUMFERENCE = self.WHEEL_BASE_WIDTH * math.pi # perimetre du cercle de rotation (mm)
-        self.WHEEL_CIRCUMFERENCE      = self.WHEEL_DIAMETER   * math.pi # perimetre de la roue (mm)
+        self.WHEEL_CIRCUMFERENCE      = self.WHEEL_DIAMETER # perimetre de la roue (mm)
         self.MOTOR_LEFT = 1
         self.MOTOR_RIGHT = 2
 
@@ -76,8 +76,8 @@ class MockupRobot():
         delta_t = now - self.last_time
         self.last_time = now
         # Simulation simple : on incrémente à chaque appel (à adapter si tu as un vrai timer)
-        self.angle_gauche += self.dpsg / delta_t  # par exemple, incrémenter "à chaque cycle"
-        self.angle_droit += self.dpsd / delta_t
+        self.angle_gauche += self.dpsg * delta_t  # par exemple, incrémenter "à chaque cycle"
+        self.angle_droit += self.dpsd * delta_t
         return self.angle_gauche, self.angle_droit
 
     def set_led(self,led, r, g, b):
