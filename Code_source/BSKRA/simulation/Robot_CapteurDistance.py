@@ -78,8 +78,10 @@ class Robot:
         new_x, new_y = self.mettre_a_jour_etat()
         self.x = new_x
         self.y = new_y
+
     def get_motor_position(self):
         return self.angle_gauche,self.angle_droit
+    
     def reset_encoder(self):
         """
         Fixe l'offset des moteurs à 0 (en degres)

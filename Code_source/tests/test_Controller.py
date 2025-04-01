@@ -32,6 +32,9 @@ class MockStrategy:
         
     def mise_a_jour(self):
         pass
+    
+    def start(self):
+        pass
 
 class MockAdapter:
     def set_vitesse(self, v1, v2):

@@ -12,9 +12,9 @@ class TestHorloge(unittest.TestCase):
         self.assertTrue(secondes >= 0)
         self.assertTrue(0 <= millisecondes < 1000)
 
-    def test_actualiser_affichage(self):
+    def test_update(self):
         start_time = time.time()
-        self.clock.actualiser_affichage(fps=30)
+        self.clock.update(fps=30)
         elapsed_time = time.time() - start_time
         self.assertAlmostEqual(elapsed_time, 1/30, delta=0.01)
 

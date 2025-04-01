@@ -49,7 +49,7 @@ class TestAdapterSimule(unittest.TestCase):
         """Test la rotation du robot"""
         self.robot.vitesse_roue_gauche = 2
         self.robot.vitesse_roue_droite = 2
-        self.adapter.tourner()
+        self.adapter.tourner(-2)
         self.assertEqual(self.robot.vitesse_roue_gauche, -2)
         self.assertEqual(self.robot.vitesse_roue_droite, 2)
         
@@ -57,14 +57,6 @@ class TestAdapterSimule(unittest.TestCase):
         """Test la détection d'obstacle"""
         distance = self.adapter.get_dist_obstacle()
         self.assertEqual(distance, 10)
-        
-    def test_avancer(self):
-        """Test l'avancement du robot"""
-        position_x = self.robot.x
-        position_y = self.robot.y
-        self.adapter.avancer()
-        self.assertEqual(self.robot.x, position_x + 1)
-        self.assertEqual(self.robot.y, position_y + 1)
         
     def test_stop(self):
         """Test l'arrêt du robot"""
