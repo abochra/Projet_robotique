@@ -259,7 +259,8 @@ class StrategieArretOb():
 
 class StrategieMurPlusProche():
     def __init__(self, adapter, d_arret=45):
-        """Constructeur de la stratégie pour s'arrêter à un mur ou obstacle le plus proche.
+        """
+        Constructeur de la stratégie pour s'arrêter à un mur ou obstacle le plus proche.
         :adapter: objet associé
         :d_arret: distance à laquelle le robot doit s'arrêter par rapport au mur
         """
@@ -273,7 +274,7 @@ class StrategieMurPlusProche():
     def start(self):
         """Démarre la stratégie."""
         self.adapter.robot.control = True  # Le robot est contrôlé par la stratégie
-        self.adapter.reinit()  # Réinitialise les compteurs de distance
+        self.adapter.reinit()  # Réinitialise les compteurs de distance et d'angle
         self.distances = []  # Réinitialise les distances mesurées
         self.tour_complet = False  # Réinitialise l'état du tour complet
         self.actif = True  # Active la stratégie
@@ -323,16 +324,18 @@ class StrategieMurPlusProche():
         if not self.distances:
             return 0
         _, angle = min(self.distances, key=lambda x: x[0])  # Trouve la distance minimale
-        return angle
+        # Normalize the angle to [0, 360)
+        angle_normalized = angle % 360
+        print(f"Angle calculé (normalisé) : {angle_normalized}°")
+        return angle_normalized
 
     def detecter_distance(self):
         """Mesure la distance actuelle et l'angle."""
-        distance = self.adapter.robot.capteur.detecter_obstacle(
-            self.adapter.environment, max_distance=200, step=5
-        )[2]  # On récupère uniquement la distance détectée
+        distance = self.adapter.get_dist_obstacle()  # Utilise l'adaptateur pour obtenir la distance
         angle = self.adapter.robot.orientation % 360  # Angle actuel du robot
         if distance is not None:
             self.distances.append((distance, angle))
+            print(f"Distance mesurée : {distance} cm, Angle : {angle}°")
 
     def arret(self):
         """Vérifie si la stratégie est terminée."""
