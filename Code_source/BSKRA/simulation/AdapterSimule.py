@@ -48,11 +48,15 @@ class AdapterSimule:
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
-        _, vitesse_angle = self.robot.calculer_vitesse()
-        angle = math.degrees(vitesse_angle)
-        self.robot.orientation += angle
-        self.angle_parcouru += angle
-        return self.angle_parcouru
+        ang_g = self.robot.angle_gauche
+        ang_d = self.robot.angle_droit
+
+        dist_g = (ang_g / 360) * (2 * math.pi * self.robot.rayon_roue)
+        dist_d = (ang_d / 360) * (2 * math.pi * self.robot.rayon_roue)
+
+        angle_rad = (dist_g - dist_d) / self.robot.ecart_roue
+        return math.degrees(angle_rad)
+
 
     def avancer(self):
         """Fait avancer le robot selon sa vitesse"""
