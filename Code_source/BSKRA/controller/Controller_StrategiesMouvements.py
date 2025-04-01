@@ -73,7 +73,7 @@ class StrategieAvance():
             self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
             self.adapter.avancer()  # Fait avancer le robot
             time.sleep(1/60)
-            self.d_parcouru+=self.adapter.get_distance_parcourue()
+            self.d_parcouru=self.adapter.get_distance_parcourue()
         else:
             self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
