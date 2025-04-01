@@ -19,13 +19,15 @@ class TestStrategieTourne(unittest.TestCase):
 
     def test_mise_a_jour(self):
         """Teste la mise à jour de la rotation et l'arrêt après avoir atteint l'angle."""
-        self.mock_adapter.angle_parcouru = 45
+        self.mock_adapter.get_angle_parcouru.return_value = 45
+        self.strategie_tourne.start()
         self.strategie_tourne.mise_a_jour()
-        self.mock_adapter.tourner.assert_called_once()
-        
-        self.mock_adapter.angle_parcouru = 90
+        self.assertEqual(self.strategie_tourne.a_parcouru, 45)
+
+        self.mock_adapter.get_angle_parcouru.return_value = 90
         self.strategie_tourne.mise_a_jour()
-        self.mock_adapter.stop.assert_called_once()
+        self.mock_adapter.set_vitesse.assert_called_with(0, 0)
+        self.assertFalse(self.strategie_tourne.actif)
 
     def test_arret(self):
         """Teste si arret détecte correctement la fin de la rotation."""
