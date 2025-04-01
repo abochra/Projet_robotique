@@ -199,48 +199,64 @@ class StrategieTourne():
 
 
 class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret = 45): # enlever la vitesse ? Constante ? 
-        """Constructeur de la strategie pour avance
-        Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
-        :distance: distance à parcourir
-        :vitesse: des roues
-        :robot: objet associé
-        """
-        self.actif = False
-        self.distance = distance
-        self.d_parcouru = 0
+    def __init__(self, adapter, distance, vitesse, d_arret = 45):
         self.adapter = adapter
+        self.distance = distance
         self.vitesse = vitesse
         self.d_arret = d_arret
 
-    def start(self):
-        """Lance la stratégie."""
-        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
         self.d_parcouru = 0
+        self.actif = False
+
+        self.en_contournement = False
+        self.controller_contournement = None
+
+    def start(self):
+        self.adapter.robot.control = True
         self.adapter.reinit_dist()
+        self.d_parcouru = 0
+        self.actif = True
 
     def mise_a_jour(self):
-        """Met à jour la position du robot en avançant."""
+        # Si on est en train de contourner un obstacle
+        if self.en_contournement:
+            if self.controller_contournement and self.controller_contournement.actif:
+                self.controller_contournement.update()
+                return
+            else:
+                # Fin du contournement, on repasse en mode normal
+                self.en_contournement = False
+                self.controller_contournement = None
+
+        # Si un obstacle est détecté devant
         if self.adapter.get_dist_obstacle() < self.d_arret:
-            print("Obstacle détecté ! Contournement en cours...")
-            self.adapter.set_vitesse(0, 0)  # stop avant manœuvre
-            listeStrat=[StrategieTourne(self.adapter, 90,2),StrategieAvance(self.adapter,self.distance/4, 10),StrategieTourne(self.adapter, -90,2)]
-            CMPcontroller = Controller(listeStrat)
-            while CMPcontroller.actif:
-                CMPcontroller.update()
-        if not self.arret():  # Vérifie si la stratégie doit continuer
-            self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
-            self.adapter.avancer()  # Fait avancer le robot
+            print("Obstacle détecté ! Démarrage du contournement.")
+            self.adapter.set_vitesse(0, 0)
+
+            listeStrat = [
+                StrategieTourne(self.adapter, 90, 2),
+                StrategieAvance(self.adapter, 10, 10),
+                StrategieTourne(self.adapter, -90, 2)
+            ]
+            self.controller_contournement = Controller(listeStrat)
+            self.en_contournement = True
+            return
+
+        # Si la stratégie n’est pas terminée : avancer
+        if not self.arret():
+            self.adapter.set_vitesse(self.vitesse, self.vitesse)
+            self.adapter.avancer()
             time.sleep(1/60)
-            self.d_parcouru+=self.adapter.get_distance_parcourue()
+            self.d_parcouru += self.adapter.get_distance_parcourue()
         else:
-            self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
+            self.adapter.set_vitesse(0, 0)
 
     def arret(self):
-        """Vérifie si la distance parcourue a atteint la distance cible"""
         if self.d_parcouru >= self.distance:
-            self.adapter.stop()  # Arrête le robot
-            self.adapter.robot.control = False  # Désactive le contrôle du robot
+            self.adapter.stop()
+            self.adapter.robot.control = False
+            self.actif = False
             return True
         return False
+
 
