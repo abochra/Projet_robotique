@@ -28,6 +28,20 @@ class TestStrategieContourneObstacle(unittest.TestCase):
         self.strategie_contourne.mise_a_jour()
         self.assertTrue(self.strategie_contourne.en_contournement)
         self.mock_adapter.set_vitesse.assert_called_with(0, 0)
+
+    def test_arret(self):
+        """Teste si arret détecte correctement la fin du déplacement."""
+        self.strategie_contourne.d_parcouru = 100
+        self.assertTrue(self.strategie_contourne.arret())
+        self.assertFalse(self.strategie_contourne.actif)
+        self.assertFalse(self.mock_adapter.robot.control)
+        self.mock_adapter.stop.assert_called_once()
+    
+    def test_arret_non_fini(self):
+        """Teste si arret retourne False tant que la distance n'est pas atteinte."""
+        self.strategie_contourne.d_parcouru = 50
+        self.assertFalse(self.strategie_contourne.arret())
+        self.mock_adapter.stop.assert_not_called()
     
     if __name__ == '__main__':
         unittest.main()
