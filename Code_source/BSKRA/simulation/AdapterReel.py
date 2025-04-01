@@ -51,6 +51,12 @@ class AdapterReel:
         self.robot.set_motor_dps("left", 0)
         self.robot.set_motor_dps("right", 0)
         print("Mockup: Arrêt du robot.")
+        
+    def get_distance_capteur(self):
+        return self.robot.get_distance()
+
+    def get_image(self):
+        return self.robot.get_image()
 
     def set_vitesse(self, dps1, dps2):
         """ fait avancer le robot proxy à la vitesse donnée
