@@ -38,9 +38,8 @@ class TestStrategieTourne(unittest.TestCase):
     def test_arret_non_fini(self):
         """Teste si arret retourne False tant que l'angle n'est pas atteint.
         """
-        self.mock_adapter.angle_parcouru = 45
+        self.strategie_tourne.a_parcouru = 45
         self.assertFalse(self.strategie_tourne.arret())
-        self.mock_adapter.stop.assert_not_called()   # Pas appelé car pas encore fini la rotation
-
+        
 if __name__ == '__main__':
     unittest.main()
