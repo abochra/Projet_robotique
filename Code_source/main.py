@@ -1,7 +1,7 @@
 import threading
 from BSKRA.simulation import Environment, Obstacle, Horloge, Robot, Simulateur, AdapterSimule
 from BSKRA.controller import Controller
-from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieArretOb
+from BSKRA.controller.Controller_StrategiesMouvements import StrategieAvance, StrategieTourne, StrategieContourneObstacle
 from BSKRA.interface.main2D import Simulation2D  # Import depuis fonctions_affichage
 
 # Création de l'environnement, du robot et des obstacles
@@ -16,17 +16,8 @@ adapter = AdapterSimule(robot,environnement)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieAvance(adapter,1000, 10),
-    StrategieTourne(adapter, 90,2),
-    StrategieAvance(adapter,1000, 10),
-    StrategieTourne(adapter, 90,2),
-    StrategieAvance(adapter,1000, 10),
-    StrategieTourne(adapter, 90,2),
-    StrategieAvance(adapter,1000, 10),
-    StrategieTourne(adapter, 90,2),
+    StrategieContourneObstacle(adapter,1000, 10),
     
-    
-   
 ]
 
 # Création du contrôleur avec la liste de stratégies
