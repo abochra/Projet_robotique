@@ -7,19 +7,17 @@ import time
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
-
 from BSKRA.controller.Controller_StrategiesMouvements import Controller, StrategieAvance
 from BSKRA.simulation.Robot_CapteurDistance import Robot
 from BSKRA.simulation.Environment_Obstacle_Horloge import Environment, Obstacle
 from BSKRA.simulation.AdapterSimule import AdapterSimule
 
 
-
 class Simulation3D:
     def __init__(self):
         """Initialise l'affichage PyBullet avec un robot et des obstacles."""
         self.running = True
-        
+
         # Connexion à PyBullet (GUI pour affichage)
         self.physicsClient = p.connect(p.GUI)
         p.setAdditionalSearchPath(pybullet_data.getDataPath())
@@ -46,7 +44,14 @@ class Simulation3D:
         # Ajout des obstacles dans PyBullet
         self.obstacle_ids = []
         for obs in self.obstacles:
-            shape = p.createCollisionShape(p.GEOM_SPHERE, radius=obs.cote / 10)
+            if obs.categorie == 'O':  # Cercle
+                shape = p.createCollisionShape(p.GEOM_SPHERE, radius=obs.cote / 10)
+            elif obs.categorie == 'C':  # Carré
+                shape = p.createCollisionShape(p.GEOM_BOX, halfExtents=[obs.cote / 20, obs.cote / 20, 0.1])
+            else:
+                print(f"Type d'obstacle inconnu : {obs.categorie}")
+                continue
+
             body = p.createMultiBody(baseMass=0, baseCollisionShapeIndex=shape,
                                      basePosition=[obs.centre[0] / 10, obs.centre[1] / 10, obs.cote / 10])
             self.obstacle_ids.append(body)
@@ -57,18 +62,19 @@ class Simulation3D:
 
     def update(self):
         """Met à jour la position du robot en fonction de la simulation PyBullet."""
-        self.controller.update()  # Lancer le contrôleur dans un thread séparé
-
         while self.running:
+            # Mettre à jour le contrôleur
+            self.controller.update()
+
             # Lire la position mise à jour du robot
             pos_robot = [self.robot.x / 10, self.robot.y / 10, 0.2]
-            
+
             # Mettre à jour la position dans PyBullet
             p.resetBasePositionAndOrientation(self.robotId, pos_robot, [0, 0, 0, 1])
 
             # Avancer la simulation
             p.stepSimulation()
-            time.sleep(1/60)
+            time.sleep(1 / 60)
 
     def start(self):
         """Lance la simulation en 3D dans un thread séparé."""
@@ -84,6 +90,7 @@ class Simulation3D:
                 self.thread.join()
                 p.disconnect()
                 break
+
 
 # Lancer la simulation 3D
 if __name__ == "__main__":
