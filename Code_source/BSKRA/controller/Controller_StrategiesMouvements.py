@@ -236,8 +236,8 @@ class StrategieContourneObstacle():
 
                 listeStrat = [
                     StrategieTourne(self.adapter, 90, 2),
-                    # StrategieAvance(self.adapter, 10, 10),
-                    StrategieContourneObstacle(self.adapter, 10, 10),
+                    # StrategieAvance(self.adapter, 20, 10),
+                    StrategieContourneObstacle(self.adapter, 20, 10),
                     StrategieTourne(self.adapter, -90, 2)
                 ]
                 self.controller_contournement = Controller(listeStrat)
