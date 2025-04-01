@@ -297,9 +297,9 @@ class StrategieMurPlusProche():
                     self.actif = False
                     return
                 self.angle_optimal = self.calculer_angle_optimal()
-                print(f"Angle optimal trouvé : {self.angle_optimal}°")
+                print(f"Angle optimal trouvé : {self.angle_optimal-19}°")
                 # Tourne vers l'angle optimal
-                self.retourner = StrategieTourne(self.adapter, self.angle_optimal)
+                self.retourner = StrategieTourne(self.adapter, self.angle_optimal-19)
                 self.retourner.start()
         elif self.angle_optimal is not None:
             # Retourne vers l'angle optimal
