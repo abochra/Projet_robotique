@@ -199,12 +199,12 @@ class StrategieTourne():
 
 
 class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret = 45):
+    def __init__(self, adapter, distance, vitesse, d_arret = 45, nb_tour=5):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
         self.d_arret = d_arret
-
+        self.nb_tour=nb_tour
         self.d_parcouru = 0
         self.actif = False
 
@@ -229,18 +229,21 @@ class StrategieContourneObstacle():
                 self.controller_contournement = None
 
         # Si un obstacle est détecté devant
-        if self.adapter.get_dist_obstacle() < self.d_arret:
-            print("Obstacle détecté ! Démarrage du contournement.")
-            self.adapter.set_vitesse(0, 0)
+        if self.nb_tour>0:
+            if self.adapter.get_dist_obstacle() < self.d_arret:
+                print("Obstacle détecté ! Démarrage du contournement.")
+                self.adapter.set_vitesse(0, 0)
 
-            listeStrat = [
-                StrategieTourne(self.adapter, 90, 2),
-                StrategieAvance(self.adapter, 10, 10),
-                StrategieTourne(self.adapter, -90, 2)
-            ]
-            self.controller_contournement = Controller(listeStrat)
-            self.en_contournement = True
-            return
+                listeStrat = [
+                    StrategieTourne(self.adapter, 90, 2),
+                    # StrategieAvance(self.adapter, 10, 10),
+                    StrategieContourneObstacle(self.adapter, 10, 10),
+                    StrategieTourne(self.adapter, -90, 2)
+                ]
+                self.controller_contournement = Controller(listeStrat)
+                self.en_contournement = True
+                self.nb_tour-=1
+                return
 
         # Si la stratégie n’est pas terminée : avancer
         if not self.arret():
@@ -252,7 +255,7 @@ class StrategieContourneObstacle():
             self.adapter.set_vitesse(0, 0)
 
     def arret(self):
-        if self.d_parcouru >= self.distance:
+        if self.d_parcouru >= self.distance or self.nb_tour==0:
             self.adapter.stop()
             self.adapter.robot.control = False
             self.actif = False
