@@ -171,6 +171,7 @@ class StrategieTourne():
         if not self.actif:  # Si la stratégie n'est pas active, ne rien faire
             return
         if not self.arret():
+            print(f"WEJDENE: {self.adapter.robot.vitesse_roue_gauche} et {self.adapter.robot.vitesse_roue_droite}")
             self.adapter.avancer()
             self.a_parcouru += self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
             print(f"Angle parcouru : {self.a_parcouru}, Angle cible : {self.angle}")

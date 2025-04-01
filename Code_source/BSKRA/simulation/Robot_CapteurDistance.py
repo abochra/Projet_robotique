@@ -48,12 +48,13 @@ class Robot:
         AngleG = self.vitesse_roue_gauche * delta_t * 360  # degre/s * temps *s = degre
         AngleD = self.vitesse_roue_droite * delta_t * 360
 
+        
         # Avancement des encodeurs
         self.angle_gauche += AngleG  # degre/s * temps *s = degre
         self.angle_droit += AngleD
         
-        v_gauche = (self.angle_gauche / 360) * (2 * math.pi * self.rayon_roue)  # v = r * ω (physique...)
-        v_droite = (self.angle_droit / 360) * (2 * math.pi * self.rayon_roue)
+        v_gauche = (AngleG / 360) * ( self.rayon_roue)  # v = r * ω (physique...)
+        v_droite = (AngleD / 360) * ( self.rayon_roue)
 
         # Vitesse linéaire (moyenne des deux)
             # positive : Le robot se déplace en avant

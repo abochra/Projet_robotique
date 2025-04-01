@@ -48,7 +48,8 @@ class AdapterSimule:
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
         current = self.robot.orientation
-        ecart = (current - self.or_prec) % 360  # normalise entre 0-360
+        ecart = (current - self.or_prec)
+        self.or_prec=current
         
         return ecart
 
