@@ -23,12 +23,12 @@ class AdapterSimule:
         """Définit les vitesses des deux roues"""
         self.robot.set_vitesse_roues(v_gauche, v_droite)
 
-    def tourner(self):
+    def tourner(self,dps):
         """Fait tourner le robot sur place à une vitesse donnée"""
         if self.angle_parcouru >= 0:
-            self.robot.set_vitesse_roues(self.robot.vitesse_roue_gauche,-self.robot.vitesse_roue_droite)
+            self.robot.set_vitesse_roues(dps,-dps)
         else:
-            self.robot.set_vitesse_roues(-self.robot.vitesse_roue_gauche,self.robot.vitesse_roue_droite) 
+            self.robot.set_vitesse_roues(-dps,dps) 
 
 
     def get_dist_obstacle(self):
@@ -76,8 +76,6 @@ class AdapterSimule:
         self.reinit_dist()
 
 
-    def rotation(self):
-        """Met à jour l'orientation du robot en fonction de la vitesse des roues"""
         
 
    

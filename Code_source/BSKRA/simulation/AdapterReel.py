@@ -28,11 +28,15 @@ class AdapterReel:
         print(f"Mockup: Avancer à la vitesse gauche {dps1} dps et droite {dps2} dps.")
         self.maj()
 
-    def tourner(self):
+    def tourner(self,dps):
         """ Fait tourner le robot à une vitesse angulaire donnée au proxy
         """
-        self.robot.set_motor_dps("left", 100)
-        self.robot.set_motor_dps("right", -100)
+        if self.angle_parcouru >= 0:
+            set_vitesse(self, dps, -dps)
+        else:
+            set_vitesse(self, -dps, dps) 
+
+        
         print("Mockup: Le robot tourne.")
 
     def get_dist_obstacle(self):
