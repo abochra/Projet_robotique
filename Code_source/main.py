@@ -10,14 +10,18 @@ obstacles = [
     Obstacle((570, 300), 40, 'R', 20),
     Obstacle((400, 400), 50, 'O')
 ]
-environnement = Environment(1000, 1000, obstacles)
+environnement = Environment(800, 800, obstacles)
 robot = Robot(150, 300)
 adapter = AdapterSimule(robot,environnement)
 horloge = Horloge()
 #StrategieTraceCarre = StrategieBoucle([StrategieSeq([StrategieAvance(30, 10, robot, environnement), StrategieTourne(90, 30, robot)], robot)], 4)
 strategies = [
-    StrategieContourneObstacle(adapter,1000, 10),
+    #StrategieContourneObstacle(adapter,1000, 10),
+    StrategieTourne(adapter, 90,1),
+    StrategieAvance(adapter,1000, 10),
     
+    
+   
 ]
 
 # Création du contrôleur avec la liste de stratégies

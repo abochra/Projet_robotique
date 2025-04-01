@@ -14,7 +14,7 @@ from BSKRA.interface.fonctions_affichage2D import update
 
 # Constantes pour la taille de l'écran
 SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
+SCREEN_HEIGHT = 800
 
 class Simulation2D:
     def __init__(self, obstacles, robot, environnement, horloge):
