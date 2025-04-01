@@ -1,6 +1,6 @@
-from .simulation import Robot, Environment, Obstacle, Horloge, CapteurDistance, AdapterReel, AdapterSimule
+from .simulation import Robot, Environment, Obstacle, Horloge, CapteurDistance, AdapterReel, AdapterSimule, MockupRobot, Simulateur
 from .interface import update
-from .controller import Controller, StrategieArretOb, StrategieAvance, StrategieSeq, StrategieTourne, StrategieCondition, StrategieBoucle
+from .controller import Controller, StrategieArretOb, StrategieAvance, StrategieSeq, StrategieTourne, StrategieCondition, StrategieBoucle, StrategieMurPlusProche, StrategieContourneObstacle
 
 # Création de l'environnement, du robot et des obstacles
 obstacles = [
