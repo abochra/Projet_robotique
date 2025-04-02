@@ -8,14 +8,6 @@ class StrategieCondition():
         self.robot = robot
         self.strategie = strategie
         self.fonction_test = fonction_test
-        #self.verif = True
-
-    # def verifier_conditions(self):
-    #     """Vérifie si toutes les conditions sont vérifiées
-    #     """
-    #     for cond in self.condition:  #on parcourt toutes les conditions pour voir si elles sont TOUTES verifiees
-    #         if not cond :       #si il y en a une qui n'est pas verifiee alors, la verification a echoue
-    #            self.verif = False
 
     def mise_a_jour(self):
         """Met à jour la stratégie si la condition est remplie
@@ -37,6 +29,14 @@ class StrategieCondition():
             self.strategie.start()  # Démarre la stratégie sous condition
 
 
-#Pour implémenter StrategieArretObs : 
+#Pour implémenter StrategieContournerObstacle : 
+# def eviter_obstacle(self):
+#     if self.adapter.get_dist_obstacle() < 45:
+#         self.adapter.set_vitesse(0,0)
+#         self.adapter.tourner(30)
+#     else:
+#         self.adapter.set_vitesse(10,10)
+
+
 # strategie_avance = StrategieAvance(robot, vitesse)
-# strategie_arret_obs = StrategieCondition(robot, strategie_avance, robot.capteur.detecter_obstacle(robot.environnement) > 3 * robot.rayon_roue)
+# strategie_contourner_obs = StrategieCondition(adapter, strategie_avance, eviter_obstacle)
