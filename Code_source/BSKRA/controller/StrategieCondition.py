@@ -1,5 +1,5 @@
 class StrategieCondition():
-    def __init__(self, robot, strategie, condition):
+    def __init__(self, robot, strategie, fonction_test):
         """Constructeur de la strategie condition
         Elle permet d'exécuter la stratégie seulement si la condition est remplie (= True)
         :strategie: stratégie à exécuter si la condition est remplie
@@ -7,36 +7,33 @@ class StrategieCondition():
         """
         self.robot = robot
         self.strategie = strategie
-        self.condition = condition   
-        self.verif = True
+        self.fonction_test = fonction_test
+        #self.verif = True
 
-    def verifier_conditions(self):
-        """Vérifie si toutes les conditions sont vérifiées
-        """
-        for cond in self.condition:  #on parcourt toutes les conditions pour voir si elles sont TOUTES verifiees
-            if not cond :       #si il y en a une qui n'est pas verifiee alors, la verification a echoue
-               self.verif = False
+    # def verifier_conditions(self):
+    #     """Vérifie si toutes les conditions sont vérifiées
+    #     """
+    #     for cond in self.condition:  #on parcourt toutes les conditions pour voir si elles sont TOUTES verifiees
+    #         if not cond :       #si il y en a une qui n'est pas verifiee alors, la verification a echoue
+    #            self.verif = False
 
     def mise_a_jour(self):
         """Met à jour la stratégie si la condition est remplie
         """
-        self.verifier_conditions()
-        if self.verif:               #si toutes les conditions sont verifiees, on met a jour la strategie
+        if self.fonction_test():               #si toutes les conditions sont verifiees, on met a jour la strategie
            self.strategie.mise_a_jour()
     
     def arret(self):
         """Vérifie si la stratégie doit s'arrêter
         """
-        self.verifier_conditions()
-        if not self.verif:  # Si la condition est fausse, on arrête tout
+        if not self.fonction_test():  # Si la condition est fausse, on arrête tout
             self.strategie.arret()
             return True
         return False
 
     def start(self):
         """Démarre la stratégie si la condition est remplie"""
-        self.verifier_conditions()
-        if self.verif:               #si toutes les conditions sont verifiees, commence la strategie
+        if self.fonction_test():               #si toutes les conditions sont verifiees, commence la strategie
             self.strategie.start()  # Démarre la stratégie sous condition
 
 
