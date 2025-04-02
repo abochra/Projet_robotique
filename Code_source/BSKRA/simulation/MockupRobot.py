@@ -75,7 +75,7 @@ class MockupRobot():
         now = time.time()
         delta_t = now - self.last_time
         self.last_time = now
-        # Simulation simple : on incrémente à chaque appel (à adapter si tu as un vrai timer)
+        # Simulation simple : on incrémente à chaque appel
         self.angle_gauche += self.vitesse_roue_gauche * delta_t  # par exemple, incrémenter "à chaque cycle"
         self.angle_droit += self.vitesse_roue_droite * delta_t
         return self.angle_gauche, self.angle_droit
