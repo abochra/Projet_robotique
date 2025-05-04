@@ -47,12 +47,16 @@ class AdapterReel:
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         ang_g, ang_d = self.robot.get_motor_position()
-        #self.robot.offset_motor_encoder(3, 0)
+        self.robot.offset_motor_encoder(3, 0)
         dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
         dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
         #print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
-        return (dist_g + dist_d)/2
-
+        res = (dist_g + dist_d)/2
+        self.distance_parcourue += res
+        return res
+    
+    def reset(self):
+        self.robot.set_motor_dps(3, 0)
     def get_angle_parcouru(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)
         """
@@ -61,6 +65,7 @@ class AdapterReel:
         #self.robot.offset_motor_encoder(3, 0)
         dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
         dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
+        self.reset()
         #print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
         return math.degrees((dist_g-dist_d)/self.robot.WHEEL_BASE_WIDTH)
 

@@ -49,7 +49,7 @@ class Controller():
 
 # Strategies pour le controller de gestion des taches + complexes 
 class StrategieAvance():
-    def __init__(self, adapter, distance, vitesse, d_arret = 45): # enlever la vitesse ? Constante ? 
+    def __init__(self, adapter, distance, vitesse, d_arret = 200): # enlever la vitesse ? Constante ? 
         """Constructeur de la strategie pour avance
         Initialise la distance à parcourir, la vitesse des roues, et l'objet Robot 
         :distance: distance à parcourir
@@ -65,17 +65,17 @@ class StrategieAvance():
 
     def start(self):
         """Lance la stratégie."""
-        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies 
         self.d_parcouru = 0
+        self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
         self.adapter.reinit_dist()
 
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if not self.arret():  # Vérifie si la stratégie doit continuer
-            self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
             self.d_parcouru+=self.adapter.get_distance_parcourue() # Fait avancer le robot
             print(f"Distance parcouru : {self.d_parcouru}, Distance cible : {self.distance}")
         else:
+            print("JE SUIS LA BOCHRA")
             self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
     def arret(self):
@@ -83,12 +83,11 @@ class StrategieAvance():
         if self.d_parcouru >= self.distance or \
            self.adapter.get_dist_obstacle() < self.d_arret:
             self.adapter.stop()  # Arrête le robot
-            self.adapter.robot.control = False  # Désactive le contrôle du robot
             return True
         return False
     
 class StrategieTourne():
-    def __init__(self, adapter, angle, v_ang=0.5, precision=2):
+    def __init__(self, adapter, angle, v_ang=100, precision=2):
         """
         Constructeur de la stratégie pour tourner.
         Initialise l'angle à tourner, la vitesse angulaire, et l'objet associé.
@@ -108,7 +107,6 @@ class StrategieTourne():
     def start(self):
         """Démarre la stratégie."""
         print(f"Démarrage de la stratégie de rotation de {self.angle}°.")
-        self.adapter.robot.control = True
         self.adapter.reinit_angle()  # Réinitialise les compteurs de l'adapter
         if self.angle >= 0:
             self.adapter.set_vitesse(self.v_ang, -self.v_ang)
@@ -127,8 +125,8 @@ class StrategieTourne():
             self.a_parcouru += self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
             print(f"Angle parcouru : {self.a_parcouru}, Angle cible : {self.angle}")
         else:  # Vérifie si l'angle cible est atteint
+            print("JE SUIS LA KENZI")
             self.adapter.set_vitesse(0, 0)  # Arrête les roues
-            self.adapter.robot.control = False
             self.adapter.stop()
             self.adapter.reinit_angle()  # réinitialise pour la prochaine stratégie
             self.actif = False  # Désactive la stratégie
@@ -144,12 +142,13 @@ class StrategieTourne():
 
         if abs(angle_parcouru_arrondi) >= abs(angle_cible_arrondi):
             print(f"Arrêt : Angle atteint avec précision ({self.precision} décimales).")
+            self.adapter.stop()
             return True
         return False
 
 
 class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret = 45, nb_tour=5):
+    def __init__(self, adapter, distance, vitesse, d_arret = 200, nb_tour=3):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
@@ -162,7 +161,6 @@ class StrategieContourneObstacle():
         self.controller_contournement = None
 
     def start(self):
-        self.adapter.robot.control = True
         self.adapter.reinit_dist()
         self.d_parcouru = 0
         self.actif = True
@@ -172,6 +170,7 @@ class StrategieContourneObstacle():
         if self.en_contournement:
             if self.controller_contournement and self.controller_contournement.actif:
                 self.controller_contournement.update()
+                time.sleep(0.1)
                 return
             else:
                 # Fin du contournement, on repasse en mode normal
@@ -185,10 +184,10 @@ class StrategieContourneObstacle():
                 self.adapter.set_vitesse(0, 0)
 
                 listeStrat = [
-                    StrategieTourne(self.adapter, 90),
-                    # StrategieAvance(self.adapter, 20, 10),
-                    StrategieContourneObstacle(self.adapter, 24, 10),
-                    StrategieTourne(self.adapter, -90)
+                    StrategieTourne(self.adapter, angle=45, v_ang=100),
+                    StrategieAvance(self.adapter, 200, self.vitesse),
+                    #StrategieContourneObstacle(self.adapter, 100, self.vitesse),
+                    StrategieTourne(self.adapter, -45)
                 ]
                 self.controller_contournement = Controller(listeStrat)
                 self.en_contournement = True
@@ -207,54 +206,10 @@ class StrategieContourneObstacle():
     def arret(self):
         if self.d_parcouru >= self.distance or self.nb_tour==0:
             self.adapter.stop()
-            self.adapter.robot.control = False
             self.actif = False
             return True
         return False
 
-class StrategieArretOb():
-    def __init__(self, adapter, d_arret = 45, distob = 0):
-        """Constructeur de la strategie pour s'arreter a un obstacle/mur
-        Initialise la distance, la vitesse et le robot
-        :distob: distance a avoir entre le robot et l'obstacle 
-        :vitesse: vitesse des roues 
-        :robot: objet associe
-        """
-        #self.actif = False 
-        self.distob = distob # au debut grand espace entre les deux et a mesur qu'on avance diminue et il faut qu'il soit inf ou eg a d_arret
-    
-        self.adapter = adapter
-        self.d_arret = d_arret  # distance du robot a l'obstacle a lql  le robot doit s'arrêter
-           
-    def start(self): 
-        """Démarre la stratégie en réinitialisant le robot et en activant la stratégie."""
-        self.adapter.robot.control = True # le robot est gere par le controleur pour faire les strategies
-        self.distob = self.adapter.environment.detecter_approche_obstacle(self.adapter.robot, self.d_arret) #important
-        self.adapter.reinit()
-        #self.actif = True  # La stratégie est maintenant active
-
-    def mise_a_jour(self):
-        """Mise a jour de la strategie pour que le robot avance 
-        """
-        if not self.arret(): 
-            self.distob = self.adapter.environment.detecter_approche_obstacle(self.adapter.robot,self.d_arret)
-        else : 
-            self.adapter.set_vitesse(0,0)
-
-    def arret(self):
-        """Vérifie si la distance parcourue par le robot a atteint ou dépassé la distance 
-        voulue ou bien
-        si le capteur de distance du robot a détecté un obstacle à une distance inférieure à 3
-        fois le rayon de la roue. 
-        Si l'une de ces conditions : arrête le robot et retourne True
-        """
-        if self.distob <= self.d_arret:
-            self.adapter.stop()
-            self.adapter.reinit()
-            #self.actif = False
-            self.adapter.robot.control = False 
-            return True
-        return False
     
 
 class StrategieMurPlusProche():
@@ -272,7 +227,6 @@ class StrategieMurPlusProche():
 
     def start(self):
         """Démarre la stratégie."""
-        self.adapter.robot.control = True  # Le robot est contrôlé par la stratégie
         self.adapter.reinit()  # Réinitialise les compteurs de distance
         self.distances = []  # Réinitialise les distances mesurées
         self.tour_complet = False  # Réinitialise l'état du tour complet
