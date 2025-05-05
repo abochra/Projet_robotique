@@ -18,8 +18,8 @@ horloge = Horloge()
 strategies = [
     #StrategieMurPlusProche(adapter, 10),
     StrategieAvance(adapter,500, 10),
-    StrategieTourne(adapter, 90),
-    StrategieContourneObstacle(adapter,1000, 10),
+    StrategieTourne(adapter, -90,1),
+   # StrategieContourneObstacle(adapter,1000, 10),
     
     
    
