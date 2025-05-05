@@ -30,3 +30,21 @@ class Simulation3D:
             elif obs.categorie == 'R':
                 Entity(model='cube', color=color.green,
                        scale=(obs.cote/50, 1, obs.cote_r/50), position=(x/50, 0.5, y/50))
+        
+    def get_robot_position(self):
+        # Conversion des coordonnées 2D (x, y) en position 3D (x, z)
+        return Vec3(self.robot.x/50, 0.5, self.robot.y/50)
+
+    def update(self):
+        # Mettre à jour la position du robot dans le monde 3D
+        self.robot3D.position = self.get_robot_position()
+        self.robot3D.rotation_y = -self.robot.orientation
+        self.horloge.update(60)
+
+    def start(self):
+        self.app.taskMgr.add(self._update_loop, 'update_loop')
+        self.app.run()
+
+    def _update_loop(self, task):
+        self.update()
+        return task.cont
