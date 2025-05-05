@@ -14,7 +14,7 @@ class AdapterSimule:
         self.x_prec = self.robot.x
         self.y_prec = self.robot.y
         self.or_prec = self.robot.orientation
-
+        self.camera_vision = None  # Caméra du robot (depuis Simulation3D)
         self.actif = True
 
 
@@ -36,7 +36,12 @@ class AdapterSimule:
         _, _, dist = self.robot.capteur.detecter_obstacle(self.environment) # on prend la distance a l'obstacle 
         return dist
 
-    
+    def get_image(self):
+        """Renvoie l'image capturée par la caméra montée sur le robot"""
+        if self.camera_vision and self.camera_vision.texture:
+            return self.camera_vision.texture.get_pil_image()
+        return None
+
     def get_distance_parcourue(self):
         """Met à jour la distance totale parcourue et la renvoie""" 
         self.robot.aller_en_avant()

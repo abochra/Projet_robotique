@@ -3,12 +3,13 @@ from BSKRA.interface.fonctions_affichage2D import affichage_obstacle_sur_interfa
 import time
 
 class Simulation3D:
-    def __init__(self, obstacles, robot, environnement, horloge):
+    def __init__(self, obstacles, robot, environnement, horloge,adapter):
         self.app = Ursina()
         self.obstacles = obstacles
         self.robot = robot
         self.environnement = environnement
         self.horloge = horloge
+        self.adapter = adapter
 
         window.title = 'Simulation 3D de Robot'
         window.borderless = False
@@ -29,7 +30,8 @@ class Simulation3D:
         self.robot_camera.rotation = (0, 0, 0)
         self.robot_camera.render_texture = True  #  Capture la vue
 
-        
+        self.adapter.camera_vision = self.robot_camera
+
         self.ground = Entity(model='plane', color=color.white33, scale=50, collider='box')
 
         # Affichage des obstacles 3D basiques

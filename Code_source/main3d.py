@@ -38,5 +38,5 @@ def run_simulation():
 sim_thread = threading.Thread(target=run_simulation, daemon=True)
 sim_thread.start()
 # Initialisation de Pygame
-simulation_3d = Simulation3D(obstacles, robot, environnement, horloge)
+simulation_3d = Simulation3D(obstacles, robot, environnement, horloge,adapter)
 simulation_3d.start()
