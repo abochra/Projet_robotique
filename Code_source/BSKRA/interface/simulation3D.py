@@ -14,10 +14,22 @@ class Simulation3D:
         window.borderless = False
         window.fullscreen = False
 
+        #camera de la scene
+        camera.parent = None
         camera.position = (0, 15, -30)
         camera.rotation_x = 30
 
         self.robot3D = Entity(model='cube', color=color.azure, scale=(1, 1, 1), position=self.get_robot_position())
+        
+        #camera du robot
+        self.robot_camera_base = Entity(parent=self.robot3D, position=(0, 0.5, -1.5))  # support physique
+        self.robot_camera = EditorCamera(enabled=False, eternal=True)  # caméra désactivée, mais existe
+        self.robot_camera.parent = self.robot_camera_base
+        self.robot_camera.position = (0, 0, 0)
+        self.robot_camera.rotation = (0, 0, 0)
+        self.robot_camera.render_texture = True  #  Capture la vue
+
+        
         self.ground = Entity(model='plane', color=color.white33, scale=50, collider='box')
 
         # Affichage des obstacles 3D basiques
