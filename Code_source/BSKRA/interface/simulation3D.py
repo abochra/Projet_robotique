@@ -19,3 +19,14 @@ class Simulation3D:
 
         self.robot3D = Entity(model='cube', color=color.azure, scale=(1, 1, 1), position=self.get_robot_position())
         self.ground = Entity(model='plane', color=color.white33, scale=50, collider='box')
+
+        # Affichage des obstacles 3D basiques
+        for obs in self.obstacles:
+            x, y = obs.centre
+            if obs.categorie == 'C':
+                Entity(model='cube', color=color.green, scale=(obs.cote/50, 1, obs.cote/50), position=(x/50, 0.5, y/50))
+            elif obs.categorie == 'O':
+                Entity(model='sphere', color=color.green, scale=obs.cote/25, position=(x/50, 0.5, y/50))
+            elif obs.categorie == 'R':
+                Entity(model='cube', color=color.green,
+                       scale=(obs.cote/50, 1, obs.cote_r/50), position=(x/50, 0.5, y/50))
