@@ -6,6 +6,8 @@
 #  Il doit plutôt déléguer ces responsabilités à d'autres classes.
 
 # pas de robot c l'adapter qui ft le lien entre les 2
+import numpy as np               
+import cv2         
 import time
 class Controller():
         # constructeur du controller
@@ -191,6 +193,7 @@ class StrategieSuivreBalise():
         x = int(x/4)
         y = int(y/4)
         return (True, (x-(image.shape[0]/2)))
+    
 class StrategieContourneObstacle():
     def __init__(self, adapter, distance, vitesse, d_arret = 200, nb_tour=3):
         self.adapter = adapter

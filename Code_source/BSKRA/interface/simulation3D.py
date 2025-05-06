@@ -1,5 +1,4 @@
 from ursina import *
-from BSKRA.interface.fonctions_affichage2D import affichage_obstacle_sur_interface  # on réutilise la logique obstacle
 import time
 
 class Simulation3D:
