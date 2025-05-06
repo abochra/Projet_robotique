@@ -1,3 +1,5 @@
+import numpy as np               
+import cv2                              
 import math
 import time
 class AdapterSimule:
@@ -37,10 +39,14 @@ class AdapterSimule:
         return dist
 
     def get_image(self):
-        """Renvoie l'image capturée par la caméra montée sur le robot"""
+        """Renvoie une image NumPy format BGR comme celle du robot réel"""
         if self.camera_vision and self.camera_vision.texture:
-            return self.camera_vision.texture.get_pil_image()
+            img_pil = self.camera_vision.texture.get_pil_image()
+            img_rgb = np.array(img_pil)
+            img_bgr = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2BGR)
+            return img_bgr
         return None
+
 
     def get_distance_parcourue(self):
         """Met à jour la distance totale parcourue et la renvoie""" 
