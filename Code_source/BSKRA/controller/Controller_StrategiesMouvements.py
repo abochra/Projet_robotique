@@ -146,7 +146,51 @@ class StrategieTourne():
             return True
         return False
 
+class StrategieSuivreBalise():
+    
+    def limiteCouleur(couleur):
+        """ Donne les nuances max et min de la couleur en paramètre """
+        if "bleu" == couleur: 
+            limiteMin = np.array([100,84,46])
+            limiteMax = np.array([110,255,255])
+        elif "rouge" == couleur:
+            limiteMin = np.array([0,150,100])
+            limiteMax = np.array([10,255,255])
+        elif "vert" == couleur:
+            limiteMin = np.array([59,57,57])
+            limiteMax = np.array([70,255,255])
+        elif "jaune" == couleur:
+            limiteMin = np.array([20,128,93])
+            limiteMax = np.array([39,255,255])
+        elif "blanc" == couleur:
+            limiteMin = np.array([3,26,99])
+            limiteMax = np.array([36,71,165])
 
+        return limiteMin, limiteMax
+
+    def contientBalise(image):
+        """ Détermine si une image contient la balise
+            :param image: l'image où on souhaite détecter la balise
+            :returns: True si la balise se trouve dans l'image, False sinon
+        """
+        hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+        x, y = 0, 0
+
+        for couleur in ["rouge", "bleu", "vert", "jaune"]:
+            min, max = get_limits(couleur)
+            mask = cv2.inRange(hsv, min, max)
+            moments = cv2.moments(mask)
+            if moments["m00"] != 0:
+                cX = int(moments["m10"] / moments["m00"])
+                cY = int(moments["m01"] / moments["m00"])
+            else:
+                return (False, 0)
+            x += cX
+            y += cY
+
+        x = int(x/4)
+        y = int(y/4)
+        return (True, (x-(image.shape[0]/2)))
 class StrategieContourneObstacle():
     def __init__(self, adapter, distance, vitesse, d_arret = 200, nb_tour=3):
         self.adapter = adapter
