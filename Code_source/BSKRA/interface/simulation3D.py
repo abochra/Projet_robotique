@@ -61,6 +61,18 @@ class Simulation3D:
         self.robot3D.rotation_y = -self.robot.orientation
         self.horloge.update(60)
 
+        speed = 0.05
+        if held_keys['w']:
+            self.balise.z += speed
+        if held_keys['s']:
+            self.balise.z -= speed
+        if held_keys['a']:
+            self.balise.x -= speed
+        if held_keys['d']:
+            self.balise.x += speed
+        if held_keys['e']:
+            self.balise.rotation_y += 60 * time.dt
+
     def start(self):
         self.app.taskMgr.add(self._update_loop, 'update_loop')
         self.app.run()
