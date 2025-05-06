@@ -35,17 +35,23 @@ if blanc is None:
 else:
     print("Image chargée ! Dimensions :", blanc.shape)
 
-bleu_vert = cv2.imread("bleu_vert.jpg")
+bleu_vert = cv2.imread("bleu_vert.png")
 if bleu_vert is None:
     print("Erreur : image non trouvée.")
 else:
     print("Image chargée ! Dimensions :", bleu_vert.shape)
 
-rouge_jaune = cv2.imread("rouge_jaune.jpg")
+rouge_jaune = cv2.imread("gauche.png")
 if rouge_jaune is None:
     print("Erreur : image non trouvée.")
 else:
     print("Image chargée ! Dimensions :", rouge_jaune.shape)
+
+droite = cv2.imread("droite.png")
+if droite is None:
+    print("Erreur : image non trouvée.")
+else:
+    print("Image chargée ! Dimensions :", droite.shape)
 
 
 
@@ -56,6 +62,8 @@ print("\n")
 print(contientBalise(bleu_vert))
 print("\n")
 print(contientBalise(rouge_jaune))
+print("\n")
+print(contientBalise(droite))
 # def run_simulation():
 
 
