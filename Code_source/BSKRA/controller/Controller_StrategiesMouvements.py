@@ -179,7 +179,7 @@ def contientBalise(image):
     x, y = 0, 0
 
     for couleur in ["rouge", "bleu", "vert", "jaune"]:
-        min, max = get_limits(couleur)
+        min, max = limiteCouleur(couleur)
         mask = cv2.inRange(hsv, min, max)
         moments = cv2.moments(mask)
         if moments["m00"] != 0:

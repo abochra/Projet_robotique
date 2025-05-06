@@ -21,23 +21,57 @@ controller = Controller(strategies)
 simulation = Simulateur(adapter, controller)
 
 
+import cv2
 
-def run_simulation():
+Balise = cv2.imread("balise.png")
+if Balise is None:
+    print("Erreur : image non trouvée.")
+else:
+    print("Image chargée ! Dimensions :", Balise.shape)
+
+blanc = cv2.imread("test.jpg")
+if blanc is None:
+    print("Erreur : image non trouvée.")
+else:
+    print("Image chargée ! Dimensions :", blanc.shape)
+
+bleu_vert = cv2.imread("bleu_vert.jpg")
+if bleu_vert is None:
+    print("Erreur : image non trouvée.")
+else:
+    print("Image chargée ! Dimensions :", bleu_vert.shape)
+
+rouge_jaune = cv2.imread("rouge_jaune.jpg")
+if rouge_jaune is None:
+    print("Erreur : image non trouvée.")
+else:
+    print("Image chargée ! Dimensions :", rouge_jaune.shape)
 
 
-    while True:
-        image = adapter.get_image()
-        if image is not None:
-            resultat, decalage = contientBalise(image)
-            print(f"Balise détectée : {resultat}, décalage : {decalage}")
-        else:
-            print("Aucune image capturée.")
-        time.sleep(0.1)
+
+print(contientBalise(Balise))
+print("\n")
+print(contientBalise(blanc))
+print("\n")
+print(contientBalise(bleu_vert))
+print("\n")
+print(contientBalise(rouge_jaune))
+# def run_simulation():
 
 
-# Exécuter la simulation dans un thread séparé
-sim_thread = threading.Thread(target=run_simulation, daemon=True)
-sim_thread.start()
-# Initialisation de Pygame
-simulation_3d = Simulation3D(obstacles, robot, environnement, horloge,adapter)
-simulation_3d.start()
+#     while True:
+#         image = adapter.get_image()
+#         if image is not None:
+#             resultat, decalage = contientBalise(image)
+#             print(f"Balise détectée : {resultat}, décalage : {decalage}")
+#         else:
+#             print("Aucune image capturée.")
+#         time.sleep(0.1)
+
+
+# # Exécuter la simulation dans un thread séparé
+# sim_thread = threading.Thread(target=run_simulation, daemon=True)
+# sim_thread.start()
+# # Initialisation de Pygame
+# simulation_3d = Simulation3D(obstacles, robot, environnement, horloge,adapter)
+# simulation_3d.start()
