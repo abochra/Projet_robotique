@@ -43,7 +43,14 @@ class Simulation3D:
             elif obs.categorie == 'R':
                 Entity(model='cube', color=color.green,
                        scale=(obs.cote/50, 1, obs.cote_r/50), position=(x/50, 0.5, y/50))
-        
+    
+        self.balise = Entity(
+                model='quad',
+                texture='balise.png',  # [MODIFIÉ] chemin local
+                scale=(1.2, 0.9),
+                position=(2, 1.0, 2),
+                double_sided=True
+            )
     def get_robot_position(self):
         # Conversion des coordonnées 2D (x, y) en position 3D (x, z)
         return Vec3(self.robot.x/50, 0.5, self.robot.y/50)
