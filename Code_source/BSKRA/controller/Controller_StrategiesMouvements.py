@@ -76,9 +76,6 @@ class StrategieAvance():
         if not self.arret():  # Vérifie si la stratégie doit continuer
             self.d_parcouru+=self.adapter.get_distance_parcourue() # Fait avancer le robot
             print(f"Distance parcouru : {self.d_parcouru}, Distance cible : {self.distance}")
-        else:
-            print("JE SUIS LA BOCHRA")
-            self.adapter.set_vitesse(0, 0)  # Arrête le robot si la stratégie est terminée
 
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible ou si un obstacle est détecté."""
@@ -126,12 +123,7 @@ class StrategieTourne():
         if not self.arret():
             self.a_parcouru += self.adapter.get_angle_parcouru()  # Met à jour l'angle parcouru
             print(f"Angle parcouru : {self.a_parcouru}, Angle cible : {self.angle}")
-        else:  # Vérifie si l'angle cible est atteint
-            print("JE SUIS LA KENZI")
-            self.adapter.set_vitesse(0, 0)  # Arrête les roues
-            self.adapter.stop()
-            self.adapter.reinit_angle()  # réinitialise pour la prochaine stratégie
-            self.actif = False  # Désactive la stratégie
+
 
     def arret(self):
         """
@@ -244,7 +236,7 @@ class StrategieContourneObstacle():
                     StrategieTourne(self.adapter, angle=45, v_ang=100),
                     StrategieAvance(self.adapter, 200, self.vitesse),
                     #StrategieContourneObstacle(self.adapter, 100, self.vitesse),
-                    StrategieTourne(self.adapter, -45)
+                    StrategieTourne(self.adapter, -45,v_ang=100)
                 ]
                 self.controller_contournement = Controller(listeStrat)
                 self.en_contournement = True
