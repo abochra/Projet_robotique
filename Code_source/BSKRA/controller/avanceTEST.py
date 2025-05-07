@@ -7,4 +7,8 @@ import time
 mockup = Robot2IN013()
 adapter = AdapterReel(mockup)
 
-adapter.set_vitesse(200, 200)
+
+while True:
+    adapter.set_vitesse(200, 200)
+    time.sleep(0.2)
+    adapter.reset()

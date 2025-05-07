@@ -15,6 +15,8 @@ class AdapterReel:
         self.robot = MockupRobot
         self.distance_parcourue = 0
         self.angle_parcouru = 0
+        self.encoder1 = 0
+        self.encoder2 = 0
 
     # Fonctions de test du mockup qui utilisent les fonctions du robot réel
 
@@ -47,10 +49,13 @@ class AdapterReel:
         """ mise à jour de la distance parcourue par le robot (adapter)
         """
         ang_g, ang_d = self.robot.get_motor_position()
-        #self.robot.offset_motor_encoder(3, 0)
-        dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
-        dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
-        self.reset()
+        new_g = ang_g - self.encoder1
+        new_d = ang_d - self.encoder2
+        dist_g = (new_g/360) * self.robot.WHEEL_CIRCUMFERENCE
+        dist_d = (new_d/360) * self.robot.WHEEL_CIRCUMFERENCE
+        self.encoder1 = ang_g
+        self.encoder2 = ang_d
+        #self.reset()
         #print(f"Mockup: Mise à jour de la distance parcourue: {self.distance_parcourue} unités.")
         return (dist_g + dist_d)/2
     
@@ -63,10 +68,14 @@ class AdapterReel:
         """
         # Utilisation de la méthode get_motor_position pour simuler la mise à jour de l'angle
         ang_g, ang_d = self.robot.get_motor_position()
-        #self.robot.offset_motor_encoder(3, 0)
-        dist_d = (ang_d/360) * self.robot.WHEEL_CIRCUMFERENCE
-        dist_g = (ang_g/360) * self.robot.WHEEL_CIRCUMFERENCE
-        self.reset()
+        new_g = ang_g - self.encoder1
+        new_d = ang_d - self.encoder2
+        # print(f"enco1:{ang_g} enco2:{ang_d}")
+        dist_d = (new_d/360) * self.robot.WHEEL_CIRCUMFERENCE
+        dist_g = (new_g/360) * self.robot.WHEEL_CIRCUMFERENCE
+        self.encoder1 = ang_g
+        self.encoder2 = ang_d
+        #self.reset()
         #print(f"Mockup: Mise à jour de l'angle parcouru: {self.angle_parcouru} unités.")
         return math.degrees((dist_g-dist_d)/self.robot.WHEEL_BASE_WIDTH)
 

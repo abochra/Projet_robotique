@@ -74,14 +74,16 @@ class StrategieAvance():
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
         if not self.arret():  # Vérifie si la stratégie doit continuer
-            self.d_parcouru+=self.adapter.get_distance_parcourue() # Fait avancer le robot
-            print(f"Distance parcouru : {self.d_parcouru}, Distance cible : {self.distance}")
+            test=self.adapter.get_distance_parcourue()
+            self.d_parcouru+=test # Fait avancer le robot
+            print(f"Distance parcourue mtn : {test},Distance total : {self.d_parcouru}, Distance cible : {self.distance}")
 
     def arret(self):
         """Vérifie si la distance parcourue a atteint la distance cible ou si un obstacle est détecté."""
         if self.d_parcouru >= self.distance or \
            self.adapter.get_dist_obstacle() < self.d_arret:
             self.adapter.stop()  # Arrête le robot
+            self.adapter.reset()
             return True
         return False
     
@@ -137,6 +139,7 @@ class StrategieTourne():
         if abs(angle_parcouru_arrondi) >= abs(angle_cible_arrondi):
             print(f"Arrêt : Angle atteint avec précision ({self.precision} décimales).")
             self.adapter.stop()
+            self.adapter.reset()
             return True
         return False
 
@@ -155,18 +158,20 @@ class StrategieSuivreBalise:
         self.ecart = 0
         self.actif = False
         self.test=test
-
+        self.image=None
     def start(self):
         """Initialise la stratégie"""
         self.nb_false = 0
-        self.balise_vue, self.ecart = contientBalise(self.adapter.get_image())
+        self.image=self.adapter.get_image()
+        self.balise_vue, self.ecart = contientBalise(self.image)
         self.actif = True
+        print("strat commence")
 
     def mise_a_jour(self):
         """Met à jour les commandes du robot pour suivre la balise"""
         if not self.arret():
-            
-            self.balise_vue, self.ecart = contientBalise(self.adapter.get_image())
+            self.image=self.adapter.get_image()
+            self.balise_vue, self.ecart = contientBalise(self.image)
             print(f"Balise vue: {self.balise_vue}, écart: {self.ecart:.2f}")
 
             if self.balise_vue:
@@ -184,6 +189,7 @@ class StrategieSuivreBalise:
             else:
                 # Si pas de balise, on s'arrete
                 self.nb_false += 1
+                print("+1")
                 self.adapter.stop()
 
     def arret(self):
@@ -481,7 +487,7 @@ class StrategieMurPlusProche():
                 # Avance vers l'obstacle le plus proche
                 distance_min = min(self.distances, key=lambda x: x[0])[0]
                 print(f"Distance minimale : {distance_min} cm")
-                self.avancer = StrategieAvance(self.adapter, distance_min, 10)
+                self.avancer = StrategieAvance(self.adapter, distance_min, 20)
                 self.avancer.start()
                 self.angle_optimal = None
         else:
