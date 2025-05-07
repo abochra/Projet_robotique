@@ -268,6 +268,122 @@ class StrategieContourneObstacle():
         return False
 
     
+class StrategieBoucle():
+    def __init__(self, strategies, repetitions):
+        """Constructeur de la stratégie boucle
+        Elle permet d'exécuter plusieurs fois une strategie ou une sequence de stratégies
+        :strategies: la séquence de stratégies à exécuter en boucle
+        :repetitions: le nombre de fois qu'on veut exécuter les stratégies
+        """
+        #Pas besoin d'un robot car on va déjà mettre en argument le robot quand on appellera le constructeur de la StrategieSeq
+        self.strategies = strategies
+        self.repetitions = repetitions
+        self.compteur = 0   #compte le nombre de fois qu'on exécute les stratégies
+        self.ind = 0        #indice de la stratégie qu'on est entrain d'exécuter
+
+    def mise_a_jour(self):
+        """Met à jour la stratégie actuelle et passe à la suivante et si on a fini de faire la séquence on vérifie si on a bien exécuter la séquence self.repetitions fois
+        """
+        if self.compteur < self.repetitions:   #si on a toujours pas atteint notre nombre d'exécutions de la boucle souhaité
+            self.strategies[self.ind].mise_a_jour()   #appel de la méthode mise a jour pour chaque stratégie de la séquence
+            if self.strategies[self.ind].arret(): #si on a fini d'exécuter la stratégie actuelle on passe à la suivante
+                self.ind += 1
+                if self.ind >= len(self.strategies):   #si on a fini de parcourir la séquence de stratégies
+                    self.ind = 0                       #on revient à la premiere stratégie de la séquence
+                    self.compteur += 1                 #on incrémente notre variable compteur car on a effectué la séquence 1 fois de plus   
+    
+    def arret(self):
+        """Vérifie si on a fini d'exécuter le nombre de répétitions demandé
+        """
+        return self.compteur >= self.repetitions
+    
+    def start(self):
+        """Démarre l'exécution de la stratégie en boucle."""
+        self.compteur = 0
+        self.ind = 0
+        for strat in self.strategies:
+            strat.start()  # Démarrer chaque stratégie de la séquence
+
+#Pour tracer un carré, on peut maintenant faire : StrategieBoucle(StrategieSeq([StrategieAvance(distance, 1, robot), StrategieTourne(90, 30, robot)], robot), 4)
+
+class StrategieCondition():
+    def __init__(self, robot, strategie, fonction_test):
+        """Constructeur de la strategie condition
+        Elle permet d'exécuter la stratégie seulement si la condition est remplie (= True)
+        :strategie: stratégie à exécuter si la condition est remplie
+        :condition: condition à remplir
+        """
+        self.robot = robot
+        self.strategie = strategie
+        self.fonction_test = fonction_test
+
+    def mise_a_jour(self):
+        """Met à jour la stratégie si la condition est remplie
+        """
+        if self.fonction_test():               #si toutes les conditions sont verifiees, on met a jour la strategie
+           self.strategie.mise_a_jour()
+    
+    def arret(self):
+        """Vérifie si la stratégie doit s'arrêter
+        """
+        if not self.fonction_test():  # Si la condition est fausse, on arrête tout
+            self.strategie.arret()
+            return True
+        return False
+
+    def start(self):
+        """Démarre la stratégie si la condition est remplie"""
+        if self.fonction_test():               #si toutes les conditions sont verifiees, commence la strategie
+            self.strategie.start()  # Démarre la stratégie sous condition
+
+
+#Pour implémenter StrategieContournerObstacle : 
+# def eviter_obstacle(self):
+#     if self.adapter.get_dist_obstacle() < 45:
+#         self.adapter.set_vitesse(0,0)
+#         self.adapter.tourner(30)
+#     else:
+#         self.adapter.set_vitesse(10,10)
+
+
+# strategie_avance = StrategieAvance(robot, vitesse)
+# strategie_contourner_obs = StrategieCondition(adapter, strategie_avance, eviter_obstacle)
+
+
+# Strategies pour le controller de sequences de commandes 
+
+class StrategieSeq():
+    def __init__(self, liste, robot):
+        """Constructeur de la strategie séquentielles des actions
+        :liste: liste des strats a execute sequentiellement
+        :robot: obj associe
+        """
+        self.liste = liste
+        self.ind = 0 # indice courant de la liste des seq
+        self.robot = robot
+
+    def mise_a_jour(self):
+        """Met à jour la stratégie actuelle dans la liste
+        Si la stratégie actuelle est terminée, passe à la suivante
+        """
+        if self.ind < len(self.liste):  #si on a tjrs pas fini d'executer toutes les stratégies de la liste
+            self.liste[self.ind].mise_a_jour()
+            if self.liste[self.ind].arret(): # si fini
+                self.ind += 1 # passe a la suivante
+
+    def arret(self):
+        """Vérifie si toutes les stratégies de la liste ont été exécutées
+        Si c'est le cas : retourne True
+        """
+        return self.ind >= len(self.liste)  #s'arrete lorsqu'on a executer toutes les stratégies de la liste
+
+    def start(self):
+        """Démarre la séquence de stratégies"""
+        self.ind = 0  # Réinitialise l'index
+        if self.liste:
+            self.liste[self.ind].start()  # Démarre la première stratégie
+
+
 
 class StrategieMurPlusProche():
     def __init__(self, adapter, d_arret=45):
