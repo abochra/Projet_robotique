@@ -140,7 +140,61 @@ class StrategieTourne():
             return True
         return False
 
-#class StrategieSuivreBalise():
+class StrategieSuivreBalise:
+    def __init__(self, adapter, vitesse=20, seuil_decale=100,test=50):
+        """Stratégie permettant au robot de suivre une balise colorée.
+        :param adapter: l'adaptateur simulé
+        :param vitesse: vitesse moyenne des roues
+        :param seuil_decale: seuil de tolérance du décalage gauche/droite
+        """
+        self.adapter = adapter
+        self.vitesse = vitesse
+        self.seuil_decale = seuil_decale
+        self.nb_false = 0
+        self.balise_vue = False
+        self.ecart = 0
+        self.actif = False
+        self.test=test
+
+    def start(self):
+        """Initialise la stratégie"""
+        self.nb_false = 0
+        self.balise_vue, self.ecart = contientBalise(self.adapter.get_image())
+        self.actif = True
+
+    def mise_a_jour(self):
+        """Met à jour les commandes du robot pour suivre la balise"""
+        if not self.arret():
+            
+            self.balise_vue, self.ecart = contientBalise(self.adapter.get_image())
+            print(f"Balise vue: {self.balise_vue}, écart: {self.ecart:.2f}")
+
+            if self.balise_vue:
+                if abs(self.ecart) < self.seuil_decale:
+                    # Avancer tout droit
+                    self.adapter.set_vitesse(self.vitesse, self.vitesse)
+                elif self.ecart > 0:
+                    # Balise à droite tourner légèrement à droite
+                    self.adapter.set_vitesse(self.vitesse - 10, self.vitesse + 10)
+                else:
+                    # Balise à gauche tourner légèrement à gauche
+                    self.adapter.set_vitesse(self.vitesse + 10, self.vitesse - 10)
+
+                self.nb_false = 0  # On reset le compteur
+            else:
+                # Si pas de balise, on s'arrete
+                self.nb_false += 1
+                self.adapter.stop()
+
+    def arret(self):
+        """Détermine si la stratégie doit s'arrêter (trop d'échecs de détection)"""
+        if self.nb_false > self.test:
+            self.adapter.stop()
+            self.actif = False
+            print("Balise perdue, arrêt de la stratégie.")
+            return True
+        return False
+
     
 def limiteCouleur(couleur):
     """ Donne les nuances max et min de la couleur en paramètre """
