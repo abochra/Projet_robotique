@@ -62,6 +62,8 @@ class AdapterReel:
     def reset(self):
         self.robot.offset_motor_encoder(1, self.robot.read_encoders()[0])
         self.robot.offset_motor_encoder(2, self.robot.read_encoders()[1])
+        self.encoder1=0
+        self.encoder2=0
         
     def get_angle_parcouru(self):
         """ mise à jour de l'angle parcouru par le robot (adapter)

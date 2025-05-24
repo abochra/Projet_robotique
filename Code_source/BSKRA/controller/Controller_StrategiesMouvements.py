@@ -70,6 +70,7 @@ class StrategieAvance():
         self.d_parcouru = 0
         self.adapter.set_vitesse(self.vitesse, self.vitesse)  # Définit la vitesse des roues
         self.adapter.reinit_dist()
+        self.adapter.reset()
 
     def mise_a_jour(self):
         """Met à jour la position du robot en avançant."""
@@ -104,6 +105,7 @@ class StrategieTourne():
         self.a_parcouru = 0
         self.precision = precision  # Précision pour l'arrondi
         self.actif = False  # Indicateur pour savoir si la stratégie est active
+        self.adapter.reset()
 
     def start(self):
         """Démarre la stratégie."""
@@ -257,7 +259,7 @@ def contientBalise(image):
 
     
 class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret = 200, nb_tour=3):
+    def __init__(self, adapter, distance, vitesse, d_arret = 250, nb_tour=3):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
@@ -293,10 +295,10 @@ class StrategieContourneObstacle():
                 self.adapter.set_vitesse(0, 0)
 
                 listeStrat = [
-                    StrategieTourne(self.adapter, angle=45, v_ang=100),
-                    StrategieAvance(self.adapter, 200, self.vitesse),
+                    StrategieTourne(self.adapter, angle=90, v_ang=25),
+                    StrategieAvance(self.adapter, 80, self.vitesse),
                     #StrategieContourneObstacle(self.adapter, 100, self.vitesse),
-                    StrategieTourne(self.adapter, -45,v_ang=100)
+                    StrategieTourne(self.adapter, -90,v_ang=25)
                 ]
                 self.controller_contournement = Controller(listeStrat)
                 self.en_contournement = True

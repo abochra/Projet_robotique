@@ -8,19 +8,19 @@ mockup = Robot2IN013()
 adapter = AdapterReel(mockup)
 mockup.start_recording()
 # Création des stratégies
-strategie1 = StrategieAvance(adapter, distance=1000, vitesse=200)  # avancer de 200 mm
-strategie2 = StrategieTourne(adapter, angle=90, v_ang=100)
-strategie3 = StrategieAvance(adapter, distance=100, vitesse=200)  # avancer de 200 mm
-strategie4 = StrategieTourne(adapter, angle=90, v_ang=100)
-strategie5 = StrategieAvance(adapter, distance=100, vitesse=200)  # avancer de 200 mm
-strategie6 = StrategieTourne(adapter, angle=90, v_ang=100)
-strategie7 = StrategieAvance(adapter, distance=100, vitesse=200)  # avancer de 200 mm
-strategie8 = StrategieTourne(adapter, angle=90, v_ang=100)        # tourner de 90°
+strategie1 = StrategieAvance(adapter, distance=250, vitesse=100)  # avancer de 200 mm
+strategie2 = StrategieTourne(adapter, angle=90, v_ang=25)
+strategie3 = StrategieAvance(adapter, distance=250, vitesse=100)  # avancer de 200 mm
+strategie4 = StrategieTourne(adapter, angle=90, v_ang=25)
+strategie5 = StrategieAvance(adapter, distance=250, vitesse=100)  # avancer de 200 mm
+strategie6 = StrategieTourne(adapter, angle=90, v_ang=25)
+strategie7 = StrategieAvance(adapter, distance=250, vitesse=100)  # avancer de 200 mm
+strategie8 = StrategieTourne(adapter, angle=90, v_ang=25)        # tourner de 90°
 strategie9 = StrategieMurPlusProche(adapter)
 strategie10=StrategieSuivreBalise(adapter)
 # Lancer les stratégies via le contrôleur
 #liste_strategies = [strategie1, strategie2]
-liste_strategies = [strategie3, strategie10]
+liste_strategies = [strategie1,strategie2,strategie3,strategie4,strategie5,strategie6,strategie7,strategie8]
 controller = Controller(liste_strategies)
 
 print("\n=== Début des stratégies ===")
