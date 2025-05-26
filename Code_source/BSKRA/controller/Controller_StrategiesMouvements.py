@@ -20,13 +20,13 @@ class Controller():
         self.actif = True # etat actif et fonctionne
         self.strategie = strats # liste strats
         self.comd_cour = 0 # indice commande courante que le controller est en train de realiser
-        if self.strategie:  # Démarrer la première stratégie
-            self.strategie[0].start()
+        
 
     def arret(self):
         """ Vérifie si toutes les stratégies sont terminées """
         if self.comd_cour >= len(self.strategie) : 
-            self.actif = False 
+            self.actif = False
+            self.comd_cour=0
             return True #est arrete
         else: 
             return False 
@@ -43,7 +43,8 @@ class Controller():
                     if self.comd_cour < len(self.strategie):  # Si une stratégie suivante existe
                         self.strategie[self.comd_cour].start()  # Démarre la stratégie suivante
     def lancer_strat(self):
-        print("salut kenzi")
+        if self.strategie and self.comd_cour == 0:  # Démarrer la première stratégie
+            self.strategie[0].start()
         while self.actif:
             print("Mise à jour...")
             # print("Distance actuelle :", adapter.get_distance_parcourue())
@@ -154,8 +155,8 @@ class StrategieTourne():
             return True
         return False
 
-class StrategieSuivreBalise:
-    def __init__(self, adapter, vitesse=50, seuil_decale=125,test=50):
+class StrategieSuivreBalise():
+    def __init__(self, adapter, vitesse=65, seuil_decale=125,test=50):
         """Stratégie permettant au robot de suivre une balise colorée.
         :param adapter: l'adaptateur simulé
         :param vitesse: vitesse moyenne des roues
@@ -195,11 +196,11 @@ class StrategieSuivreBalise:
                 elif self.ecart > 0 or self.ecart == 204203:
                     # Balise à droite tourner légèrement à droite
                     print("DROITEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
-                    self.adapter.set_vitesse(self.vitesse- 10 , self.vitesse)
+                    self.adapter.set_vitesse(self.vitesse , self.vitesse - 35)
                 else:
                     # Balise à droite tourner légèrement à droite
                     print("GGGGGGGGGGGGGGGGGGGGGGGGGGGAUCHE")
-                    self.adapter.set_vitesse(self.vitesse, self.vitesse- 10)
+                    self.adapter.set_vitesse(self.vitesse- 35, self.vitesse)
 
                 self.nb_false = 0  # On reset le compteur
             else:
@@ -276,14 +277,13 @@ def contientBalise(image):
     return (False, 0)
 
     
-class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret=250, nb_tour=3, v_ang=25):
+class StrategieTourneOBS():
+    def __init__(self, adapter, distance, vitesse, d_arret=350, v_ang=25):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
         self.v_ang = v_ang
         self.d_arret = d_arret
-        self.nb_tour = nb_tour
         self.d_parcouru = 0
         self.actif = False
         self.seq = None
@@ -301,7 +301,7 @@ class StrategieContourneObstacle():
         # Séquence de contournement
         seq = StrategieSeq([
             StrategieTourne(self.adapter, -90, self.v_ang),
-            StrategieAvance(self.adapter, 80 + 120 / max(1, self.nb_tour), self.vitesse),
+            StrategieAvance(self.adapter, 80 + 120, self.vitesse),
             StrategieTourne(self.adapter, 90, self.v_ang)
         ], self.adapter)
         # Condition d'obstacle
@@ -318,7 +318,7 @@ class StrategieContourneObstacle():
             return
 
         # Déclenche le contournement si nécessaire
-        if not self.contournement_en_cours and self.adapter.get_dist_obstacle() < self.d_arret and self.nb_tour > 0:
+        if not self.contournement_en_cours and self.adapter.get_dist_obstacle() < self.d_arret:
             print("Obstacle détecté ! Démarrage du contournement.")
             self.adapter.set_vitesse(0, 0)
             self._init_seq_cond()
@@ -344,7 +344,53 @@ class StrategieContourneObstacle():
             return True
         return False
 
-    
+class StrategieContourneObstacle():
+    def __init__(self, adapter, distance, vitesse, d_arret = 250, nb_tour=3, v_ang=25):
+        self.adapter = adapter
+        self.distance = distance
+        self.vitesse = vitesse
+        self.v_ang = v_ang
+        self.d_arret = d_arret
+        self.nb_tour=nb_tour
+        self.d_parcouru = 0
+        self.actif = False
+
+
+    def start(self):
+        self.adapter.reinit_dist()
+        self.d_parcouru = 0
+        self.actif = True
+        self.adapter.set_vitesse(self.vitesse,self.vitesse)
+
+    def mise_a_jour(self):
+
+        if self.adapter.get_dist_obstacle() < self.d_arret:
+            print("Obstacle détecté ! Démarrage du contournement.")
+            self.adapter.set_vitesse(0, 0)
+
+            listeStrat = [
+                StrategieTourne(self.adapter, -90, self.v_ang),
+                StrategieAvance(self.adapter, 80 + 120/self.nb_tour, self.vitesse),
+                StrategieTourne(self.adapter, 90,self.v_ang)
+            ]
+            controller_contournement = Controller(listeStrat)
+            controller_contournement.lancer_strat()
+            self.nb_tour-=1
+            self.adapter.set_vitesse(self.vitesse,self.vitesse)
+            return
+
+        else:
+            self.d_parcouru += self.adapter.get_distance_parcourue()
+            print(f"Distance parcouru (contourne) : {self.d_parcouru}, Distance cible : {self.distance}")
+
+
+    def arret(self):
+        if self.d_parcouru >= self.distance or self.nb_tour==0:
+            self.adapter.stop()
+            self.actif = False
+            return True
+        return False
+
 class StrategieBoucle():
     def __init__(self, strategies, repetitions):
         """Constructeur de la stratégie boucle
@@ -380,6 +426,7 @@ class StrategieBoucle():
         self.ind = 0
         for strat in self.strategies:
             strat.start()  # Démarrer chaque stratégie de la séquence
+
 
 #Pour tracer un carré, on peut maintenant faire : StrategieBoucle(StrategieSeq([StrategieAvance(distance, 1, robot), StrategieTourne(90, 30, robot)], robot), 4)
 
