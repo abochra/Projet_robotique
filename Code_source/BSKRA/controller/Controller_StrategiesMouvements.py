@@ -222,17 +222,17 @@ class StrategieSuivreBalise:
 def limiteCouleur(couleur):
     """ Donne les nuances max et min de la couleur en paramètre """
     if "bleu" == couleur: 
-        limiteMin = np.array([100,84,46])
-        limiteMax = np.array([110,255,255])
+        limiteMin = np.array([0,0,20])
+        limiteMax = np.array([50,80,255])
     elif "rouge" == couleur:
-        limiteMin = np.array([0,150,100])
-        limiteMax = np.array([10,255,255])
+        limiteMin = np.array([20,0,0])
+        limiteMax = np.array([255,0,0])
     elif "vert" == couleur:
-        limiteMin = np.array([59,57,57])
-        limiteMax = np.array([70,255,255])
+        limiteMin = np.array([0,20,0])
+        limiteMax = np.array([50,255,50])
     elif "jaune" == couleur:
-        limiteMin = np.array([20,128,93])
-        limiteMax = np.array([39,255,255])
+        limiteMin = np.array([200,200,0])
+        limiteMax = np.array([255,255,150])
 
     return limiteMin, limiteMax
 
