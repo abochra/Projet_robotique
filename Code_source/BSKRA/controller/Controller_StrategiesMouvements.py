@@ -274,47 +274,68 @@ def contientBalise(image):
 
     
 class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret = 250, nb_tour=3, v_ang=25):
+    def __init__(self, adapter, distance, vitesse, d_arret=250, nb_tour=3, v_ang=25):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
         self.v_ang = v_ang
         self.d_arret = d_arret
-        self.nb_tour=nb_tour
+        self.nb_tour = nb_tour
         self.d_parcouru = 0
         self.actif = False
-
+        self.seq = None
+        self.cond = None
+        self.contournement_en_cours = False
 
     def start(self):
         self.adapter.reinit_dist()
         self.d_parcouru = 0
         self.actif = True
-        self.adapter.set_vitesse(self.vitesse,self.vitesse)
+        self.adapter.set_vitesse(self.vitesse, self.vitesse)
+        self.contournement_en_cours = False
+
+    def _init_seq_cond(self):
+        # Séquence de contournement
+        seq = StrategieSeq([
+            StrategieTourne(self.adapter, -90, self.v_ang),
+            StrategieAvance(self.adapter, 80 + 120 / max(1, self.nb_tour), self.vitesse),
+            StrategieTourne(self.adapter, 90, self.v_ang)
+        ], self.adapter)
+        # Condition d'obstacle
+        cond = StrategieCondition(
+            self.adapter,
+            seq,
+            lambda: self.adapter.get_dist_obstacle() < self.d_arret
+        )
+        self.seq = seq
+        self.cond = cond
 
     def mise_a_jour(self):
-
-        if self.adapter.get_dist_obstacle() < self.d_arret:
-            print("Obstacle détecté ! Démarrage du contournement.")
-            self.adapter.set_vitesse(0, 0)
-
-            listeStrat = [
-                StrategieTourne(self.adapter, -90, self.v_ang),
-                StrategieAvance(self.adapter, 80 + 120/self.nb_tour, self.vitesse),
-                StrategieTourne(self.adapter, 90,self.v_ang)
-            ]
-            controller_contournement = Controller(listeStrat)
-            controller_contournement.lancer_strat()
-            self.nb_tour-=1
-            self.adapter.set_vitesse(self.vitesse,self.vitesse)
+        if not self.actif:
             return
 
-        else:
-            self.d_parcouru += self.adapter.get_distance_parcourue()
-            print(f"Distance parcouru (contourne) : {self.d_parcouru}, Distance cible : {self.distance}")
+        # Déclenche le contournement si nécessaire
+        if not self.contournement_en_cours and self.adapter.get_dist_obstacle() < self.d_arret and self.nb_tour > 0:
+            print("Obstacle détecté ! Démarrage du contournement.")
+            self.adapter.set_vitesse(0, 0)
+            self._init_seq_cond()
+            self.contournement_en_cours = True
+            # Ne pas appeler self.cond.start() ici
 
+        if self.contournement_en_cours:
+            self.cond.mise_a_jour()
+            if self.cond.arret():
+                self.nb_tour -= 1
+                self.adapter.set_vitesse(self.vitesse, self.vitesse)
+                self.contournement_en_cours = False
+            return
+
+        # Pas de contournement en cours, on avance normalement
+        self.d_parcouru += self.adapter.get_distance_parcourue()
+        print(f"Distance parcourue (contourne) : {self.d_parcouru}, Distance cible : {self.distance}")
 
     def arret(self):
-        if self.d_parcouru >= self.distance or self.nb_tour==0:
+        if self.d_parcouru >= self.distance or self.nb_tour == 0:
             self.adapter.stop()
             self.actif = False
             return True
@@ -364,30 +385,35 @@ class StrategieCondition():
         """Constructeur de la strategie condition
         Elle permet d'exécuter la stratégie seulement si la condition est remplie (= True)
         :strategie: stratégie à exécuter si la condition est remplie
-        :condition: condition à remplir
+        :fonction_test: fonction qui retourne True si la condition est remplie
         """
         self.robot = robot
         self.strategie = strategie
         self.fonction_test = fonction_test
+        self.active = False
 
     def mise_a_jour(self):
-        """Met à jour la stratégie si la condition est remplie
-        """
-        if self.fonction_test():               #si toutes les conditions sont verifiees, on met a jour la strategie
-           self.strategie.mise_a_jour()
-    
+        """Met à jour la stratégie si la condition est remplie"""
+        if self.fonction_test():
+            if not self.active:
+                self.strategie.start()
+                self.active = True
+            self.strategie.mise_a_jour()
+        else:
+            self.active = False  # On désactive si la condition n'est plus vraie
+
     def arret(self):
-        """Vérifie si la stratégie doit s'arrêter
-        """
-        if not self.fonction_test():  # Si la condition est fausse, on arrête tout
-            self.strategie.arret()
+        """Vérifie si la stratégie doit s'arrêter"""
+        # On s'arrête si la condition n'est plus vraie OU si la stratégie interne est terminée
+        if not self.fonction_test() or (self.active and self.strategie.arret()):
+            self.active = False
             return True
         return False
 
     def start(self):
         """Démarre la stratégie si la condition est remplie"""
-        if self.fonction_test():               #si toutes les conditions sont verifiees, commence la strategie
-            self.strategie.start()  # Démarre la stratégie sous condition
+        self.active = False
+        # On ne démarre pas tout de suite, on attend que la condition soit vraie dans mise_a_jour()
 
 
 #Pour implémenter StrategieContournerObstacle : 
@@ -407,31 +433,32 @@ class StrategieCondition():
 
 class StrategieSeq():
     def __init__(self, liste, robot):
-        """Constructeur de la strategie séquentielles des actions
-        :liste: liste des strats a execute sequentiellement
-        :robot: obj associe
+        """Constructeur de la stratégie séquentielle des actions
+        :liste: liste des strats à exécuter séquentiellement
+        :robot: objet associé (non utilisé ici, mais gardé pour compatibilité)
         """
         self.liste = liste
-        self.ind = 0 # indice courant de la liste des seq
-        self.robot = robot
+        self.ind = 0  # indice courant de la liste des stratégies
 
     def mise_a_jour(self):
-        """Met à jour la stratégie actuelle dans la liste
-        Si la stratégie actuelle est terminée, passe à la suivante
+        """Met à jour la stratégie actuelle dans la liste.
+        Si la stratégie actuelle est terminée, passe à la suivante et la démarre.
         """
-        if self.ind < len(self.liste):  #si on a tjrs pas fini d'executer toutes les stratégies de la liste
+        if self.ind < len(self.liste):
             self.liste[self.ind].mise_a_jour()
-            if self.liste[self.ind].arret(): # si fini
-                self.ind += 1 # passe a la suivante
+            if self.liste[self.ind].arret():
+                self.ind += 1
+                if self.ind < len(self.liste):
+                    self.liste[self.ind].start()
 
     def arret(self):
-        """Vérifie si toutes les stratégies de la liste ont été exécutées
-        Si c'est le cas : retourne True
+        """Vérifie si toutes les stratégies de la liste ont été exécutées.
+        Si c'est le cas : retourne True.
         """
-        return self.ind >= len(self.liste)  #s'arrete lorsqu'on a executer toutes les stratégies de la liste
+        return self.ind >= len(self.liste)
 
     def start(self):
-        """Démarre la séquence de stratégies"""
+        """Démarre la séquence de stratégies."""
         self.ind = 0  # Réinitialise l'index
         if self.liste:
             self.liste[self.ind].start()  # Démarre la première stratégie
