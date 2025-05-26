@@ -193,13 +193,13 @@ class StrategieSuivreBalise:
                     print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
                     self.adapter.set_vitesse(self.vitesse, self.vitesse)
                 elif self.ecart > 0 or self.ecart == 204203:
-                    # Balise à gauche tourner légèrement à gauche
+                    # Balise à droite tourner légèrement à droite
                     print("DROITEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
-                    self.adapter.set_vitesse(self.vitesse, self.vitesse - 20)
+                    self.adapter.set_vitesse(self.vitesse- 10 , self.vitesse)
                 else:
                     # Balise à droite tourner légèrement à droite
                     print("GGGGGGGGGGGGGGGGGGGGGGGGGGGAUCHE")
-                    self.adapter.set_vitesse(self.vitesse - 20, self.vitesse)
+                    self.adapter.set_vitesse(self.vitesse, self.vitesse- 10)
 
                 self.nb_false = 0  # On reset le compteur
             else:
@@ -220,20 +220,23 @@ class StrategieSuivreBalise:
 
     
 def limiteCouleur(couleur):
-    """ Donne les nuances max et min de la couleur en paramètre """
-    if "bleu" == couleur: 
-        limiteMin = np.array([0,0,20])
-        limiteMax = np.array([50,80,255])
-    elif "rouge" == couleur:
-        limiteMin = np.array([20,0,0])
-        limiteMax = np.array([255,0,0])
-    elif "vert" == couleur:
-        limiteMin = np.array([0,20,0])
-        limiteMax = np.array([50,255,50])
-    elif "jaune" == couleur:
-        limiteMin = np.array([200,200,0])
-        limiteMax = np.array([255,255,150])
-
+    """ Donne les nuances max et min de la couleur en paramètre (HSV OpenCV) """
+    if couleur == "bleu":
+        limiteMin = np.array([100, 150, 50])
+        limiteMax = np.array([140, 255, 255])
+    elif couleur == "rouge":
+        limiteMin = np.array([0, 120, 70])
+        limiteMax = np.array([10, 255, 255])
+        # Pour le rouge, il faut aussi gérer la plage [170, 120, 70] à [180, 255, 255] dans le code appelant
+    elif couleur == "vert":
+        limiteMin = np.array([40, 70, 70])
+        limiteMax = np.array([80, 255, 255])
+    elif couleur == "jaune":
+        limiteMin = np.array([20, 100, 100])
+        limiteMax = np.array([30, 255, 255])
+    else:
+        limiteMin = np.array([0, 0, 0])
+        limiteMax = np.array([0, 0, 0])
     return limiteMin, limiteMax
 
 def contientBalise(image):
@@ -264,10 +267,10 @@ def contientBalise(image):
         return (True, x - image.shape[1] / 2)
 
     # Cas partiel : on interprète
-    if "rouge" in couleurs_detectees and "jaune" in couleurs_detectees:
+    if "rouge" in couleurs_detectees or "jaune" in couleurs_detectees:
         return (True, -302402)
 
-    if "bleu" in couleurs_detectees and "vert" in couleurs_detectees:
+    if "bleu" in couleurs_detectees or "vert" in couleurs_detectees:
         return (True, 204203)
 
     return (False, 0)
