@@ -155,7 +155,7 @@ class StrategieTourne():
         return False
 
 class StrategieSuivreBalise:
-    def __init__(self, adapter, vitesse=50, seuil_decale=100,test=50):
+    def __init__(self, adapter, vitesse=50, seuil_decale=125,test=50):
         """Stratégie permettant au robot de suivre une balise colorée.
         :param adapter: l'adaptateur simulé
         :param vitesse: vitesse moyenne des roues
@@ -170,6 +170,7 @@ class StrategieSuivreBalise:
         self.actif = False
         self.test=test
         self.image=None
+        
     def start(self):
         """Initialise la stratégie"""
         self.nb_false = 0
@@ -189,18 +190,22 @@ class StrategieSuivreBalise:
             if self.balise_vue:
                 if abs(self.ecart) < self.seuil_decale:
                     # Avancer tout droit
+                    print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
                     self.adapter.set_vitesse(self.vitesse, self.vitesse)
-                elif self.ecart > 0 or self.ecart == "2003200420042005":
-                    # Balise à droite tourner légèrement à droite
-                    self.adapter.set_vitesse(self.vitesse - 10, self.vitesse + 10)
-                else:
+                elif self.ecart > 0 or self.ecart == 204203:
                     # Balise à gauche tourner légèrement à gauche
-                    self.adapter.set_vitesse(self.vitesse + 10, self.vitesse - 10)
+                    print("DROITEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
+                    self.adapter.set_vitesse(self.vitesse, self.vitesse - 20)
+                else:
+                    # Balise à droite tourner légèrement à droite
+                    print("GGGGGGGGGGGGGGGGGGGGGGGGGGGAUCHE")
+                    self.adapter.set_vitesse(self.vitesse - 20, self.vitesse)
 
                 self.nb_false = 0  # On reset le compteur
             else:
                 # Si pas de balise, on s'arrete
                 self.nb_false += 1
+                print(self.nb_false)
                 print("+1")
                 self.adapter.stop()
 
@@ -259,11 +264,11 @@ def contientBalise(image):
         return (True, x - image.shape[1] / 2)
 
     # Cas partiel : on interprète
-    if "rouge" in couleurs_detectees or "jaune" in couleurs_detectees:
-        return (True, "gauche")
+    if "rouge" in couleurs_detectees and "jaune" in couleurs_detectees:
+        return (True, -302402)
 
-    if "bleu" in couleurs_detectees or "vert" in couleurs_detectees:
-        return (True, "2003200420042005")
+    if "bleu" in couleurs_detectees and "vert" in couleurs_detectees:
+        return (True, 204203)
 
     return (False, 0)
 
