@@ -1,4 +1,4 @@
-from robot2I013 import Robot2IN013
+from robot2IN013 import Robot2IN013
 from AdapterReel import AdapterReel
 from Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne,StrategieMurPlusProche, StrategieSuivreBalise
 import time
@@ -24,12 +24,7 @@ liste_strategies = [strategie1,strategie2,strategie3,strategie4,strategie5,strat
 controller = Controller(liste_strategies)
 
 print("\n=== Début des stratégies ===")
-while controller.actif:
-    controller.update()
-    # print("Distance actuelle :", adapter.get_distance_parcourue())
-    # print("Angle actuel :", adapter.get_angle_parcouru())
-    # print("Vitesse actuelle :", strategie1.vitesse)
-    time.sleep(0.1)  # Simulation du pas de temps
+controller.lancer_strat()
 
 print("\n=== Fin des stratégies ===")
 print("Distance totale parcourue :", adapter.get_distance_parcourue())

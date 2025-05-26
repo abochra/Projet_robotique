@@ -88,7 +88,8 @@ class AdapterReel:
         print("Mockup: Arrêt du robot.")
 
     def get_image(self):
-        return self.robot.get_image()
+        img = self.robot.get_image()
+        return img
 
     def reinit_dist(self):
         """ réinitialiser la distance parcourue par le adapter robot

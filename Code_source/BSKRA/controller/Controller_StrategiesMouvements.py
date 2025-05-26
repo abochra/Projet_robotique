@@ -5,7 +5,7 @@
 # Le contrôleur ne doit pas effectuer de calculs complexes ni de logique métier détaillée.
 #  Il doit plutôt déléguer ces responsabilités à d'autres classes.
 
-# pas de robot c l'adapter qui ft le lien entre les 2
+
 import numpy as np               
 import cv2         
 import time
@@ -42,6 +42,15 @@ class Controller():
                     self.comd_cour += 1  # Passe à la stratégie suivante
                     if self.comd_cour < len(self.strategie):  # Si une stratégie suivante existe
                         self.strategie[self.comd_cour].start()  # Démarre la stratégie suivante
+    def lancer_strat(self):
+        print("salut kenzi")
+        while self.actif:
+            print("Mise à jour...")
+            # print("Distance actuelle :", adapter.get_distance_parcourue())
+            # print("Angle actuel :", adapter.get_angle_parcouru())
+            # print("Vitesse actuelle :", strategie1.vitesse)
+            self.update()
+            time.sleep(0.1)
 
     def ajout_commandes(self,cmd):
         """ Ajout d'une commande à la liste strategies"""
@@ -89,7 +98,7 @@ class StrategieAvance():
         return False
     
 class StrategieTourne():
-    def __init__(self, adapter, angle, v_ang=100, precision=2):
+    def __init__(self, adapter, angle, v_ang=25, precision=2):
         """
         Constructeur de la stratégie pour tourner.
         Initialise l'angle à tourner, la vitesse angulaire, et l'objet associé.
@@ -146,7 +155,7 @@ class StrategieTourne():
         return False
 
 class StrategieSuivreBalise:
-    def __init__(self, adapter, vitesse=20, seuil_decale=100,test=50):
+    def __init__(self, adapter, vitesse=50, seuil_decale=100,test=50):
         """Stratégie permettant au robot de suivre une balise colorée.
         :param adapter: l'adaptateur simulé
         :param vitesse: vitesse moyenne des roues
@@ -165,6 +174,7 @@ class StrategieSuivreBalise:
         """Initialise la stratégie"""
         self.nb_false = 0
         self.image=self.adapter.get_image()
+        print(f"KENZI BOCH SHY: {self.image}")
         self.balise_vue, self.ecart = contientBalise(self.image)
         self.actif = True
         print("strat commence")
@@ -174,13 +184,13 @@ class StrategieSuivreBalise:
         if not self.arret():
             self.image=self.adapter.get_image()
             self.balise_vue, self.ecart = contientBalise(self.image)
-            print(f"Balise vue: {self.balise_vue}, écart: {self.ecart:.2f}")
+            print(f"Balise vue: {self.balise_vue}, écart: {self.ecart}")
 
             if self.balise_vue:
                 if abs(self.ecart) < self.seuil_decale:
                     # Avancer tout droit
                     self.adapter.set_vitesse(self.vitesse, self.vitesse)
-                elif self.ecart > 0:
+                elif self.ecart > 0 or self.ecart == "2003200420042005":
                     # Balise à droite tourner légèrement à droite
                     self.adapter.set_vitesse(self.vitesse - 10, self.vitesse + 10)
                 else:
@@ -253,66 +263,50 @@ def contientBalise(image):
         return (True, "gauche")
 
     if "bleu" in couleurs_detectees or "vert" in couleurs_detectees:
-        return (True, "droite")
+        return (True, "2003200420042005")
 
     return (False, 0)
 
     
 class StrategieContourneObstacle():
-    def __init__(self, adapter, distance, vitesse, d_arret = 250, nb_tour=3):
+    def __init__(self, adapter, distance, vitesse, d_arret = 250, nb_tour=3, v_ang=25):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
+        self.v_ang = v_ang
         self.d_arret = d_arret
         self.nb_tour=nb_tour
         self.d_parcouru = 0
         self.actif = False
 
-        self.en_contournement = False
-        self.controller_contournement = None
 
     def start(self):
         self.adapter.reinit_dist()
         self.d_parcouru = 0
         self.actif = True
+        self.adapter.set_vitesse(self.vitesse,self.vitesse)
 
     def mise_a_jour(self):
-        # Si on est en train de contourner un obstacle
-        if self.en_contournement:
-            if self.controller_contournement and self.controller_contournement.actif:
-                self.controller_contournement.update()
-                time.sleep(0.1)
-                return
-            else:
-                # Fin du contournement, on repasse en mode normal
-                self.en_contournement = False
-                self.controller_contournement = None
 
-        # Si un obstacle est détecté devant
-        if self.nb_tour>0:
-            if self.adapter.get_dist_obstacle() < self.d_arret:
-                print("Obstacle détecté ! Démarrage du contournement.")
-                self.adapter.set_vitesse(0, 0)
+        if self.adapter.get_dist_obstacle() < self.d_arret:
+            print("Obstacle détecté ! Démarrage du contournement.")
+            self.adapter.set_vitesse(0, 0)
 
-                listeStrat = [
-                    StrategieTourne(self.adapter, angle=90, v_ang=25),
-                    StrategieAvance(self.adapter, 80, self.vitesse),
-                    #StrategieContourneObstacle(self.adapter, 100, self.vitesse),
-                    StrategieTourne(self.adapter, -90,v_ang=25)
-                ]
-                self.controller_contournement = Controller(listeStrat)
-                self.en_contournement = True
-                self.nb_tour-=1
-                return
+            listeStrat = [
+                StrategieTourne(self.adapter, -90, self.v_ang),
+                StrategieAvance(self.adapter, 80 + 120/self.nb_tour, self.vitesse),
+                StrategieTourne(self.adapter, 90,self.v_ang)
+            ]
+            controller_contournement = Controller(listeStrat)
+            controller_contournement.lancer_strat()
+            self.nb_tour-=1
+            self.adapter.set_vitesse(self.vitesse,self.vitesse)
+            return
 
-        # Si la stratégie n’est pas terminée : avancer
-        if not self.arret():
-            self.adapter.set_vitesse(self.vitesse, self.vitesse)
+        else:
             self.d_parcouru += self.adapter.get_distance_parcourue()
             print(f"Distance parcouru (contourne) : {self.d_parcouru}, Distance cible : {self.distance}")
 
-        else:
-            self.adapter.set_vitesse(0, 0)
 
     def arret(self):
         if self.d_parcouru >= self.distance or self.nb_tour==0:

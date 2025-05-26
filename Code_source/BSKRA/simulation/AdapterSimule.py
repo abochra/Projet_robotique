@@ -50,7 +50,6 @@ class AdapterSimule:
 
     def get_distance_parcourue(self):
         """Met à jour la distance totale parcourue et la renvoie""" 
-        self.robot.aller_en_avant()
         time.sleep(1/60)
         distance= math.sqrt((self.robot.x - self.x_prec)**2 + (self.robot.y - self.y_prec)**2)
         self.distance_parcourue += distance
@@ -60,7 +59,6 @@ class AdapterSimule:
     
     def get_angle_parcouru(self):
         """Retourne l'angle total parcouru"""
-        self.robot.aller_en_avant()
         time.sleep(1/60)
         current = self.robot.orientation
         ecart = (current - self.or_prec)
@@ -73,6 +71,8 @@ class AdapterSimule:
         self.robot.set_vitesse_roues(0, 0)
         self.actif = False
 
+    def reset(self):
+        return
     def reinit_dist(self):
         """Réinitialise la distance parcourue"""
         self.distance_parcourue = 0

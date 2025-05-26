@@ -1,4 +1,5 @@
 import time
+import threading
 
 
 class Simulateur:
@@ -14,17 +15,18 @@ class Simulateur:
         """
         Met a jour la position du robot dans l'environnement
         """
+        self.adapter.robot.aller_en_avant()
         print(f"Position du robot: x = {self.adapter.robot.x}, y = {self.adapter.robot.y}, orientation = {self.adapter.robot.orientation}")
     
     def run(self):
         """Boucle infinie de simulation."""
+
+        Controleur_thread = threading.Thread(target=self.controller.lancer_strat, daemon=True)
+        Controleur_thread.start()
         while self.controller.actif:
-            print("Mise à jour de la simulation...")
-            self.controller.update()
+            # print("Mise à jour de la simulation...")
+            # self.controller.update()
             self.update_robot()
 
-            if self.controller.arret():
-                print("Le robot a terminé toutes les commandes. Fin de la simulation.")
-                break
-
             time.sleep(0.1)
+        print("Le robot a terminé toutes les commandes. Fin de la simulation.")
