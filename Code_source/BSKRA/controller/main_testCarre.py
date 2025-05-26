@@ -1,6 +1,6 @@
 from robot2IN013 import Robot2IN013
 from AdapterReel import AdapterReel
-from Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne,StrategieMurPlusProche, StrategieSuivreBalise
+from Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieCondition, StrategieBoucle, StrategieTourne,StrategieMurPlusProche, StrategieSuivreBalise
 import time
 
 #Initialisation
@@ -19,9 +19,10 @@ strategie8 = StrategieTourne(adapter, angle=90, v_ang=25)        # tourner de 90
 strategie9 = StrategieMurPlusProche(adapter)
 strategie10=StrategieSuivreBalise(adapter)
 # Lancer les stratégies via le contrôleur
-#liste_strategies = [strategie1, strategie2]
-liste_strategies = [strategie1,strategie2,strategie3,strategie4,strategie5,strategie6,strategie7,strategie8]
-controller = Controller(liste_strategies)
+liste_strategies = [strategie1, strategie2]
+#liste_strategies = [strategie1,strategie2,strategie3,strategie4,strategie5,strategie6,strategie7,strategie8]
+TracerCarre = StrategieBoucle(liste_strategies, 4)
+controller = Controller(TracerCarre)
 
 print("\n=== Début des stratégies ===")
 controller.lancer_strat()
