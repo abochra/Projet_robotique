@@ -1,7 +1,6 @@
 from robot2IN013 import Robot2IN013
 from AdapterReel import AdapterReel
-from Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne,StrategieMurPlusProche, StrategieSuivreBalise
-import time
+from Controller_StrategiesMouvements import Controller, StrategieAvance
 
 #Initialisation
 mockup = Robot2IN013()

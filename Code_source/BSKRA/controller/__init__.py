@@ -1,1 +1,1 @@
-from .Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne, StrategieContourneObstacle, StrategieMurPlusProche, StrategieCondition, StrategieBoucle, StrategieSeq
+from .Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne, StrategieContourneObstacle, StrategieCondition, StrategieBoucle, StrategieSeq, StrategieSuivreBalise
