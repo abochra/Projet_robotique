@@ -33,7 +33,7 @@ else:
 #image blanche censer renvoyer faux
 blanc = cv2.imread("image/test.jpg")
 
-#image bleu et vert censer renvoyer droite
+#image bleu et vert censer renvoyer 204203
 bleu_vert = cv2.imread("image/bleu_vert.png")
 if bleu_vert is None:
     print("Erreur : image non trouvée.")

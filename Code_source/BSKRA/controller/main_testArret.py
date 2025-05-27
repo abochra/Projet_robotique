@@ -8,7 +8,7 @@ mockup = Robot2IN013()
 adapter = AdapterReel(mockup)
 mockup.start_recording()
 # Création des stratégies
-strategie1 = StrategieAvance(adapter, distance=1000, vitesse=250, d_arret=50)  # avancer de 200 mm
+strategie1 = StrategieAvance(adapter, distance=1000, vitesse=250, d_arret=100)  # avancer de 200 mm
 liste_strategies = [strategie1]
 controller = Controller(liste_strategies)
 

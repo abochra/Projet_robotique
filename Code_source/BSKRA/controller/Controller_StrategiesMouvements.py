@@ -171,6 +171,8 @@ class StrategieSuivreBalise():
         self.actif = False
         self.test=test
         self.image=None
+        self.roueG= vitesse
+        self.roueD= vitesse
         
     def start(self):
         """Initialise la stratégie"""
@@ -191,16 +193,22 @@ class StrategieSuivreBalise():
             if self.balise_vue:
                 if abs(self.ecart) < self.seuil_decale:
                     # Avancer tout droit
+                    self.roueG=self.vitesse
+                    self.roueD=self.vitesse
                     print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
-                    self.adapter.set_vitesse(self.vitesse, self.vitesse)
+                    self.adapter.set_vitesse(self.roueG, self.roueD)
                 elif self.ecart > 0 or self.ecart == 204203:
                     # Balise à droite tourner légèrement à droite
                     print("DROITEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
-                    self.adapter.set_vitesse(self.vitesse , self.vitesse - 35)
-                else:
+                    self.roueG=self.vitesse
+                    self.roueD=self.roueD -5
+                    self.adapter.set_vitesse(self.roueG , self.roueD)
+                elif self.ecart < 0 or self.ecart == -302402:
                     # Balise à droite tourner légèrement à droite
                     print("GGGGGGGGGGGGGGGGGGGGGGGGGGGAUCHE")
-                    self.adapter.set_vitesse(self.vitesse- 35, self.vitesse)
+                    self.roueG=self.roueG - 5
+                    self.roueD=self.vitesse
+                    self.adapter.set_vitesse(self.roueG, self.roueD)
 
                 self.nb_false = 0  # On reset le compteur
             else:
@@ -265,20 +273,31 @@ def contientBalise(image):
 
     if nb_detectees == 4:
         x = int(x / 4)
-        return (True, x - image.shape[1] / 2)
+        return (True, x - image.shape[0] / 2)
 
     # Cas partiel : on interprète
-    if "rouge" in couleurs_detectees or "jaune" in couleurs_detectees:
+    if "rouge" in couleurs_detectees and "jaune" in couleurs_detectees:
         return (True, -302402)
 
-    if "bleu" in couleurs_detectees or "vert" in couleurs_detectees:
+    if "bleu" in couleurs_detectees and "vert" in couleurs_detectees:
         return (True, 204203)
 
     return (False, 0)
 
-    
+def StrategieCarre(adapter,distance=20,vitesse=70):
+    strategie1 = StrategieAvance(adapter, distance, vitesse)  # avancer de 200 mm
+    strategie2 = StrategieTourne(adapter, angle=90, v_ang=25)
+    strategie3 = StrategieAvance(adapter, distance, vitesse)  # avancer de 200 mm
+    strategie4 = StrategieTourne(adapter, angle=90, v_ang=25)
+    strategie5 = StrategieAvance(adapter, distance, vitesse)  # avancer de 200 mm
+    strategie6 = StrategieTourne(adapter, angle=90, v_ang=25)
+    strategie7 = StrategieAvance(adapter, distance, vitesse)  # avancer de 200 mm
+    strategie8 = StrategieTourne(adapter, angle=90, v_ang=25) 
+    strat= StrategieSeq([strategie1,strategie2,strategie3,strategie4,strategie5,strategie6,strategie7,strategie8])
+    return strat
+
 class StrategieTourneOBS():
-    def __init__(self, adapter, distance, vitesse, d_arret=350, v_ang=25):
+    def __init__(self, adapter, distance=500, vitesse=50, d_arret=500, v_ang=25):
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
@@ -328,7 +347,6 @@ class StrategieTourneOBS():
         if self.contournement_en_cours:
             self.cond.mise_a_jour()
             if self.cond.arret():
-                self.nb_tour -= 1
                 self.adapter.set_vitesse(self.vitesse, self.vitesse)
                 self.contournement_en_cours = False
             return
@@ -338,7 +356,7 @@ class StrategieTourneOBS():
         print(f"Distance parcourue (contourne) : {self.d_parcouru}, Distance cible : {self.distance}")
 
     def arret(self):
-        if self.d_parcouru >= self.distance or self.nb_tour == 0:
+        if self.d_parcouru >= self.distance:
             self.adapter.stop()
             self.actif = False
             return True
@@ -482,7 +500,7 @@ class StrategieCondition():
 # Strategies pour le controller de sequences de commandes 
 
 class StrategieSeq():
-    def __init__(self, liste, robot):
+    def __init__(self, liste):
         """Constructeur de la stratégie séquentielle des actions
         :liste: liste des strats à exécuter séquentiellement
         :robot: objet associé (non utilisé ici, mais gardé pour compatibilité)

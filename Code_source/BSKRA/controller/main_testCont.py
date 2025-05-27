@@ -1,14 +1,13 @@
 from robot2IN013 import Robot2IN013
 from AdapterReel import AdapterReel
-from Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne,StrategieMurPlusProche, StrategieSuivreBalise,StrategieContourneObstacle
-import time
+from Controller_StrategiesMouvements import Controller, StrategieContourneObstacle
 
 #Initialisation
 mockup = Robot2IN013()
 adapter = AdapterReel(mockup)
 mockup.start_recording()
 # Création des stratégies
-strategie1 = StrategieSuivreBalise(adapter)
+strategie1 = StrategieContourneObstacle(adapter,distance=500,vitesse=70)
 liste_strategies = [strategie1]
 controller = Controller(liste_strategies)
 
