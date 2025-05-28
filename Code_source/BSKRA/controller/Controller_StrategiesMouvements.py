@@ -178,7 +178,6 @@ class StrategieSuivreBalise():
         """Initialise la stratégie"""
         self.nb_false = 0
         self.image=self.adapter.get_image()
-        print(f"KENZI BOCH SHY: {self.image}")
         self.balise_vue, self.ecart = contientBalise(self.image)
         self.actif = True
         print("strat commence")
@@ -195,17 +194,14 @@ class StrategieSuivreBalise():
                     # Avancer tout droit
                     self.roueG=self.vitesse
                     self.roueD=self.vitesse
-                    print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
                     self.adapter.set_vitesse(self.roueG, self.roueD)
                 elif self.ecart > 0 or self.ecart == 204203:
                     # Balise à droite tourner légèrement à droite
-                    print("DROITEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE")
                     self.roueG=self.vitesse
                     self.roueD=self.roueD -5
                     self.adapter.set_vitesse(self.roueG , self.roueD)
                 elif self.ecart < 0 or self.ecart == -302402:
                     # Balise à droite tourner légèrement à droite
-                    print("GGGGGGGGGGGGGGGGGGGGGGGGGGGAUCHE")
                     self.roueG=self.roueG - 5
                     self.roueD=self.vitesse
                     self.adapter.set_vitesse(self.roueG, self.roueD)
@@ -298,6 +294,7 @@ def StrategieCarre(adapter,distance=20,vitesse=70):
 
 class StrategieTourneOBS():
     def __init__(self, adapter, distance=500, vitesse=50, d_arret=500, v_ang=25):
+        "Version de contourne obstacle avec sequentiel et boucles"
         self.adapter = adapter
         self.distance = distance
         self.vitesse = vitesse
