@@ -1,1 +1,2 @@
 from .Controller_StrategiesMouvements import Controller, StrategieAvance, StrategieTourne, StrategieContourneObstacle, StrategieCondition, StrategieBoucle, StrategieSeq, StrategieSuivreBalise
+from .AdapterReel import AdapterReel
