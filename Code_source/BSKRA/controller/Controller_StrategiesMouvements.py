@@ -183,7 +183,7 @@ class StrategieSuivreBalise():
         print("strat commence")
 
     def mise_a_jour(self):
-        """Met à jour les commandes du robot pour suivre la balise"""
+        """Met à jour les commandes du robot pour suivre la balise """
         if not self.arret():
             self.image=self.adapter.get_image()
             self.balise_vue, self.ecart = contientBalise(self.image)
